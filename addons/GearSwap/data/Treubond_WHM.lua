@@ -619,7 +619,7 @@ function init_gear_sets()
         left_ear="Eabani Earring",
         right_ear="Magnetic Earring",
         left_ring="Shneddick Ring",
-        right_ring="Defending Ring",
+        right_ring="Murky Ring",
         back="Solemnity Cape",
         --[[ main="Daybreak",
         sub="Genmei Shield",

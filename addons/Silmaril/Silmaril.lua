@@ -1,6 +1,6 @@
 _addon.name = 'Silmaril'
 _addon.author = 'Mirdain'
-_addon.version = '3.8 Main'
+_addon.version = '3.9.10 Beta'
 _addon.description = 'A multi-boxer tool'
 _addon.commands = {'silmaril','sm'}
 
@@ -47,8 +47,4 @@ require 'lib./Addons./Sortie' -- Addon to help track objectives
 require 'lib./Addons./Insight' -- Replacement for TP part to make windower4 more efficient
 require 'lib./Addons./Augmentation' -- Automates the augmentation process for Alluvian Skirmish gear and JSE Capes
 
-
 windower_hook()
-
-log('teset')
-

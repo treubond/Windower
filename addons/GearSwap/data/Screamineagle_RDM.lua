@@ -23,13 +23,14 @@ Lockstyle_List = {1,2,6,12}
 Food = "Tropical Crepe"
 
 --Set default mode (TP,ACC,DT)
+state.OffenseMode:options('DT', 'TP', 'ACC', 'CRIT')
 state.OffenseMode:set('DT')
 
 --Command to Lock Style and Set the correct macros
 jobsetup (LockStylePallet,MacroBook,MacroSet)
 
 --Modes for TP
-state.WeaponMode:options('Unlocked', 'Savage Blade', 'Domain', 'Black Halo', 'Crocea Mors', 'Ullr')--'Seraph Blade', 'Sanguine Blade', 'Chant du Cygne', 'Eviceration', 'Aeolian Edge', 'Ullr')
+state.WeaponMode:options('Unlocked', 'Savage Blade', 'Domain', 'Black Halo', 'Crocea Mors', 'Evisceration', 'Chant du Cygne', 'Ullr')--'Seraph Blade', 'Sanguine Blade', 'Chant du Cygne', 'Evisceration', 'Aeolian Edge', 'Ullr')
 state.WeaponMode:set('Unlocked')
 
 -- Set to true to run organizer on job changes
@@ -108,7 +109,7 @@ function get_sets()
 		--sub={ name="Demers. Degen +1", augments={'Path: A',}},
 	}
 
-	sets.Weapons['Eviceration'] ={
+	sets.Weapons['Evisceration'] ={
 		main="Tauret",
 		sub={ name="Demers. Degen +1", augments={'Path: A',}},
 	}
@@ -193,6 +194,7 @@ function get_sets()
 	sets.Idle.MEVA = sets.Idle
 	sets.Idle.Enspell = sets.Idle
 	sets.Idle.Resting = sets.Idle
+	sets.Idle.CRIT = sets.Idle
 	
 	-- Gear to swap out for Movement
 	sets.Movement = {
@@ -247,9 +249,13 @@ function get_sets()
 	})
 
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode, { 
-		left_ring="Defending Ring",
+		left_ring="Murky Ring",
 	})
 	sets.OffenseMode.ACC = set_combine(sets.OffenseMode, { 
+	
+	})
+
+	sets.OffenseMode.CRIT = set_combine(sets.OffenseMode, { 
 	
 	})
 
@@ -381,7 +387,7 @@ function get_sets()
 		waist="Rumination Sash",
 		left_ear="Eabani Earring",
 		right_ear="Malignance Earring",
-		left_ring="Defending Ring",
+		left_ring="Murky Ring",
 		right_ring="Metamor. Ring +1",
 		back="Solemnity Cape", -- 7
 		--[[ sub="Sacro Bulwark",
@@ -468,7 +474,6 @@ function get_sets()
 		sub="Ammurapi Shield",
 		range="Ullr",
 		head=EMPY.Head,
-		--head="Jhakri Coronal +1",
 		body=AF.Body,
 		hands=EMPY.Hands,
 		legs=EMPY.Legs,
@@ -619,18 +624,24 @@ function get_sets()
 	sets.JA["Convert"] = {}
 	sets.JA["Composure"] = {}
 
+	sets.Waltz = set_combine(sets.OffenseMode.DT, {
+		--[[ ammo="Yamarang", -- 5
+		hands="Slither Gloves +1", -- 5 ]]
+		legs="Dashing Subligar", -- 10
+	}) -- 20% Potency
+	
 	-- ===================================================================================================================
 	--		sets.WS
 	-- ===================================================================================================================
 
 	sets.WS = {
 		--ammo="Fortune Egg",
-		head="Jhakri Coronal +1",
+		head="Jhakri Coronal +2",
 		body="Jhakri Robe +2",
 		hands=AF.Hands,
-		legs="Jhakri Slops +1",
+		legs="Jhakri Slops +2",
 		feet=EMPY.Feet,
-		neck="Null Loop",
+		neck="Rep. Plat. Medal",
 		waist="Sailfi Belt +1",
 		left_ear="Brutal Earring",
 		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
@@ -690,7 +701,7 @@ function get_sets()
 	sets.WS.CRIT = { -- Setup for Capped Attack
 		--ammo="Fortune Egg",
 		head=EMPY.Head,
-		body=EMPY.Body,
+		body="Ayanmo Corazza +2",
 		hands=AF.Hands,
 		legs=EMPY.Legs,
 		feet=EMPY.Feet,

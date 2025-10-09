@@ -19,9 +19,6 @@ do
         -- Do a first time read on the player
         update_player_info()
 
-        -- Set default values in Player.lua
-        first_time_buffs()
-
         -- gets the spells the player can use via Spells.lua
         get_player_spells()
 

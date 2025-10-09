@@ -76,19 +76,33 @@ do
             settings.augment_1 = message[7]:lower()
             settings.augment_2 = message[8]:lower()
             settings.augment_3 = message[9]:lower()
+
             settings.watch_value_1 = tonumber(message[10])
+            if settings.watch_value_1 == 0 then settings.watch_value_1 = nil end
+            if settings.augment_1 == "" then settings.watch_value_1 = nil end
+
             settings.watch_value_2 = tonumber(message[11])
+            if settings.watch_value_2 == 0 then settings.watch_value_2 = nil end
+            if settings.augment_2 == "" then settings.watch_value_2 = nil end
+
             settings.watch_value_3 = tonumber(message[12])
+            if settings.watch_value_3 == 0 then settings.watch_value_3 = nil end
+            if settings.augment_3 == "" then settings.watch_value_3 = nil end
+
             settings.mode = message[13]
             settings.delay = tonumber(message[14])
 
+            if settings.delay and settings.delay < 1 and settings.mode ~= "Geas Fete" then
+                settings.delay = 1
+            end
+
             if message[15] == 'True' then
-                log('Augmenation Mode is [OR]')
                 settings.augment_mode = 'or'
             else
-                log('Augmenation Mode is [AND]')
                 settings.augment_mode = 'and'
             end
+
+            settings.style = message[16]
 
             set_augmentation_settings(settings)
 

@@ -376,7 +376,7 @@ function init_gear_sets()
         --left_ear="Cessance Earring",
         right_ear={ name="Boii Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+10','Mag. Acc.+10',}},
         left_ring="Chirich Ring +1",
-        right_ring="Defending Ring",
+        right_ring="Murky Ring",
         back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+5','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
     }
 	

@@ -118,7 +118,7 @@ function get_sets()
 		left_ring="Chirich Ring +1",
 		--left_ring="Defending Ring", --10
 		right_ring="Shneddick Ring",
-		back={ name="Segomo's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
+		back={ name="Segomo's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},  --10/0
 	    --[[ ammo="Staunch Tathlum +1",
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},
@@ -396,7 +396,7 @@ function get_sets()
 		feet="Ken. Sune-Ate +1", ]]
 	})
 	sets.WS["Dragon Kick"] = sets.WS.Kicks
-	sets.WS["Asuran Fists"] = set_combine(sets.WS,{})
+	sets.WS["Asuran Fists"] = set_combine(sets.WS,{left_ring="Sroda Ring",})
 	sets.WS["Tornado Kick"] = sets.WS.Kicks
 	sets.WS["Victory Smite"] = set_combine(sets.WS,{})
 	sets.WS["Shijin Spiral"] = set_combine(sets.WS,{
@@ -411,7 +411,7 @@ function get_sets()
 	-- Impetus for the DT stance (need more PDT)
 	sets.Impetus.DT = {
 		body=EMPY.Body,
-		right_ring="Defending Ring",
+		right_ring="Murky Ring",
 	}
 
 	-- Impetus for the WS sets

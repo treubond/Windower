@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Aettir", augments={'Accuracy+70','Mag. Evasion+50','Weapon skill damage +10%',}},
+    sub="Pole Grip",
+    ammo="Staunch Tathlum",
+    head="Erilaz Galea +2",
+    body="Erilaz Surcoat +2",
+    hands="Erilaz Gauntlets +2",
+    legs="Eri. Leg Guards +2",
+    feet="Erilaz Greaves +2",
+    neck="Moonlight Necklace",
+    waist="Plat. Mog. Belt",
+    left_ear="Eabani Earring",
+    right_ear={ name="Erilaz Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Damage taken-4%',}},
+    left_ring="Supershear Ring",
+    right_ring="Eihwaz Ring",
+    back={ name="Ogma's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Damage taken-5%',}},
+}

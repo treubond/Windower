@@ -139,7 +139,11 @@ function get_sets()
 	sets.Precast = {}
 	-- Used for Magic Spells (Cap 80%)
 	sets.Precast.FastCast = {
-		ammo="Hasty Pinion +1",
+		neck="Voltsurge Torque", -- 4
+		left_ear="Loquac. Earring",
+		right_ear="Malignance Earring", -- 4
+		left_ring="Kishar Ring", -- 4
+		--[[ ammo="Hasty Pinion +1",
 		head="Ebers Cap +3", -- 13
 		body="Inyanga Jubbah +2", -- 14
 		hands="Gende. Gages +1", -- 7
@@ -151,7 +155,7 @@ function get_sets()
 		right_ear="Malignance Earring", -- 4
 		left_ring="Kishar Ring", -- 4
 		right_ring="Weather. Ring", -- 5
-		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Haste+10','Damage taken-5%',}},
+		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Haste+10','Damage taken-5%',}}, ]]
 	} -- 81%
 
 	-- Cap is 10% Quick Magic - used for Raises and Cures
@@ -203,7 +207,7 @@ function get_sets()
 		waist="Hachirin-no-Obi",
 		left_ear="Mendi. Earring",
 		right_ear={ name="Ebers Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Damage taken-5%',}},
-		left_ring="Defending Ring",
+		left_ring="Murky Ring",
 		right_ring="Lebeche Ring",
 		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Haste+10','Damage taken-5%',}},
     }

@@ -3,6 +3,7 @@
 
 -- Load and initialize the include file.
 include('Mirdain-Include')
+include('Global-Binds.lua')
 
 --Set to ingame lockstyle and Macro Book/Set
 LockStylePallet = "16"

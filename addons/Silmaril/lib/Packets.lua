@@ -130,7 +130,6 @@ do
         zone_completed()
         -- Reload dress up if it hasn't been
         if get_dressup() and get_protection() then
-            que_packet('addons_')
             set_dressup(false)
             send_command("lua u dressup;wait 1;lua l dressup")
         end
@@ -558,7 +557,6 @@ do
     function packet_in_0x029(data)
         local packet = parse_packet('incoming', data)
         if not packet then return end
-
         local buff_wear = S{64,204,206,321,322,341,342,343,344,350,351,378,531,647}    
         if packet['Message'] == 48 then -- Reraise Fail
             que_packet('packet_castfail_'..packet['Param 1']..'_'..packet['Target'])
@@ -828,6 +826,8 @@ do
 
     -- Dialog information response
     function packet_in_0x05C(data)
+        log('Incoming 0x05C')
+        if get_augmentation_enabled() then start_oseem(data) end -- Augmentation addon
         if not get_injecting() then return end
         if not check_incoming_sequence('0x05C',data) then return true end
         log('npc_inject() called from [0x05C]')
@@ -845,7 +845,7 @@ do
     function packet_in_0x065(data)
         -- Turn off force warps if on
         set_force_warp(false)
-        local packet =check_incoming_sequence('0x065', data)
+        local packet = check_incoming_sequence('0x065', data)
         if not packet then return end
         local w = get_world()
         if not w then return end
@@ -907,6 +907,10 @@ do
         if not packet then return end
         if packet['Category'] ~= 1 then return end
         log("Reraise Menu")
+        coroutine.schedule(delay_raise, 2)
+    end
+
+    function delay_raise()
         que_packet('packet_reraise_')
     end
 
@@ -956,16 +960,23 @@ do
 
         -- Start the spoof sequence
         if get_force_warp() then
+
             -- Modifiy the packet
             local target = get_mirror_target()
 
-            packet['X'] = tonumber(target.x)
-            packet['Y'] = tonumber(target.y)
-            packet['Z'] = tonumber(target.z)
+            if target then
+                packet['X'] = tonumber(target.x)
+                packet['Y'] = tonumber(target.y)
+                packet['Z'] = tonumber(target.z)
+            else
+                info('Unable to find target - Aborting')
+                set_outgoing_warp(false)
+                return
+            end
 
             -- This allows the first 0x015 to position before trying to inject
             if get_warp_spoof() then
-                set_warp_spoof(false) 
+                set_warp_spoof(false)
             else
                 if get_outgoing_warp() then
                     set_outgoing_warp(false)
@@ -1077,7 +1088,6 @@ do
 
     -- User dialog
     function packet_out_0x05B(data)
-
         -- Used with automatic dialogs like warps/doors
         if get_block_release() then
             local packet = check_outgoing_sequence('0x05B',data)

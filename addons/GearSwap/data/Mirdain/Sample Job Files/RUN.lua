@@ -1,5 +1,5 @@
 
---Mirdain
+--Turin
 
 -- Load and initialize the include file.
 include('Mirdain-Include')
@@ -40,7 +40,7 @@ MacroBook = "12"
 MacroSet = Macro_Sub_Job()
 
 --Modes for specific to Paladin.  These are defined below in "Weapons".
-state.WeaponMode:options('Epeolatry','Naegling','Club','Great Axe')
+state.WeaponMode:options('Epeolatry','Naegling','Club','Great Axe','Axe')
 state.WeaponMode:set('Epeolatry')
 
 --Enable JobMode for UI.
@@ -79,6 +79,12 @@ function get_sets()
 
 	sets.Weapons['Naegling'] = {
 		main="Naegling",
+		sub="Dolichenus",
+	}
+
+	sets.Weapons['Axe'] = {
+		main="Dolichenus",
+		sub="Naegling",
 	}
 
 	sets.Weapons['Great Axe'] = {
@@ -89,6 +95,9 @@ function get_sets()
 	sets.Weapons['Club'] = {
 		main={ name="Loxotic Mace +1", augments={'Path: A',}},
 	}
+
+	sets.Weapons.Shield = {}
+	sets.Weapons.Sleep = {}
 
 	-- Standard Idle set
 	sets.Idle = {
@@ -147,6 +156,11 @@ function get_sets()
 		left_ear={ name="Odnowa Earring +1", augments={'Path: A',}, priority=1}, -- 3/5
 	}
 
+	sets.Idle.TP = set_combine(sets.Idle, {})
+	sets.Idle.ACC = set_combine(sets.Idle, {})
+	sets.Idle.SB = set_combine(sets.Idle, {})
+	sets.Idle.Resting = set_combine(sets.Idle, {})
+
 	-- This gear will be equiped when the player is moving and not engaged
 	sets.Movement = {
 		left_ring={name="Moonlight Ring", bag="wardrobe1"},
@@ -157,10 +171,12 @@ function get_sets()
 	-- Set to be used if you get 
 	sets.Cursna_Received = {
 	    neck="Nicander's Necklace",
-	    left_ring={ name="Saida Ring", bag="wardrobe1", priority=2},
-		right_ring={ name="Saida Ring", bag="wardrobe2", priority=1},
+	    left_ring={ name="Eshmun's Ring", bag="wardrobe1", priority=2},
+		right_ring={ name="Eshmun's Ring", bag="wardrobe2", priority=1},
 		waist="Gishdubar Sash",
 	}
+
+	sets.Embolden = { back={ name="Evasionist's Cape", augments={'Enmity+1','"Embolden"+15','"Dbl.Atk."+1',}},}
 
 	sets.OffenseMode = {
 		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
@@ -187,13 +203,16 @@ function get_sets()
 	} -- No fucks given
 
 	-- Gear to swap in for ACC when TP
-	sets.OffenseMode.ACC = set_combine(sets.OffenseMode, {
-
-	})
+	sets.OffenseMode.ACC = set_combine(sets.OffenseMode, { })
 
 	--Physical Damage Taken set for tanking
 	sets.OffenseMode.PDT = set_combine(sets.OffenseMode, {
-
+		head={ name="Nyame Helm", augments={'Path: B',}},
+		body="Adamantite Armor",
+		hands="Turms Mittens +1",
+		neck={ name="Unmoving Collar +1", augments={'Path: A',}},
+		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+		back="Null Shawl",
 	}) -- Maintains Capped PDT with some DPS mixed in
 
 	--Magic Evasion set for tanking
@@ -208,10 +227,6 @@ function get_sets()
 		left_ear="Sherida Earring",
 		right_ear="Telos Earring",
 		back={ name="Ogma's Cape", augments={'HP+60','Accuracy+20 Attack+20','Accuracy+10','"Store TP"+10','Damage taken-5%',}},
-	})
-
-	sets.OffenseMode.AoE = set_combine(sets.OffenseMode.PDT, {
-
 	})
 
 	-- Set used for hate generation on Job abilities
@@ -261,15 +276,15 @@ function get_sets()
 		back={ name="Ogma's cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Spell interruption rate down-10%',}}, -- 10
 	} --65 FC
 
-	sets.Precast.FastCast.Enhancing = set_combine(sets.Precast.FastCast, {
+	sets.Precast.Enhancing = set_combine(sets.Precast.FastCast, {
 		legs={ name="Futhark Trousers +3", augments={'Enhances "Inspire" effect',}}, -- 7  (15 - 8) 
 		waist="Siegel Sash", -- 8
 	}) -- 80+ FC
 
+	sets.Precast.BlueMagic = set_combine (sets.Precast.FastCast, {})
+
 	--Base set for midcast - if not defined will notify and use your idle set for surviability
-	sets.Midcast = set_combine(sets.Idle, sets.Enmity, sets.SIRD, {
-	
-	})
+	sets.Midcast = set_combine(sets.Idle, sets.Enmity, sets.SIRD, {})
 
 	-- Enhancing Skill
 	sets.Midcast.Enhancing = {
@@ -287,6 +302,34 @@ function get_sets()
 		right_ring={name="Moonlight Ring", bag="wardrobe2", priority=5},
 		back={ name="Ogma's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Damage taken-5%',}}, -- 5/5
 	}
+
+	-- Elemental
+	sets.Midcast.Enhancing.Elemental = set_combine(sets.Midcast.Enhancing, {})
+
+	-- Enhancing Duration on OTHERS
+	sets.Midcast.Enhancing.Others = set_combine(sets.Midcast.Enhancing, {})
+
+	-- Status
+	sets.Midcast.Enhancing.Status = set_combine(sets.Midcast.Enhancing, {})
+
+	-- Skill
+	sets.Midcast.Enhancing.Skill = set_combine(sets.Midcast.Enhancing, {})
+
+	-- Regen Sets
+	sets.Midcast.Regen = set_combine(sets.Midcast.Enhancing, {})
+
+	sets.Midcast.Refresh = set_combine(sets.Midcast.Enhancing, {})
+
+	sets.Midcast.Cure = {}
+
+	-- Blue Magic
+	sets.Midcast.BlueMagic = {}
+	sets.Midcast.BlueMagic.Skill = set_combine(sets.Midcast.Enhancing, {})
+	sets.Midcast.BlueMagic.Nuke = set_combine(sets.Midcast.Enhancing, {})
+	sets.Midcast.BlueMagic.Healing = set_combine(sets.Midcast.Cure, {})
+	sets.Midcast.BlueMagic.ACC = set_combine(sets.Midcast.Enhancing, {})
+	sets.Midcast.BlueMagic.Enmity = set_combine(sets.Enmity, {})
+
 	-- High MACC for landing spells
 	sets.Midcast.Enfeebling = {}
 
@@ -349,14 +392,13 @@ function get_sets()
 		back={ name="Ogma's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Damage taken-5%',}}, -- 5/5
         legs="Futhark Trousers +3"
     })
-    sets.JA["Pflug"] = set_combine(sets.Enmity, { feet="Runeist Bottes +1" })
+    sets.JA["Pflug"] = set_combine(sets.Enmity, { feet="Runeist Bottes +3" })
     sets.JA["Battuta"] = set_combine(sets.Enmity, { head="Futhark Bandeau +3" })
     sets.JA["Vivacious Pulse"] = set_combine(sets.Precast.Divine, { head="Erilaz Galea +3" })
-    sets.JA["Embolden"] = set_combine(sets.Enmity, { back={ name="Evasionist's Cape", augments={'Enmity+1','"Embolden"+15','"Dbl.Atk."+1',}},})
+    sets.JA["Embolden"] = set_combine(sets.Enmity, sets.Embolden)
     sets.JA["Swordplay"] = set_combine(sets.Enmity, { hands="Futhark Mitons +3" })
 	sets.JA["Provoke"] = sets.Enmity
 
-	sets.Embolden = { back={ name="Evasionist's Cape", augments={'Enmity+1','"Embolden"+15','"Dbl.Atk."+1',}},}
 
 	--Default WS set base
 	sets.WS = {
@@ -577,7 +619,7 @@ end
 -- Swaps back when embolden buff is active to extend duration
 function Embolden_Check(spell)
 	equipSet = {}
-	if spell.target.name == player.name then
+	if spell.target.id == player.id then
 		if buffactive['Embolden'] then
 			equipSet = sets.Embolden
 			info('Embolden Set')

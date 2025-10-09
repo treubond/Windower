@@ -130,7 +130,7 @@ function get_sets()
         left_ear="Crep. Earring",
         --right_ear={ name="Chas. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
         left_ring="Shneddick Ring",
-        right_ring="Defending Ring",
+        right_ring="Murky Ring",
 		--[[ ammo = Ammo.Bullet.RA,
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},
@@ -154,7 +154,7 @@ function get_sets()
 
 	sets.Movement = {
 		legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}},
-		right_ring="Defending Ring",
+		right_ring="Murky Ring",
 	}
 
 	-- Set to be used if you get 
@@ -484,7 +484,7 @@ function get_sets()
         left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
         right_ear="Cessance Earring",
         left_ring="Regal Ring",
-        right_ring="Ilabrat Ring",
+        right_ring="Sroda Ring",
         back="Solemnity Cape",
 		--[[ ammo=Ammo.Bullet.WS,
 		head={ name="Nyame Helm", augments={'Path: B',}},

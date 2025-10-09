@@ -25,7 +25,7 @@ Food = "Sublime Sushi"
 state.OffenseMode:options('TP','ACC','DT','PDL','SB','MEVA')
 state.OffenseMode:set('DT')
 
-state.WeaponMode:options('Gleti','Aeneas','Karambit','Evisceration')
+state.WeaponMode:options('Gleti','JunkStaff','Evisceration','JunkH2H') --'Aeneas','Karambit',
 state.WeaponMode:set('Gleti')
 
 -- Initialize Player
@@ -39,7 +39,9 @@ function get_sets()
 	sets.Weapons['Aeneas'] = {main="Aeneas", sub="Gleti's Knife",}
 	sets.Weapons['Karambit'] = {main="Karambit",}
 	sets.Weapons['Gleti'] = {main="Gleti's Knife", sub="Taming Sari",}
-	sets.Weapons['Evisceration'] = {main="Kaja Knife", sub="Gleti's Knife",}
+	sets.Weapons['JunkStaff'] = {main="Hapy Staff",}
+	sets.Weapons['Evisceration'] = {main="Tauret", sub="Gleti's Knife",}
+	sets.Weapons['JunkH2H'] = {main="Premium Mogti",}
 	sets.Weapons.Shield = {}
 	sets.Weapons.Sleep = {}
 
@@ -48,15 +50,15 @@ function get_sets()
 		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head="Malignance Chapeau",
 		body="Malignance Tabard",
-		hands="Meg. Gloves +2",
-		legs="Meg. Chausses +2",
+		hands="Malignance Gloves",
+		legs="Malignance Tights",
 		feet="Malignance Boots",
 		neck="Sanctity Necklace",
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		left_ear="Eabani Earring",
 		right_ear="Brutal Earring",
-		left_ring="Meghanada Ring",
-		right_ring="Mummu Ring",
+		left_ring="Murky Ring",
+		right_ring="Meghanada Ring",
 		back="Terebellum Mantle",
 		--[[ ammo="Staunch Tathlum +1",
 		head="Malignance Chapeau",
@@ -311,7 +313,9 @@ function get_sets()
 	sets.Step = {
 		head="Malignance Chapeau",
     	body="Malignance Tabard",
-		feet="Malignance Boots",
+    	hands="Malignance Gloves",
+    	legs="Malignance Tights",
+    	feet="Malignance Boots",
 		--[[ mmo="Yamarang",
     	head="Malignance Chapeau",
     	body="Malignance Tabard",
@@ -345,7 +349,7 @@ function get_sets()
 		left_ear="Ishvara Earring",
 		right_ear="Brutal Earring",
 		left_ring="Meghanada Ring",
-		right_ring="Mummu Ring",
+		right_ring="Epaminondas's Ring",
 		back="Terebellum Mantle",
 		--[[ ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head={ name="Nyame Helm", augments={'Path: B',}},

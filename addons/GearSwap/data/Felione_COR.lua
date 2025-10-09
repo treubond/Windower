@@ -141,8 +141,8 @@ function get_sets()
 		neck="Sanctity Necklace", -- 7
 		waist="Sailfi Belt +1",
 		left_ear="Eabani Earring",
-		left_ring="Mummu Ring",
-		right_ring="Meghanada Ring",
+		left_ring="Meghanada Ring",
+		right_ring="Murky Ring",
 		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dual Wield"+10','Phys. dmg. taken-10%',}},
 		--[[ ammo = Ammo.Bullet.RA,
 		head={ name="Nyame Helm", augments={'Path: B',}},
@@ -187,15 +187,15 @@ function get_sets()
 		sub="Gleti's Knife",
 		head="Malignance Chapeau",
 		body="Mummu Jacket +1",
-		hands="Mummu Wrists +1",
+		hands="Malignance Gloves",
 		legs=EMP.Legs,
 		feet="Malignance Boots",
-		neck="Sanctity Necklace",
+		neck="Iskur Gorget",
 		waist="Sailfi Belt +1",
 		left_ear="Eabani Earring",
 		right_ear="Brutal Earring",
 		left_ring="Mummu Ring",
-		right_ring="Meghanada Ring",
+		right_ring="Ilabrat Ring",
 		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dual Wield"+10','Phys. dmg. taken-10%',}},
 --[[ 		ammo = Ammo.Bullet.RA,
 		head="Malignance Chapeau",
@@ -240,7 +240,7 @@ function get_sets()
 		left_ear="Telos Earring",
 		right_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
 		left_ring="Lehko's Ring",
-		right_ring="Defending Ring",
+		right_ring="Murky Ring",
 		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
 	})
 
@@ -501,6 +501,7 @@ function get_sets()
 		feet=REL.Feet,
 		left_ear="Ishvara Earring",
 		left_ring="Sroda Ring",
+		right_ring="Cornelia's Ring",
 		back={ name="Camulus's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},
 		--[[ ammo=Ammo.Bullet.WS,
 		head={ name="Nyame Helm", augments={'Path: B',}},
@@ -601,6 +602,7 @@ function get_sets()
 
 	sets.WS["Savage Blade"] = set_combine(sets.WS, {
 		left_ring="Sroda Ring",
+		right_ring="Cornelia's Ring",
 	})
 
 	sets.WS["Fast Blade"] = set_combine(sets.WS, {})

@@ -40,11 +40,11 @@
     -- Silmaril HotKeys
     send_command('bind @f1 input //send Treubond //sm toggle')
     send_command('bind @f2 input //send Khrone //sm toggle')
-    send_command('bind @f3 input //send Hybridkiller //sm toggle')
-    send_command('bind @f4 input //send Screamineagle //sm toggle')
-    send_command('bind @f5 input //send ValarMorghulis //sm toggle')
-    send_command('bind @f6 input //send Thedoktor //sm toggle')
-    send_command('bind @f7 input //send Felione //sm toggle')
+    send_command('bind @f3 input //send Screamineagle //sm toggle')
+    send_command('bind @f4 input //send ValarMorghulis //sm toggle')
+    send_command('bind @f5 input //send Thedoktor //sm toggle')
+    send_command('bind @f6 input //send Felione //sm toggle')
+    send_command('bind @f7 input //send Hybridkiller //sm toggle')
     send_command('bind @f8 input //sm all toggle')
     send_command('bind #f input //sm all follow')
     send_command('bind #m input //sm mirror')
@@ -53,11 +53,11 @@
     --Switch focus
     send_command('bind ~f1 input //switch to Treubond')
     send_command('bind ~f2 input //switch to Khrone')
-    send_command('bind ~f3 input //switch to Hybridkiller')
-    send_command('bind ~f4 input //switch to Screamineagle')
-    send_command('bind ~f5 input //switch to ValarMorghulis')
-    send_command('bind ~f6 input //switch to Thedoktor')
-    send_command('bind ~f7 input //switch to Felione')
+    send_command('bind ~f3 input //switch to Screamineagle')
+    send_command('bind ~f4 input //switch to ValarMorghulis')
+    send_command('bind ~f5 input //switch to Thedoktor')
+    send_command('bind ~f6 input //switch to Felione')
+    send_command('bind ~f7 input //switch to Hybridkiller')
     
 
     -- Default Spell HotKeys

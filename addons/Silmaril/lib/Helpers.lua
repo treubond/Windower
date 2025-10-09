@@ -155,3 +155,10 @@ function AngleBetween(x, y)
     end
     return 0
 end
+
+function firstToUpper(str)
+    local capitalizedString = str:gsub("(%a)(%w*)", function(firstLetter, restOfString)
+        return string.upper(firstLetter) .. restOfString:lower()
+    end)
+    return capitalizedString
+end

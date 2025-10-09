@@ -208,7 +208,7 @@ do
         elseif location == 'G' then
             -- Basement G
             bitzer_distance = round(((p_loc.x - bitzer_position[3].x)^2 + (p_loc.y - bitzer_position[3].y)^2):sqrt(),1)
-            local angle = AngleBetween(bitzer_position[1].x, bitzer_position[3].y)
+            local angle = AngleBetween(bitzer_position[3].x, bitzer_position[3].y)
             local direction = GetCardinalForAngle(angle)
             lines:insert(" "..bitzer_position[3].name ..string.format('[%s]  ',string.format("%5.1f",bitzer_distance)..' - '..direction):lpad(' ',maxWidth - string.len(bitzer_position[3].name)))
             lines:insert("")
@@ -223,7 +223,7 @@ do
         elseif location == 'H' then
             -- Basement H
             bitzer_distance = round(((p_loc.x - bitzer_position[4].x)^2 + (p_loc.y - bitzer_position[4].y)^2):sqrt(),1)
-            local angle = AngleBetween(bitzer_position[4].x, bitzer_position[1].y)
+            local angle = AngleBetween(bitzer_position[4].x, bitzer_position[4].y)
             local direction = GetCardinalForAngle(angle)
             lines:insert(" "..bitzer_position[4].name ..string.format('[%s]  ',string.format("%5.1f",bitzer_distance)..' - '..direction):lpad(' ',maxWidth - string.len(bitzer_position[4].name)))
             lines:insert("")

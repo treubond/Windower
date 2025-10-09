@@ -65,9 +65,6 @@ do
                 local message = data:split('_')
                 local cmd = message[2]
 
-                -- Do not display the results of mirroring
-                if cmd ~= "results" then log(data) end
-
                 -- Check if valid message
                 if message[1] ~= get_player_id() then log('Wrong Message ['..cmd..']') return end
 
@@ -84,6 +81,7 @@ do
                 -- Notify if the versions do not match and unload the addon
                 elseif cmd == "version" then
                     info('Version miss match - unloading the in game Lua!')
+                    info('The in game lua is ['.._addon.version..'] and the Silmaril version is ['..message[3]..'].')
                     send_command('lua u silmaril')
 
                 -- Reset command from silmaril (Rest Button)
@@ -115,10 +113,12 @@ do
 
                 -- Standard commands from Silmaril
                 elseif cmd == "input" then
+                    log(data)
                     input_message(message[3],message[4],message[5],message[6],message[7])
 
                 -- Raw commands that do not require processing
                 elseif cmd == "script" then
+                    log(data)
                     send_command(to_shift_jis(message[3]))
 
                 -- Sent the skillchains to watch for

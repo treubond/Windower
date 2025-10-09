@@ -306,7 +306,7 @@ function get_sets()
         left_ear="Magnetic Earring",
         right_ear="Eabani Earring",
         left_ring="Shneddick Ring",
-        right_ring="Defending Ring", --10
+        right_ring="Murky Ring", --10
         back="Solemnity Cape", --4
     })  
     sets.me.idle.mdt = set_combine(sets.me.idle[refreshType],{

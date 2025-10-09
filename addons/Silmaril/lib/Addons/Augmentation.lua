@@ -6,19 +6,70 @@ do
         augment_1 = '',
         augment_2 = '',
         augment_3 = '',
+        style = '',
         watch_value_1 = 0,
         watch_value_2 = 0,
         watch_value_3 = 0,
         mode = '',
         delay = 2,
-        augment_mode = ''
-    }
-
+        augment_mode = ''}
     local skirmish_npc = nil
     local cape_npc = nil
+    local oseem_npc = nil
     local world = nil
     local last_trade = os.clock()
-
+    local gear_style_types = {
+        [0] = {"Melee","Magic","Techniques"},
+        [1] = {"Melee","Magic","Techniques"},
+        [2] = {"Melee","Magic","Techniques"},
+        [3] = {"Melee","Magic","Techniques"},
+        [4] = {"Melee","Magic","Techniques"},
+        [5] = {"Melee","Familiar","Techniques"},
+        [6] = {"Melee","Familiar","Techniques"},
+        [7] = {"Melee","Familiar","Techniques"},
+        [8] = {"Melee","Familiar","Techniques"},
+        [9] = {"Melee","Familiar","Techniques"},
+        [10] = {"Melee","Ranged","Magic","Familiar","Techniques"},
+        [11] = {"Melee","Ranged","Magic","Familiar","Techniques"},
+        [12] = {"Melee","Ranged","Magic","Familiar","Techniques"},
+        [13] = {"Melee","Ranged","Magic","Familiar","Techniques"},
+        [14] = {"Melee","Ranged","Magic","Familiar","Techniques"},
+        [15] = {"Magic", "Familiar","Techniques"},
+        [16] = {"Magic", "Familiar","Techniques"},
+        [17] = {"Magic", "Familiar","Techniques"},
+        [18] = {"Magic", "Familiar","Techniques"},
+        [19] = {"Magic", "Familiar","Techniques"},
+        [20] = {"Melee", "Healing","Techniques"},
+        [21] = {"Melee", "Healing","Techniques"},
+        [22] = {"Melee", "Healing","Techniques"},
+        [23] = {"Melee", "Healing","Techniques"},
+        [24] = {"Melee", "Healing","Techniques"},
+        [25] = {"Melee", "Familiar","Techniques"},
+        [26] = {"Melee", "Magic","Techniques"},
+        [27] = {"Melee", "Magic","Techniques"},
+        [28] = {"Melee","Techniques"},
+        [29] = {"Melee", "Familiar","Techniques"},
+        [30] = {"Melee","Techniques"},
+        [31] = {"Melee","Techniques"},
+        [32] = {"Melee","Techniques"},
+        [33] = {"Melee","Techniques"},
+        [34] = {"Melee","Techniques"},
+        [35] = {"Melee", "Magic","Techniques"},
+        [36] = {"Magic", "Familiar","Techniques"},
+        [37] = {"Ranged","Techniques"},
+        [38] = {"Ranged","Techniques"}, }
+    local stone_types = {
+        ["Pellucid Stones"] = 0x0000, 
+        ["Fern Stones"] = 0x0001, 
+        ["Taupe Stones"] = 0x0002, 
+        ["Dark Matter"] = 0x0003}
+    local style_types = {
+        ["Melee"] = 0x0008,
+        ["Ranged"] = 0x0108, 
+        ["Magic"] = 0x0208, 
+        ["Familiar"] = 0x0308, 
+        ["Healing"] = 0x0408,
+        ["Techniques"] = 0x050A, }
     local augment_values = {
         [-1]    = {{stat="unknown",offset=0}},
         [0x000] = {{stat="none",offset=0}},
@@ -374,39 +425,7 @@ do
         [0x71D] = {{stat="Pet:", offset=0,multiplier=0}},
         [0x71E] = {{stat="Pet:", offset=0,multiplier=0}},
         [0x71F] = {{stat="Pet:", offset=0,multiplier=0}},}
-
-    function start_augmentation()
-        world = get_info()
-        local zones = get_res_all_zones()
-        if world and zones and zones[world.zone].en == "Western Adoulin" then
-            -- get environmental variables
-            get_npc_data_augmentation()
-            -- Start the engine
-            enabled = true
-        else
-            log('Wrong Zone')
-        end
-    end
-
-    function stop_augmentation()
-        enabled = false
-    end
-
-    function get_npc_data_augmentation()
-        local mob_array = get_mob_array()
-        for id, mob in pairs(mob_array) do
-            -- Find the skirmish NPC
-            if mob and mob.name == 'Divainy-Gamainy' then
-                log('Divainy-Gamainy found!')
-                skirmish_npc = mob
-            end
-            -- Find the JSE Cape NPC
-            if mob and mob.name == 'Detrovio' then
-                log('Detrovio found!')
-                cape_npc = mob
-            end
-        end
-    end
+    local aug_npc = nil
 
     function augmentation_engine()
         if not enabled then return end
@@ -414,9 +433,11 @@ do
         if not p then enabled = false return end
         if os.clock() - last_trade > settings.delay and p.status == 0 then
             if settings.mode == 'Skirmish' then
-                trade(skirmish_npc)
+                trade_items(skirmish_npc)
             elseif settings.mode == 'Cape' then
-                trade(cape_npc)
+                trade_items(cape_npc)
+            elseif settings.mode == 'Geas Fete' then
+                trade_items(oseem_npc)
             else
                 log('Wrong Mode')
                 enabled = false
@@ -425,33 +446,113 @@ do
         end
     end
 
-    function trade(npc)
-        -- log('Trade Called')
+    -- get environmental variables
+    function start_augmentation()
+        world = get_info()
+        local zones = get_res_all_zones()
+        if world and zones and zones[world.zone].en == "Western Adoulin" then
+            get_adoulin_npc_data()
+            -- Start the engine
+            enabled = true
+        elseif world and zones and zones[world.zone].en == "Norg" then
+            get_norg_npc_data()
+            -- Start the engine
+            enabled = true
+        else
+            log('Wrong Zone')
+        end
+    end
 
-        if not npc or not npc.id or npc.distance:sqrt() > 6 then log('No target or too far away.') enabled = false return end
+    function stop_augmentation()
+        log('Stopping Augs')
+        enabled = false
+        -- special abort due to Oseem
+        if aug_npc and oseem_npc and oseem_npc.index == aug_npc.index then
+            log('Reset Oseem')
+            reject(oseem_npc)
+        end
+    end
 
-        -- Find the item data
+    function get_adoulin_npc_data()
+        local mob_array = get_mob_array()
+        for id, mob in pairs(mob_array) do
+            -- Find the skirmish NPC
+            if mob and mob.name == 'Divainy-Gamainy' then
+                log('Divainy-Gamainy found!')
+                skirmish_npc = mob
+                skirmish_npc.reject_option = 262
+                skirmish_npc.reject_unknown = 0
+                skirmish_npc.accept_option = 7
+            end
+            -- Find the JSE Cape NPC
+            if mob and mob.name == 'Detrovio' then
+                log('Detrovio found!')
+                cape_npc = mob
+                cape_npc.reject_option = 262
+                cape_npc.reject_unknown = 0
+                cape_npc.accept_option = 7
+            end
+        end
+    end
+        
+    function get_norg_npc_data()
+        local mob_array = get_mob_array()
+        for id, mob in pairs(mob_array) do
+            -- Find the Oseem NPC
+            if mob and mob.name == 'Oseem' then
+                log('Oseem found!')
+                oseem_npc = mob
+                oseem_npc.reject_option = 0
+                oseem_npc.reject_unknown = 16384
+                oseem_npc.accept_option = 9
+            end
+        end
+    end
+
+    function trade_items(npc)
+        if not npc or not npc.id or npc.distance:sqrt() > 6 then info('No target or too far away!') enabled = false return end
+
+        -- Find the base item data
         local base_item = get_item_res(settings.trade_item)
-        local material_item = get_item_res(settings.trade_material)
+        if not base_item then info('Unable to find base item data ['..settings.trade_item..']!') enabled = false return end
 
-        if not base_item or not material_item then info('Unable to find items') enabled = false return end
+        -- Find the material item data
+        local material_item = nil
+        if settings.mode ~= 'Geas Fete' then
+            material_item = get_item_res(settings.trade_material)
+        else
+            material_item = settings.trade_material
+        end
+        if not material_item then info('Unable to find materials data ['..settings.trade_material..']!') enabled = false return end
 
-        -- Grab the player inventory
+        -- Grab the player inventory to determine index
         local inventory = get_items(0)
-        if not inventory then info('Unable to load inventory') enabled = false return end
+        if not inventory then info('Unable to load inventory!') enabled = false return end
 
         local base_index = find_item(inventory, base_item.id)
-        local material_index = find_item(inventory, material_item.id)
+        if not base_index then info('Unable to find base item ['..settings.trade_item..'] in your inventory!') enabled = false return end
 
-        if not base_index or not material_index then log('Unable to find items in your inventory') enabled = false return end
+        local material_index = nil
+        local material_amount = 1
+        local number_of_items = 2
+        if settings.mode ~= 'Geas Fete' then
+            material_index = find_item(inventory, material_item.id)
+        else
+            material_index = 0
+            material_amount = 0
+            number_of_items = 1
+        end
+        if not material_index then log('Unable to find materials ['..settings.trade_material..'] in your inventory!') enabled = false return end
 
         -- Item Count, Item Index, Target Index, Number of Items
         local menu_item = 'C4I11C10HI':pack(0x36,0x20,0x00,0x00,npc.id,
-        1,1,0,0,0,0,0,0,0,0x00,
+        1,material_amount,0,0,0,0,0,0,0,0x00,
         base_index,material_index,0,0,0,0,0,0,0,0x00,
-        npc.index,2)
+        npc.index,number_of_items)
 
         last_trade = os.clock()
+        -- Store which NPC is being used to cancel if stopped
+        aug_npc = npc
         inject_packet_outgoing(0x36, menu_item)
     end
 
@@ -474,8 +575,10 @@ do
         return nil
     end
 
+    -- 0x034 response packet
     function augmentation_npc_response(packet)
-        
+        if not enabled then return end    
+
         -- Alluvian Skirmish NPC
         if skirmish_npc and skirmish_npc.index == packet['NPC Index'] then
 
@@ -484,7 +587,6 @@ do
             -- New parameters
             local newAugs = packet['Menu Parameters']:sub(21)
             local results = decode_augment(newAugs)
-            log(results)
 
             -- Inject the correct packets
             process_response(results, skirmish_npc)
@@ -509,8 +611,77 @@ do
             return true
         end
 
-        -- Oseem
+        -- Oseem initial trade
+        if oseem_npc and oseem_npc.index == packet['NPC Index'] then
+            -- Store the Menu ID
+            oseem_npc.menu = packet['Menu ID']
+            -- Log the state of the materials
+            oseem_npc.pellucid = packet['Menu Parameters']:byte(1)
+            oseem_npc.fern = packet['Menu Parameters']:byte(2)
+            oseem_npc.taupe = packet['Menu Parameters']:byte(3)
+            oseem_npc.dark = packet['Menu Parameters']:byte(4)
+            -- This sets the possible styles based off the gear (index in the gear_style_types table)
+            oseem_npc.gear = packet['Menu Parameters']:byte(5)
+            -- Send the response to set the style and block menu if valid
+            if submit_response(settings.style, settings.trade_material) then 
+                return true
+            else
+                stop_augmentation()
+            end
+        end
 
+    end
+
+    function submit_response(style,stone)
+        if not style or not stone then log('Abort Submit Response') return false end
+        log('Style is ['..style..'] and using Stone ['..stone..'].')
+
+        -- Check for sufficient Stones
+        if stone == "Pellucid Stones" then 
+            if oseem_npc.pellucid < 1 then info('Out of materials!') return false 
+            else oseem_npc.pellucid = oseem_npc.pellucid -1 end
+        elseif stone == "Fern Stones" then
+            if oseem_npc.fern < 1 then info('Out of materials!') return false 
+            else  oseem_npc.fern = oseem_npc.fern -1 end
+        elseif stone == "Taupe Stones" then
+            if oseem_npc.taupe < 1 then info('Out of materials!') return false 
+            else oseem_npc.taupe = oseem_npc.taupe -1 end
+        elseif stone == "Dark Matter" then
+            if oseem_npc.dark < 1 then info('Out of materials!') return false 
+            else oseem_npc.dark = oseem_npc.dark -1 end
+        else return false end
+
+        local item_styles = gear_style_types[oseem_npc.gear]
+
+        if not item_styles then info('Style not found!') return false end
+
+        if item_styles[1] ~= style and item_styles[2] ~= style and item_styles[3] ~= style and item_styles[4] ~= style and item_styles[5] ~= style then info('Wrong style set for the item!') return false end
+
+        --info('Materials: Pellucid ['..oseem_npc.pellucid..'], Fern ['..oseem_npc.fern..'], Taupe ['..oseem_npc.taupe..'], Dark ['..oseem_npc.dark..']')
+
+        local inject = new_packet("outgoing", 0x5B, {
+            ['Target'] = oseem_npc.id,
+            ['Option Index'] = style_types[style],
+            ['_unknown1'] = stone_types[stone],
+            ['Target Index'] = oseem_npc.index,
+            ['Automated Message'] = true,
+            ['Zone'] = world.zone,
+            ['Menu ID'] = oseem_npc.menu
+        })
+        inject_packet(inject)
+        --packet_log(inject, "outgoing")
+        return true
+    end
+
+    -- Process the augment respnose 0x05C
+    function start_oseem(data)
+        local packet = parse_packet('incoming', data)
+        -- New parameters
+        local newAugs = packet['Menu Parameters']:sub(21)
+        local results = decode_augment(newAugs)
+
+        -- Inject the correct packets
+        process_response(results, oseem_npc)
     end
 
     function process_response(results, npc)
@@ -528,6 +699,7 @@ do
         if settings.augment_mode == 'or' then
             if augment_1_results or augment_2_results or augment_3_results then
                 match = true
+                info('Match Found!')
             end
         else
             -- Three Augments
@@ -535,35 +707,55 @@ do
                 log('3 Augments detected')
                 if augment_1_results and augment_2_results and augment_3_results then
                     match = true
-                    info('Conditions met!')
+                    info('Match Found!')
                 end
             -- Two Augments
             elseif settings.watch_value_1 ~= nil and settings.watch_value_2 ~= nil then
                 log('2 Augments detected')
                 if augment_1_results and augment_2_results then
                     match = true
-                    info('Conditions met!')
+                    info('Match Found!')
                 end
             -- One Augments
             elseif settings.watch_value_1 ~= nil then
                 log('1 Augments detected')
                 if augment_1_results then
                     match = true
-                    info('Conditions met!')
+                    info('Match Found!')
                 end
             end
         end
 
         -- Log the values
+        local display_values = ''
+        local count = 1
         for k,v in pairs(results) do
-            info(k..' '..v) 
+            display_values = display_values..firstToUpper(k)..' ['..v..'], '
+            count = count + 1
         end
+        display_values = display_values:sub(1, #display_values - 2)
+        info(display_values) 
 
         if match then
             enabled = false
             accept(npc)
         else
-            reject(npc)
+            if oseem_npc and npc.index == oseem_npc.index then
+                log('Oseem continue')
+                if settings.delay then
+                    coroutine.schedule(delay_augment, settings.delay)
+                else
+                    stop_augmentation()
+                end
+            else
+                reject(npc)
+            end
+        end
+    end
+
+    function delay_augment()        
+        if not submit_response(settings.style, settings.trade_material) then 
+            stop_augmentation()
         end
     end
 
@@ -577,7 +769,6 @@ do
                 local augment_string = results[message[1]]
                 local augment_value = math.abs(tonumber(augment_string))
                 if augment_value >= value then
-                    info('Match found!')
                     return true
                 else
                     info('Augment ['..augment..'] with value ['..augment_string..'] found but needs ['..value..'] or more to match.')
@@ -587,13 +778,12 @@ do
 
         -- Loop through to find single augments
         for k,v in pairs(results) do
-            if k == augment then
+            if k:lower() == augment then
                 local augment_value = math.abs(tonumber(v))
                 if augment_value >= value then
-                    info('Match found!')
                     return true
                 else
-                    info('Augment ['..augment..'] with value ['..v..'] found but needs ['..value..'] or more to match.')
+                    info('Augment ['..augment..'] with value ['..augment_value..'] found but needs ['..value..'] or more to match.')
                 end
             end
             -- An unknown Augment Found
@@ -607,45 +797,43 @@ do
 
     function reject(npc)
         local inject = new_packet("outgoing", 0x5B, {
-                    ['Target'] = npc.id,
-                    ['Option Index'] = 262,
-                    ['Target Index'] = npc.index,
-                    ['Automated Message'] = false,
-                    ['Zone'] = world.zone,
-                    ['Menu ID'] = npc.menu
+                ['Target'] = npc.id,
+                ['Option Index'] = npc.reject_option,
+                ['Target Index'] = npc.index,
+                ['Automated Message'] = false,
+                ['Zone'] = world.zone,
+                ['Menu ID'] = npc.menu,
+                ['_unknown1'] = npc.reject_unknown
         })   
         inject_packet(inject)
-        -- packet_log(inject, "outgoing")
+        --packet_log(inject, "outgoing")
     end
 
     function accept(npc)
         local inject = new_packet("outgoing", 0x5B, {
                 ['Target'] = npc.id,
-                ['Option Index'] = 7,
+                ['Option Index'] = npc.accept_option,
                 ['Target Index'] = npc.index,
                 ['Automated Message'] = false,
                 ['Zone'] = world.zone,
                 ['Menu ID'] = npc.menu
             })
         inject_packet(inject)
-        -- packet_log(inject, "outgoing")
+        --packet_log(inject, "outgoing")
     end
 
     function decode_augment(str)
         local tab = augments_to_table(str:sub(3,12))
 	    local res = T{}
-	
 	    for k,v in pairs(tab) do
 		    local augs = get_augment(v[1])
-		
-		    for aug in augs:it() do
+			for aug in augs:it() do
 			    if res:containskey(aug) then
 				    res[aug] = res[aug] + v[2]
 			    else
 				    res[aug] = v[2]
 			    end
 		    end
-		
 	    end
 	    return res
     end
@@ -666,7 +854,6 @@ do
 			    ret:append(v.stat:lower())	
 		    end
 	    end
-	
 	    return ret
     end
 

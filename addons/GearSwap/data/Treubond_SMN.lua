@@ -653,7 +653,7 @@ function get_sets()
 		left_ear="Malignance Earring",
 		right_ear={ name="Beck. Earring", augments={'System: 1 ID: 1676 Val: 0','Pet: Accuracy+6 Pet: Rng. Acc.+6','Pet: Mag. Acc.+6',}},
 		left_ring="Shneddick Ring",
-		right_ring="Defending Ring",
+		right_ring="Murky Ring",
 		back="Solemnity Cape",
 		-- main="Mpaca's Staff",
 		-- sub="Oneiros Grip",

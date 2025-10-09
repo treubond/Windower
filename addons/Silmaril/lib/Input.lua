@@ -1,6 +1,5 @@
 do
     local is_japanese = is_japanese()
-    local hover_shot_ID = get_res_all_buffs():with('en','Hover Shot').id
     local watch_spell = nil
 
     function input_message(type, index, param, option, option2)
@@ -12,9 +11,7 @@ do
         local pt_loc = get_party_location()
         local target = pt_loc[tonumber(index)]
 
-        if target then 
-            log('Using Party Table')
-        else
+        if not target then 
             target = get_mob_by_index(index)
             if not target then
                 target = get_mob_by_id(index)
@@ -127,10 +124,11 @@ do
             Action_Message('0x037',target,param)
 
         elseif type == "Message" then
-            if param == "0" then send_chat('/tell '..target.name..' '..option..'') -- Tell
-            elseif param == "1" then send_chat('/party '..option..'') -- Party
-            elseif param == "2" then send_chat('/echo '..option..'') -- Echo player only
-            elseif param == "3" then send_chat('/echo '..option..'') send_ipc('silmaril message '..option) end -- Echo party
+            if param == "1" then send_chat('/echo '..option..'') -- Echo player only
+            elseif param == "2" then send_chat('/echo '..option..'') send_ipc('silmaril message '..option) -- Echo party
+            elseif param == "3" then send_chat('/tell '..target.name..' '..option..'') -- Tell
+            elseif param == "4" then send_chat('/party '..option..'') -- Party
+            end
 
         elseif type == "Mirror" then
             local type = tonumber(param)
@@ -155,7 +153,7 @@ do
 
             -- Mirror Message
             elseif type == 2 then
-
+                log('Mirror Message Recieved From Silmaril')
                 npc_build_message(target, option)
 
             -- Spare
@@ -266,6 +264,7 @@ do
             send_chat(command)
             log(command)
         elseif category == '0x10' then
+            set_command_shot(true)
             command = '/ra '..target.id
             send_chat(command)
             log(command)

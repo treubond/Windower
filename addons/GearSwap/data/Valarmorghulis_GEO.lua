@@ -113,7 +113,7 @@ function get_sets()
 		neck="Bagua Charm +2",
 		waist="Olympus Sash",
 		left_ring="Metamor. Ring +1",
-		right_ring="Jhakri Ring",
+		right_ring="Murky Ring",
 		back="Solemnity Cape",
 --[[ 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 		head="Azimuth Hood +3", -- 11/11
@@ -141,6 +141,7 @@ function get_sets()
 	sets.Idle.Pet = set_combine( sets.Idle, { --2278/1482
 		head=EMPY.Head, -- 11/11
 		neck="Bagua Charm +2",
+		left_ring="Murky Ring",
 		--left_ring="Defending Ring",
 		--right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
 		--hands="Geo. Mitaines +3",
@@ -148,7 +149,7 @@ function get_sets()
 
 	--Used to swap into movement gear when the player is moving and not engaged
 	sets.Movement = {
-		right_ring="Shneddick Ring",
+		left_ring="Shneddick Ring",
 		--left_ring="Defending Ring",
 		--feet="Geo. Sandals +3",
 	}
@@ -206,6 +207,7 @@ function get_sets()
 		head="Jhakri Coronal +2",
 		body="Jhakri Robe +2",
 		feet="Jhakri Pigaches +2",
+		neck="Voltsurge Torque", -- 4
 		right_ring="Kishar Ring", -- 4
 		right_ear="Malignance Earring", -- 4
 --[[ 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}}, -- 3
@@ -277,6 +279,7 @@ function get_sets()
 		feet=Telchine.Feet,
 		--neck="Loricate Torque +1",
 		waist="Embla Sash",
+		left_ring="Murky Ring",
 		--[[ left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
 		right_ear="Etiolation Earring",
 		left_ring="Defending Ring",
@@ -399,6 +402,7 @@ function get_sets()
 		neck="Bagua Charm +2",
 		legs=RELIC.Legs, -- 21
 		feet=EMPY.Feet, -- 30
+		left_ring="Murky Ring",
 		--[[ main={ name="Idris", augments={'Path: A',}},
 		sub="Genmei Shield",
 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},

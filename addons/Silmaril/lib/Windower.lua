@@ -78,6 +78,7 @@ do
         end)
 
         windower.register_event('chat message', function(message,sender,mode,gm)
+            if get_protection() and get_name_cache()[sender] then sender = get_name_cache()[sender] end
             if mode == 3 then sender = sender..'>>' end
             que_packet('chat_'..mode..'_'..sender..'_'..from_shift_jis(message))
 	    end)
@@ -178,11 +179,26 @@ do
 
     function get_mob_by_id(value)
         if not value then return end
-	    return windower.ffxi.get_mob_by_id(value)
+        local mob = windower.ffxi.get_mob_by_id(value)
+        if not mob then return end
+        -- Round to two digits
+        mob.x = round(mob.x, 2)
+        mob.y = round(mob.y, 2)
+        mob.z = round(mob.z, 2)
+        mob.heading = round(mob.heading, 2)
+	    return mob
     end
 
     function get_mob_by_index(value)
-	    return windower.ffxi.get_mob_by_index(value)
+        if not value then return end
+        local mob = windower.ffxi.get_mob_by_index(value)
+        if not mob then return end
+        -- Round to two digits
+        mob.x = round(mob.x, 2)
+        mob.y = round(mob.y, 2)
+        mob.z = round(mob.z, 2)
+        mob.heading = round(mob.heading, 2)
+	    return mob
     end
 
     function get_mob_array()

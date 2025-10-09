@@ -61,7 +61,7 @@ function get_sets()
 	EMPY.Head = "Arbatel Bonnet +2"
 	EMPY.Body = ""
 	EMPY.Hands = "Arbatel Bracers +2"
-	EMPY.Legs = ""
+	EMPY.Legs = "Arbatel Pants +2"
 	EMPY.Feet = ""
 
 
@@ -70,14 +70,12 @@ function get_sets()
 
 	sets.Weapons['Musa'] ={
 		main="Musa", --{ name="Musa", augments={'Path: C',}},
-		sub="Kaja Grip",
-		--sub="Enki Strap",
+		sub="Enki Strap",
 	}
 
 	sets.Weapons['Mpaca'] ={
 		main={ name="Mpaca's Staff", augments={'Path: A',}},
-		sub="Kaja Grip",
-		--sub="Enki Strap",
+		sub="Enki Strap",
 	}
 
 	sets.Weapons['Unlocked'] ={
@@ -103,14 +101,14 @@ function get_sets()
 		head=EMPY.Head,
 		body="Jhakri Robe +2",
 		hands="Jhakri Cuffs +1",
-		legs="Jhakri Slops +1",
+		legs=EMPY.Legs,
 		feet="Jhakri Pigaches +2",
-		neck="Sanctity Necklace",
-		waist="Refoccilation Stone",
+		neck="Loricate Torque +1",
+		waist="Plat. Mog. Belt",
 		left_ear="Lugalbanda Earring",
 		right_ear="Malignance Earring",
-		left_ring="Kishar Ring",
-		right_ring="Jhakri Ring",
+		left_ring="Gurebu's Ring",
+		right_ring="Stikini Ring +1",
 		back="Solemnity Cape",
 --[[ 		main={ name="Mpaca's Staff", augments={'Path: A',}},
 		sub="Enki Strap",
@@ -143,6 +141,7 @@ function get_sets()
 	sets.Idle.Sublimation = set_combine(sets.Idle, {
 		--head="Acad. Mortar. +3", -- +4 Submlimation when active
 		--right_ring="Defending Ring",
+		right_ring="Murky Ring",
 	    waist="Embla Sash", -- +3 Submlimation when active
 	})
 
@@ -164,6 +163,8 @@ function get_sets()
 	sets.OffenseMode = {
 		head=EMPY.Head,
 		hands=EMPY.Hands,
+		legs=EMPY.Legs,
+		neck="Loricate Torque +1",
 		--[[ ammo="Staunch Tathlum +1",
 		head="Arbatel Bonnet +3",
 		body="Arbatel Gown +3",
@@ -193,15 +194,15 @@ function get_sets()
 
 	sets.Precast.FastCast = {
 		main="Musa",
-		sub="Kaja Grip",
+		sub="Enki Strap",
 		ammo="Hydrocera",
 		head="Jhakri Coronal +2",
 		body="Jhakri Robe +2",
 		hands="Jhakri Cuffs +1",
 		legs="Jhakri Slops +1",
 		feet="Jhakri Pigaches +2",
-		neck="Sanctity Necklace",
-		waist="Refoccilation Stone",
+		neck="Voltsurge Torque", -- 4
+		waist="Embla Sash",
 		left_ear="Loquac. Earring",
 		right_ear="Malignance Earring",
 		left_ring="Kishar Ring",
@@ -227,7 +228,7 @@ function get_sets()
 
 	sets.Precast.Enhancing = set_combine(sets.Precast.FastCast, {})
 
-	sets.Precast.Cure = set_combine(sets.Precast.FastCast, {})
+	sets.Precast.Cure = set_combine(sets.Precast.FastCast, {left_ear="Mendi. Earring",})
 
 	-- Swaps for Grimoire Fast Cast (Should be over 80% FC)
 	sets.Precast.Grimoire = {}
@@ -268,21 +269,21 @@ function get_sets()
 
 	-- Cure Set
 	sets.Midcast.Cure = {
-		main="Daybreak",
+		main="Daybreak", -- 30
 		sub="Ammurapi Shield",
 		ammo="Hydrocera",
 		head=EMPY.Head,
 		body="Jhakri Robe +2",
-		hands=Telchine.Hands,
-		legs="Jhakri Slops +1",
+		hands=Telchine.Hands, --10
+		legs=EMPY.Legs,
 		feet="Jhakri Pigaches +2",
 		neck="Sanctity Necklace",
 		waist="Refoccilation Stone",
-		left_ear="Loquac. Earring",
+		left_ear="Mendi. Earring", --5
 		right_ear="Malignance Earring",
 		left_ring="Kishar Ring",
 		right_ring="Metamor. Ring +1",
-		back="Solemnity Cape",
+		back="Solemnity Cape", --7
 		--[[ main={ name="Musa", augments={'Path: C',}},
 		sub="Enki Strap",
 		ammo="Hasty Pinion +1",
@@ -313,7 +314,7 @@ function get_sets()
 	-- Enhancing Skill
 	sets.Midcast.Enhancing = {
 	    main="Musa",
-		sub="Kaja Grip",
+		sub="Enki Strap",
 		ammo="Hydrocera",
 		head=Telchine.Head,
 		body=Telchine.Body,
@@ -321,7 +322,7 @@ function get_sets()
 		legs=Telchine.Legs,
 		feet=Telchine.Feet,
 		neck="Sanctity Necklace",
-		waist="Olympus Sash",
+		waist="Embla Sash",
 		left_ear="Loquac. Earring",
 		right_ear="Malignance Earring",
 		left_ring="Kishar Ring",
@@ -365,6 +366,7 @@ function get_sets()
 	sets.Midcast.Enfeebling = {
 		head=EMPY.Head,
 		hands=EMPY.Hands,
+		legs=EMPY.Legs,
 		--[[ ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
 		head="Acad. Mortar. +3",
 		body="Acad. Gown +3",
@@ -457,6 +459,8 @@ function get_sets()
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, {
 		head=EMPY.Head,
+		legs=EMPY.Legs,
+		left_ring="Murky Ring",
 		--[[ ammo="Hasty Pinion +1",
 		head="Arbatel Bonnet +3",
 		body="Arbatel Gown +3",
@@ -488,8 +492,8 @@ function get_sets()
 	sets.Immanence = { hands=EMPY.Hands, }
 	sets.Ebullience = { head=EMPY.Head, }
 	sets.Rapture = { head=EMPY.Head, }
-	sets.Penury = { --[[ legs="Arbatel Pants +3", ]] } -- not swapped due to duration
-	sets.Parsimony = { --[[ legs="Arbatel Pants +3", ]] }
+	sets.Penury = { legs=EMPY.Legs, } -- not swapped due to duration
+	sets.Parsimony = { legs=EMPY.Legs, }
 	sets.Klimaform = { --[[ feet="Arbatel Loafers +3", ]] }
 	sets.Storms = { --[[ feet="Pedagogy Loafers +3", ]] }
 

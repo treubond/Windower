@@ -210,13 +210,13 @@ function get_sets()
 		hands=EMP.HND,
 		legs=INY.LEG,
 		feet="Nyame Sollerets",
-		neck="Sanctity Necklace",
-		waist="Embla Sash",
-		left_ear="Telos Earring",
+		neck="Loricate Torque",
+		waist="Plat. Mog. Belt",
+		left_ear="Odnowa Earring +1",
 		right_ear="Ethereal Earring",
-		left_ring="Defending Ring",
-		right_ring="Stikini Ring +1",
-		back="Solemnity Cape",
+		left_ring="Murky Ring",
+		right_ring="Chirich Ring +1",
+		back=JSE.DBL,
 		--[[ range=Instrument.Idle,  -- 4/0
 		head="Fili Calot +3", -- 11/11
 		body="Bunzi's Robe", -- 10/10
@@ -362,7 +362,7 @@ function get_sets()
 		waist="Embla Sash",
 		left_ear="Odnowa Earring",
 		right_ear="Odnowa Earring +1",
-		left_ring="Defending Ring",
+		left_ring="Murky Ring",
 		right_ring="Stikini Ring +1",
 		back=JSE.DBL,
 		--[[ head="Fili Calot +3",
@@ -523,7 +523,7 @@ function get_sets()
 		ammo="Yamarang", -- 5
 		--body={ name="Gleti's Cuirass", augments={'Path: A',}}, -- 10
 		--hands="Slither Gloves +1", -- 5
-		--legs="Dashing Subligar", -- 10
+		legs="Dashing Subligar", -- 10
 	}) -- 30% Potency
 
 	--Default WS set base

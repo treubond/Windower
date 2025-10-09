@@ -141,7 +141,7 @@ function get_sets()
 		left_ear="Eabani Earring",
 		right_ear="Odnowa Earring +1",
 		left_ring="Shneddick Ring",
-		right_ring="Defending Ring",
+		right_ring="Murky Ring",
 		back=Ogma.DA,
 		--[[ ammo = "Staunch Tathlum +1",
 		head = "Nyame Helm",
@@ -199,7 +199,7 @@ function get_sets()
 		left_ear="Eabani Earring",
 		right_ear="Odnowa Earring +1",
 		left_ring="Shneddick Ring",
-		right_ring="Defending Ring",
+		right_ring="Murky Ring",
 		back=Ogma.DA,
 		--[[ ammo = "Yamarang",
 		head = "Nyame Helm",
@@ -495,10 +495,12 @@ function get_sets()
 	------------------- 
 	
 	sets.TankingTP = {}
-	sets.TankingTP.index = { 'Tank', 'DDHyb', 'Phalanx'} --'Subtleblow', 'DDHyb', 'MagicRes', 'MagicParry', 'Ailment', 'MagicEva', 'Phalanx'}
+	sets.TankingTP.index = { 'Tank', 'DDHyb', 'MagicRes', 'Phalanx'} --'Subtleblow', 'DDHyb', 'MagicRes', 'MagicParry', 'Ailment', 'MagicEva', 'Phalanx'}
 	TankingTP_ind = 1
 	
 	sets.TankingTP.Tank = {
+		main={ name="Epeolatry", augments={'Path: A',}},
+		sub="Utu Grip",
 		ammo="Staunch Tathlum +1",
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body=EMPY.Body,
@@ -573,7 +575,20 @@ function get_sets()
 	})
 	--Max resist
 	sets.TankingTP.MagicRes = set_combine(sets.TankingTP.Tank, {
-		neck = "Warder's Charm +1",
+		ammo="Staunch Tathlum +1", -- 3
+		head={ name="Nyame Helm", augments={'Path: B',}}, --7
+		body=EMPY.Body, -- convert 7% physical
+		hands="Nyame Gauntlets", --7
+		--hands=EMPY.Hands,
+		legs=EMPY.Legs, --12
+		feet=EMPY.Feet, --10
+		neck="Warder's Charm +1",
+		waist="Plat. Mog. Belt", --3
+		left_ear="Odnowa Earring +1", --3
+		right_ear="Erilaz Earring", 
+		left_ring="Shadow Ring",
+		right_ring="Moonlight Ring", --5
+		back=Ogma.DA, --10/0
 		--[[ ammo = "Staunch Tathlum +1",
 		head = "Nyame Helm",
 --		neck = "Futhark Torque +2",
@@ -687,6 +702,7 @@ function get_sets()
 	}
 
 	sets.Resolution.AttackCap = set_combine(sets.Resolution.AttackUncap, {
+		right_ring="Sroda Ring",
 		--[[ ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head={ name="Adhemar Bonnet +1", augments={'STR+12','DEX+12','Attack+20',}},
 		body="Ayanmo Corazza +2",
@@ -753,6 +769,7 @@ function get_sets()
 	}
 		
 	sets.Dimidiation.AttackCap = set_combine(sets.Dimidiation.AttackUncap, {
+		right_ring="Sroda Ring",
 		--[[ ammo="Knobkierrie",
 		head = "Nyame Helm",
 		neck="Caro Necklace",
@@ -1033,7 +1050,7 @@ function get_sets()
 		ring2 = "Kunaji Ring", ]]
 	})
 	--Spell Interruption Rate--
-	sets.SIR = { -- 109
+	sets.SIR = { -- 112
 		ammo="Staunch Tathlum +1", -- 11
 		head=EMPY.Head, -- 20
 		body="Nyame Mail", -- 0
@@ -1044,7 +1061,7 @@ function get_sets()
 		waist="Rumination Sash", -- 10
 		left_ear="Odnowa Earring +1", -- 0
 		right_ear="Magnetic Earring", -- 8
-		left_ring="Defending Ring", -- 0
+		left_ring="Murky Ring", -- 3
 		right_ring="Meridian Ring", -- 0
 		back=Ogma.SIR, -- 10
 		--[[ ammo = "Staunch Tathlum +1",
@@ -1065,7 +1082,7 @@ function get_sets()
 	--Enmity Set--
 	
 	sets.Enmity = {
-        ammo="Crepuscular Pebble",
+        ammo="Sapience Orb", --2
         head=EMPY.Head,
         body="Emet Harness +1", --10
         hands=EMPY.Hands,
@@ -1073,10 +1090,10 @@ function get_sets()
         feet=EMPY.Feet,
         neck="Moonlight Necklace", --15
         waist="Plat. Mog. Belt",
-        left_ear="Cryptic Earring",
+        left_ear="Cryptic Earring", -- 4
         right_ear="Magnetic Earring",
-        left_ring="Odium Ring",
-        right_ring="Petrov Ring",
+        left_ring="Odium Ring", -- 4
+        right_ring="Supershear Ring", -- 5
         back=Ogma.SIR,
 		--[[ ammo = "Sapience Orb",
 		head = "Nyame Helm",
@@ -1175,7 +1192,7 @@ function get_sets()
 		left_ear="Odnowa Earring +1",
 		right_ear="Magnetic Earring",
 		left_ring="Moonlight Ring",
-		right_ring="Defending Ring",
+		right_ring="Murky Ring",
 		back=Ogma.SIR,
 		--[[ ammo="Staunch Tathlum +1",
 		head="Erilaz Galea +3",
@@ -1325,8 +1342,10 @@ function get_sets()
 	sets.JA = {}
 	
 	sets.JA.Lunge = {
+		neck = "Baetyl Pendant",
 		hands = "Agwu's Gages",
 		feet = "Agwu's Pigaches",
+		right_ring = "Mujin Band",
 		--[[ ammo = "Pemphredo Tathlum",
 		head = "Agwu's Cap",
 		neck = "Baetyl Pendant",
@@ -1410,6 +1429,19 @@ function get_sets()
 	})
 	--One For All is HP * .2 = Magic Damage Reduction--
 	sets.JA.One = {
+	    ammo="Staunch Tathlum +1",
+		head=EMPY.Head,
+		body=AF.Body,
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
+		neck="Sacro Gorget",
+		waist="Plat. Mog. Belt",
+		left_ear="Eabani Earring",
+		right_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
+		left_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
+		right_ring="Moonlight Ring",
+		back="Xucau Mantle",
 		--[[ ammo = "Staunch Tathlum +1",
 		head = "Runeist Bandeau +3",
 		neck = "Unmoving Collar +1",
@@ -1441,7 +1473,7 @@ function get_sets()
 	sets.precast.FC = {}
 
 	sets.precast.FC.Standard = {
-		ammo="Staunch Tathlum +1",
+		ammo="Sapience Orb", --2
 		head=AF.Head,
 		body=EMPY.Body,
 		hands={ name="Agwu's Gages", augments={'Path: A',}},
@@ -1452,7 +1484,7 @@ function get_sets()
 		left_ear="Odnowa Earring +1",
 		right_ear="Loquac. Earring",
 		left_ring="Kishar Ring",
-		right_ring="Defending Ring",
+		right_ring="Murky Ring",
 		back=Ogma.SIR,
 		--[[ ammo = "Sapience Orb", --2 Fast Cast
 		head = "Runeist Bandeau +3", --14 Fast Cast

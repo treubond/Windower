@@ -1,0 +1,17 @@
+sets.exported={
+    main="Tokko Tachi",
+    sub="Utu Grip",
+    ammo="Oshasha's Treatise",
+    head="Kasuga Kabuto +2",
+    body="Kasuga Domaru +2",
+    hands="Kasuga Kote +2",
+    legs="Nyame Flanchard",
+    feet="Nyame Sollerets",
+    neck="Rep. Plat. Medal",
+    waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+    left_ear="Brutal Earring",
+    right_ear="Ishvara Earring",
+    left_ring="Petrov Ring",
+    right_ring="Chirich Ring +1",
+    back={ name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
+}

@@ -79,25 +79,30 @@ do
                         local w = get_world()
 
                         -- Normal interactions
-                        if old_status == 4 and p.status == 0 and get_mirror_release() and not get_buy_sell() then
+                        if old_status == 4 and p.status == 0 and get_mirror_release() and not get_buy_sell() and not get_trade() then
                             -- Player is released via status change (non standard)
                             log("Mirror sequence completed via status change")
                             npc_mirror_complete()
                             clear_npc_data()
-                        end
 
                         -- Buy/Sell interactions
-                        if get_buy_sell() and old_menu and not w.menu_open then
+                        elseif get_buy_sell() and old_menu and not w.menu_open then
                             log("Buy/Sell sequence completed via status change")
                             npc_mirror_complete()
                             clear_npc_data()
-                        end
 
                         -- Trade action
-                        if get_trade() and now - get_message_time() > 4 and p.status ~= 4 then
+                        elseif get_trade() and now - get_message_time() > 4 and p.status ~= 4 then
                             log("Trade sequence completed via time out")
                             npc_mirror_complete()
                             clear_npc_data()
+
+                        elseif old_status == 0 and p.status == 0 and get_mirror_release() and not get_buy_sell() and not get_trade() and now - get_message_time() > 5 then
+                            -- Player is released via status change (non standard)
+                            log("Mirror sequence completed via poke")
+                            npc_mirror_complete()
+                            clear_npc_data()
+
                         end
 
                         old_status = p.status

@@ -1,0 +1,11 @@
+/warp2 <p5>;
+wait 6;
+/warp2 <p4>;
+wait 6;
+/warp2 <p3>;
+wait 6;
+/warp2 <p2>;
+wait 6;
+/warp2 <p1>;
+wait 5;
+/warp

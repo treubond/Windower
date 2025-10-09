@@ -254,8 +254,8 @@ function init_gear_sets()
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         left_ear="Thrud Earring",
         right_ear="Moonshade Earring",
-        left_ring="Regal Ring",
-        --left_ring="Sroda Ring",
+        --left_ring="Regal Ring",
+        left_ring="Sroda Ring",
         right_ring="Niqmaddu Ring",
         back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},
     }
@@ -359,7 +359,7 @@ function init_gear_sets()
         left_ear="Odnowa Earring +1",
         right_ear="Boii Earring +1",
         left_ring="Chirich Ring +1",
-        right_ring="Defending Ring",
+        right_ring="Moonlight Ring",
         back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
     }
 	
@@ -377,7 +377,7 @@ function init_gear_sets()
         body="Sakpata's Plate", -- 10
         hands={ name="Sakpata's Gauntlets", augments={'Path: A',}}, -- 8
         legs="Pumm. Cuisses +3", -- PDT 5
-        feet="Pumm. Calligae +3", 
+        feet="Pumm. Calligae +4", 
         neck={ name="War. Beads +1", augments={'Path: A',}},
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         left_ear="Schere Earring",

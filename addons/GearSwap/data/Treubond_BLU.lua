@@ -395,7 +395,7 @@ function init_gear_sets()
         left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
         right_ear="Hashi. Earring +1",
         left_ring="Lehko's Ring",
-        right_ring="Rajas Ring",
+        right_ring="Sroda Ring",
         back={ name="Rosmerta's Cape", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
     }
 
@@ -581,7 +581,7 @@ function init_gear_sets()
         left_ear="Eabani Earring",
         right_ear={ name="Hashi. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+15','Mag. Acc.+15','"Dbl.Atk."+5',}},
         left_ring="Shneddick Ring",
-        right_ring="Defending Ring",
+        right_ring="Murky Ring",
         back={ name="Rosmerta's Cape", augments={'STR+30','Accuracy+20 Attack+20','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
     }
 
@@ -754,7 +754,7 @@ function init_gear_sets()
         left_ear="Eabani Earring",
         right_ear="Suppanomimi",
         left_ring="Chirich Ring +1",
-        right_ring="Defending Ring", --10
+        right_ring="Murky Ring", --10
         back={ name="Rosmerta's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}}, --10/0
     }
 

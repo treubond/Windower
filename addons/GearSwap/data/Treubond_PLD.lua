@@ -169,7 +169,7 @@ function init_gear_sets()
     -- Fast cast sets for spells
      
     sets.precast.FC = {
-        ammo="Incantor Stone",
+        ammo="Sapience Orb",
         head=EMPY.Head,
         body=EMPY.Body,
         hands=EMPY.Hands,
@@ -178,7 +178,7 @@ function init_gear_sets()
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         left_ear="Loquac. Earring",
         right_ear="Magnetic Earring",
-        left_ring="Defending Ring",
+        left_ring="Murky Ring",
         right_ring="Odium Ring",
         back="Solemnity Cape",
         --[[ ammo="Impatiens",
@@ -191,8 +191,8 @@ function init_gear_sets()
     --Enmity
  
     sets.precast.Enmity = {
-        ammo="Staunch Tathlum +1",
-        head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
+        ammo="Sapience Orb",
+        head="Loess Barbuta +1", --14+
         body=EMPY.Body, --14 (+2)
         hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
         legs={ name="Souv. Diechlings +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
@@ -279,7 +279,7 @@ function init_gear_sets()
         left_ear="Thrud Earring",
         right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
         left_ring="Regal Ring",
-        right_ring="Lehko's Ring",
+        right_ring="Sroda Ring",
         back="Solemnity Cape",
         --[[ ammo="Hasty Pinion +1",
         head="Flamma Zucchetto +1",neck="Fotia Gorget",ear1="Moonshade Earring",ear2="Brutal Earring",
@@ -425,7 +425,7 @@ function init_gear_sets()
         waist="Flume Belt +1",
         left_ear="Odnowa Earring +1",
         right_ear={ name="Chev. Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+8','Mag. Acc.+8',}},
-        left_ring="Defending Ring",
+        left_ring="Murky Ring",
         right_ring="Shneddick Ring",
         back="Solemnity Cape",
         --[[ ammo="Staunch Tathlum",
@@ -502,7 +502,7 @@ function init_gear_sets()
         waist="Flume Belt +1",
         left_ear="Cessance Earring",
         right_ear={ name="Chev. Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+8','Mag. Acc.+8',}},
-        left_ring="Defending Ring", --10
+        left_ring="Murky Ring", --10
         right_ring="Gelatinous Ring +1",
         back="Solemnity Cape",
         --[[ ammo="Staunch Tathlum",
@@ -555,7 +555,7 @@ function init_gear_sets()
         waist="Flume Belt +1",
         left_ear="Cessance Earring",
         right_ear={ name="Chev. Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+8','Mag. Acc.+8',}},
-        left_ring="Defending Ring",
+        left_ring="Murky Ring",
         right_ring="Sulevia's Ring",
         back="Solemnity Cape",
         --[[ ammo="Staunch Tathlum",
@@ -602,7 +602,7 @@ function init_gear_sets()
         waist="Flume Belt +1",
         left_ear="Cessance Earring",
         right_ear={ name="Chev. Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+8','Mag. Acc.+8',}},
-        left_ring="Defending Ring",
+        left_ring="Murky Ring",
         right_ring="Gelatinous Ring +1",
         back="Solemnity Cape",
         --[[ ammo="Paeapua",

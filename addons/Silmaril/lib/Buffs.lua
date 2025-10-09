@@ -9,7 +9,6 @@ do
         party_buffs = {}
 
         local player_id = tonumber(get_player_id())
-        local packet_buffs = get_packet_buffs() -- Table kept of buffs from Packets.lua
 
         for k = 0, 5 do
             local formattedString = nil
@@ -24,14 +23,6 @@ do
                     local current_buff = data:byte(k * 48 + 5 + 16 + i - 1) + 256 * (math.floor(data:byte(k * 48 + 5 + 8 + math.floor((i - 1) / 4)) / 4 ^ ((i - 1) % 4)) % 4)
                     if current_buff ~= 255 and current_buff ~= 0 then
                         buff_string = buff_string..current_buff..","
-                    end
-                end
-
-                -- Check for held packet buffs
-                for index, target in pairs(packet_buffs) do
-                    if target.id == Uid then
-                        log('Adding Buff ['..target.buff..'] to ['..Uid..'].')
-                        buff_string = buff_string..target.buff..","
                     end
                 end
 

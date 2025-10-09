@@ -147,7 +147,7 @@ function init_gear_sets()
         left_ear="Moonshade Earring",
         right_ear="Brutal Earring",
         left_ring="Niqmaddu Ring",
-        right_ring="Regal Ring",
+        right_ring="Sroda Ring",
         back={ name="Visucius's Mantle", augments={'Pet: Acc.+20 Pet: R.Acc.+20 Pet: Atk.+20 Pet: R.Atk.+20','Accuracy+20 Attack+20','Pet: "Regen"+10','System: 1 ID: 1247 Val: 4',}},
     }
  
@@ -167,8 +167,8 @@ function init_gear_sets()
         waist="Fotia Belt",
         left_ear="Moonshade Earring",
         right_ear="Brutal Earring",
-        left_ring="Niqmaddu Ring",
-        right_ring="Regal Ring",
+        left_ring="Gere Ring",
+        right_ring="Sroda Ring",
         back={ name="Visucius's Mantle", augments={'Pet: Acc.+20 Pet: R.Acc.+20 Pet: Atk.+20 Pet: R.Atk.+20','Accuracy+20 Attack+20','Pet: "Regen"+10','System: 1 ID: 1247 Val: 4',}},
     })
  
@@ -183,7 +183,7 @@ function init_gear_sets()
         left_ear="Moonshade Earring",
         right_ear="Brutal Earring",
         left_ring="Niqmaddu Ring",
-        right_ring="Regal Ring",
+        right_ring="Gere Ring",
         back={ name="Visucius's Mantle", augments={'Pet: Acc.+20 Pet: R.Acc.+20 Pet: Atk.+20 Pet: R.Atk.+20','Accuracy+20 Attack+20','Pet: "Regen"+10','System: 1 ID: 1247 Val: 4',}},
     })
  
@@ -250,7 +250,7 @@ function init_gear_sets()
         left_ear="Enmerkar Earring",
         right_ear="Kara. Earring +1",
         left_ring="Shneddick Ring",
-        right_ring="Defending Ring",
+        right_ring="Murky Ring",
         back={ name="Visucius's Mantle", augments={'Pet: Acc.+20 Pet: R.Acc.+20 Pet: Atk.+20 Pet: R.Atk.+20','Accuracy+20 Attack+20','Pet: "Regen"+10','System: 1 ID: 1247 Val: 4',}},
         --[[ ammo="Automat. Oil +3",
         head="Pitre Taj +1",neck="Empath Necklace",ear1="Handler's Earring +1",ear2="Burana Earring",
@@ -275,7 +275,7 @@ function init_gear_sets()
         waist="Isa Belt",
         left_ear="Enmerkar Earring",
         right_ear="Kara. Earring +1",
-        right_ring="Tali'ah Ring",
+        right_ring="Murky Ring",
         back={ name="Visucius's Mantle", augments={'Pet: Acc.+20 Pet: R.Acc.+20 Pet: Atk.+20 Pet: R.Atk.+20','Accuracy+20 Attack+20','Pet: "Regen"+10','System: 1 ID: 1247 Val: 4',}},
     }--Handler's Earring/Burana Earring
  
@@ -371,7 +371,7 @@ function init_gear_sets()
         left_ear="Mache Earring",
         right_ear="Kara. Earring +1",
         left_ring="Chirich Ring +1",
-        right_ring="Chirich Ring",
+        right_ring="Gere Ring",
         back={ name="Visucius's Mantle", augments={'Pet: Acc.+20 Pet: R.Acc.+20 Pet: Atk.+20 Pet: R.Atk.+20','Accuracy+20 Attack+20','Pet: "Regen"+10','System: 1 ID: 1247 Val: 4',}},
     }
     sets.engaged.Acc = {--[[ ammo="Automat. Oil +3",
@@ -397,8 +397,8 @@ function init_gear_sets()
         waist="Isa Belt",
         left_ear="Enmerkar Earring",
         right_ear="Kara. Earring +1",
-        left_ring="Chirich Ring +1",
-        right_ring="Tali'ah Ring",
+        left_ring="Gere Ring",
+        right_ring="Murky Ring",
         back={ name="Visucius's Mantle", augments={'Pet: Acc.+20 Pet: R.Acc.+20 Pet: Atk.+20 Pet: R.Atk.+20','Accuracy+20 Attack+20','Pet: "Regen"+10','System: 1 ID: 1247 Val: 4',}},
         --[[ ammo="Automat. Oil +3",
         head="Herculean Helm",neck="Twilight Torque",ear1="Brutal Earring",ear2="Cessance Earring",
@@ -430,7 +430,7 @@ function init_gear_sets()
         left_ear="Mache Earring",
         right_ear="Kara. Earring +1",
         left_ring="Chirich Ring +1",
-        right_ring="Chirich Ring",
+        right_ring="Gere Ring",
         back={ name="Visucius's Mantle", augments={'Pet: Acc.+20 Pet: R.Acc.+20 Pet: Atk.+20 Pet: R.Atk.+20','Accuracy+20 Attack+20','Pet: "Regen"+10','System: 1 ID: 1247 Val: 4',}},
     }
          
@@ -446,7 +446,7 @@ function init_gear_sets()
         left_ear="Enmerkar Earring",
         right_ear="Kara. Earring +1",
         left_ring="Chirich Ring +1",
-        right_ring="Tali'ah Ring",
+        right_ring="Murky Ring",
         --[[ range="Divinator",ammo="Automat. Oil +3",
         head="Pitre Taj +1",neck="Empath Necklace",ear1="Handler's Earring +1",ear2="Handler's Earring",
         body="Foire Tobe +1",hands="Regimen Mittens",ring1="Varar Ring",ring2="Varar Ring",

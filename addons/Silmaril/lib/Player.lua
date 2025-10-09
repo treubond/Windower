@@ -20,13 +20,14 @@ do
 
         -- Update the position info
         player_info = get_mob_by_id(player_data.id)
+
         if not player_info then return end
 
         -- This is updated at high speed
         local now = os.clock()
 
         -- Determine if player is moving
-        local movement = math.sqrt((player_info.x-old_pos.x)^2 + (player_info.y-old_pos.y)^2 + (player_info.z-old_pos.z)^2 ) > 0.025
+        local movement = math.sqrt((player_info.x-old_pos.x)^2 + (player_info.y-old_pos.y)^2 + (player_info.z-old_pos.z)^2 ) > 0.02
 
         -- Change of state
         if movement and not motion then
@@ -132,14 +133,6 @@ do
         return player_string
     end
 
-    function first_time_buffs()
-        if not player then return end
-
-        for i=1, #player_data.buffs do
-            player_buff_ids[i] = {id = player_data.buffs[i], time = 'Unknown'}
-        end
-    end
-
     function player_packet_buffs(original)    
         player_buff_ids = {}
         local packet = parse_packet('incoming', original)
@@ -221,44 +214,50 @@ do
     end
 
     function validate_player_buffs()
-        -- Generate the string
-        player_buffs = ''
-        if not player_data then return '' end
+        -- Not able to get the player data so just return what is stored for now
+        if not player_data then return player_buffs end
 
         -- Check for held packet buffs in Packets.lua
         -- The intent is to hold buffs from JA's and Spells for 2 seconds until the packet comes from server with the update
         local packet_buffs = get_packet_buffs()
 
-        for index, target in pairs(packet_buffs) do
+        -- Clear the string for new buffs
+        player_buffs = ''
 
-            -- the buff is for the player
-            if target.id == player_data.id then
-
-                -- Check to make sure no duplicates
-                local need_buff = true
-
-                -- Can hold up to 32 buffs
-                for i=1,32 do
-                    if player_buff_ids[i] and player_buff_ids[i].id == target.buff then
-                        need_buff = false
-                        i = 33
+        --There is packet information so use that
+        if #player_buff_ids > 0 then
+            for index, target in pairs(packet_buffs) do
+                -- the buff is for the player
+                if target.id == player_data.id then
+                    -- Check to make sure no duplicates
+                    local need_buff = true
+                    -- Can hold up to 32 buffs
+                    for i=1,32 do
+                        if player_buff_ids[i] and player_buff_ids[i].id == target.buff then
+                            need_buff = false
+                            i = 33
+                        end
+                    end
+                    if need_buff then
+                        -- store the unknown buff first and append known later
+                        player_buffs = player_buffs..target.buff..',Unknown|'
                     end
                 end
+            end
 
-                if need_buff then
-                    -- store the unknown buff first and append known later
-                    player_buffs = player_buffs..target.buff..',Unknown|'
+            for i=1,32 do
+                if player_buff_ids[i] then
+                    player_buffs = player_buffs..player_buff_ids[i].id..','..player_buff_ids[i].time..'|'
                 end
             end
-
-        end
-
-        for i=1,32 do
-            if player_buff_ids[i] then
-                player_buffs = player_buffs..player_buff_ids[i].id..','..player_buff_ids[i].time..'|'
+        -- Fall back to standard get_player() buff ids
+        else
+            log('Using fall back buffs')
+            for index, target in pairs(player_data.buffs) do
+                -- store the unknown buff first and append known later
+                player_buffs = player_buffs..target..',Unknown|'
             end
         end
-
         player_buffs = player_buffs:sub(1, #player_buffs - 1)
     end
 

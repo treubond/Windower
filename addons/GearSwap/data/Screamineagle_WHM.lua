@@ -44,11 +44,11 @@ function get_sets()
 	EMPY = {}
 	Telchine = {}
 
-	INYANGA.Head = "Inyanga Tiara +1"
+	INYANGA.Head = "Inyanga Tiara +2"
 	INYANGA.Body = "Inyanga Jubbah +2"
-	INYANGA.Hands = "Inyanga Dastanas"
+	INYANGA.Hands = "Inyan. Dastanas +2"
 	--INYANGA.Legs = ""
-	INYANGA.Feet = "Inyanga Crackows"
+	INYANGA.Feet = "Inyan. Crackows +2"
 
 	AF.Body = "Theo. Bliaut +3"
 
@@ -139,7 +139,7 @@ function get_sets()
 	}
 
 	sets.Idle.DT = {
-		left_ring="Defending Ring",
+		left_ring="Murky Ring",
 	}
 
 	-- Movement Gear
@@ -158,11 +158,11 @@ function get_sets()
 
 	sets.OffenseMode = {
 		ammo="Hydrocera",
-		head="Aya. Zucchetto +1",
-		body="Ayanmo Corazza +1",
-		hands="Aya. Manopolas +1",
+		head="Aya. Zucchetto +2",
+		body="Ayanmo Corazza +2",
+		hands="Aya. Manopolas +2",
 		legs="Aya. Cosciales +2",
-		feet="Aya. Gambieras +1",
+		feet="Aya. Gambieras +2",
 		neck="Null Loop",
 		waist="Eschan Stone",
 		left_ear="Brutal Earring",
@@ -371,7 +371,7 @@ function get_sets()
 	--'Temper','Temper II','Enaero','Enstone','Enthunder','Enwater','Enfire','Enblizzard','Boost-STR','Boost-DEX','Boost-VIT','Boost-AGI','Boost-INT','Boost-MND','Boost-CHR'
 	sets.Midcast.Enhancing.Skill = set_combine(sets.Midcast.Enhancing, {
 		right_ring={name="Stikini Ring +1", bag="wardrobe2"},
-	    --hands=INYANGA.Hands,
+	    hands=INYANGA.Hands,
 		--right_ring={ name="Stikini Ring +1", bag="wardrobe3"},
 		--left_ear={ name="Odnowa Earring +1", augments={'Path: A',}, priority=1},
 		--back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Haste+10','Damage taken-5%',}},

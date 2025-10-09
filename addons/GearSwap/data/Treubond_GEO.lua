@@ -254,7 +254,7 @@ function get_sets()
 		left_ear="Odnowa Earring +1",
 		right_ear="Eabani Earring",
 		left_ring="Shneddick Ring",
-		right_ring="Defending Ring",
+		right_ring="Murky Ring",
 		back="Solemnity Cape",
 		--[[ main = "Daybreak",
 		sub = "Culminus",
@@ -292,7 +292,7 @@ function get_sets()
 		left_ear="Odnowa Earring +1",
 		right_ear="Eabani Earring",
 		left_ring="Shneddick Ring",
-		right_ring="Defending Ring", --10
+		right_ring="Murky Ring", --10
 		back="Solemnity Cape", --4
 	--[[ 		main = "Malignance Pole",
 			sub = "Enki Strap",
@@ -332,7 +332,7 @@ function get_sets()
 		left_ear="Odnowa Earring +1",
 		right_ear="Eabani Earring",
 		left_ring="Shneddick Ring",
-		right_ring="Defending Ring",
+		right_ring="Murky Ring",
 		back=GEOCape.PetIdle,
 		--[[ main = "Solstice",
 		sub = "Culminus",

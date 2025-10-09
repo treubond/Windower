@@ -214,7 +214,7 @@ function get_sets()
       hands=EMPY.Hands, --12
       feet=EMPY.Feet, --10
       neck={ name="Loricate Torque +1", augments={'Path: A',}}, --6
-      right_ring="Defending Ring", --10
+      right_ring="Murky Ring", --10
       
       --[[ ammo="Staunch Tathlum +1",
       head="Nyame Helm",

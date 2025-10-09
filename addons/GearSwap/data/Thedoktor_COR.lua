@@ -81,8 +81,7 @@ function get_sets()
 	}
 
 	sets.Weapons['Evisceration'] = {
-		main="Kaja Knife",
-		--main="Tauret",
+		main="Tauret",
 		sub={ name="Gleti's Knife", augments={'Path: A',}},
 		range={ name="Anarchy +2", augments={'Delay:+60','TP Bonus +1000',}},
 	}
@@ -123,15 +122,15 @@ function get_sets()
 	}
 
 	-- Ammo Selection
-	Ammo.Bullet.RA = "Bronze Bullet" --"Chrono Bullet"		-- TP Ammo
-	Ammo.Bullet.WS = "Bronze Bullet" --"Chrono Bullet"		-- Physical Weaponskills
-	Ammo.Bullet.CRIT = "Bronze Bullet" --"Chrono Bullet"		-- Critical Hit Mode
-	Ammo.Bullet.PDL = "Bronze Bullet" --"Chrono Bullet"		-- Physical Damage Mode
-	Ammo.Bullet.SB = "Bronze Bullet" --"Chrono Bullet"		-- Subtle Blow Mode
-	Ammo.Bullet.MAB = "Bronze Bullet" --"Living Bullet"		-- Magical Weaponskills
-	Ammo.Bullet.MACC = "Bronze Bullet" --"Chrono Bullet"		-- Magic Accuracy
-	Ammo.Bullet.QD = "Bronze Bullet" --"Hauksbok Bullet"		-- Quick Draw
-	Ammo.Bullet.MAG_WS = "Bronze Bullet" --"Living Bullet"	-- Magic Weapon Skills
+	Ammo.Bullet.RA = "Decimating Bullet" --"Chrono Bullet"		-- TP Ammo
+	Ammo.Bullet.WS = "Decimating Bullet" --"Chrono Bullet"		-- Physical Weaponskills
+	Ammo.Bullet.CRIT = "Decimating Bullet" --"Chrono Bullet"		-- Critical Hit Mode
+	Ammo.Bullet.PDL = "Decimating Bullet" --"Chrono Bullet"		-- Physical Damage Mode
+	Ammo.Bullet.SB = "Decimating Bullet" --"Chrono Bullet"		-- Subtle Blow Mode
+	Ammo.Bullet.MAB = "Decimating Bullet" --"Living Bullet"		-- Magical Weaponskills
+	Ammo.Bullet.MACC = "Decimating Bullet" --"Chrono Bullet"		-- Magic Accuracy
+	Ammo.Bullet.QD = "Decimating Bullet" --"Hauksbok Bullet"		-- Quick Draw
+	Ammo.Bullet.MAG_WS = "Decimating Bullet" --"Living Bullet"	-- Magic Weapon Skills
 
 	-- Standard Idle set with -DT,Refresh,Regen with NO movement gear
 	sets.Idle = {
@@ -143,8 +142,8 @@ function get_sets()
 		neck="Sanctity Necklace",
 		waist="Sailfi Belt +1",
 		left_ear="Eabani Earring",
-		left_ring="Mummu Ring",
-		right_ring="Meghanada Ring",
+		left_ring="Meghanada Ring",
+		right_ring="Murky Ring",
 		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+5','"Dual Wield"+10','Phys. dmg. taken-10%',}},
 		--[[ ammo = Ammo.Bullet.RA,
 		head={ name="Nyame Helm", augments={'Path: B',}},
@@ -194,8 +193,8 @@ function get_sets()
 		waist="Sailfi Belt +1",
 		left_ear="Eabani Earring",
 		right_ear="Brutal Earring",
-		left_ring="Mummu Ring",
-		right_ring="Meghanada Ring",
+		left_ring="Petrov Ring",
+		right_ring="Epona's Ring",
 		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+5','"Dual Wield"+10','Phys. dmg. taken-10%',}},
 --[[ 		ammo = Ammo.Bullet.RA,
 		head="Malignance Chapeau",
@@ -241,7 +240,7 @@ function get_sets()
 		left_ear="Telos Earring",
 		right_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
 		left_ring="Lehko's Ring",
-		right_ring="Defending Ring",
+		right_ring="Murky Ring",
 		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
 	})
 
@@ -501,8 +500,8 @@ function get_sets()
 		hands="Meg. Gloves +2",
 		feet=REL.Feet,
 		left_ear="Ishvara Earring",
-		left_ring="Sroda Ring",
-		right_ring="Epaminondas's Ring",
+		left_ring="Epaminondas's Ring",
+		right_ring="Cornelia's Ring",
 		back={ name="Camulus's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},
 		--[[ ammo=Ammo.Bullet.WS,
 		head={ name="Nyame Helm", augments={'Path: B',}},
