@@ -26,7 +26,7 @@ do
     function request()
         skillchain_reset()
         update_player_info()
-        local request = get_player_id()..";request;".._addon.version..';'..get_player_name()
+        local request = get_player_id()..";request_".._addon.version..'_'..get_player_name()
         log(request)
         send_packet(request) -- Send directly
     end
@@ -87,6 +87,7 @@ do
                 -- Reset command from silmaril (Rest Button)
                 elseif cmd == "reset" then
                     reset_request(message[3])
+                    log(message)
 
                 -- If any character logs - reset the party table.
                 elseif cmd == "clear" then
@@ -96,16 +97,19 @@ do
                 -- Turn the addon on
                 elseif cmd == "on" then
                     on_cmd(message[3],message[4],message[5])
+                    log(message)
 
                 -- Turn the addon off
                 elseif cmd == "off" then
                     off_cmd()
+                    log(message)
 
                 elseif cmd == "addon" then
                     addon_commands(message) -- via Addons.lua
 
                 elseif cmd == "reposition" then
                     reposition_command(message[3],message[4],message[5],message[6],message[7])
+                    log(message)
 
                 -- Display the mirroring results
                 elseif cmd == "results" then
@@ -115,11 +119,13 @@ do
                 elseif cmd == "input" then
                     log(data)
                     input_message(message[3],message[4],message[5],message[6],message[7])
+                    log(message)
 
                 -- Raw commands that do not require processing
                 elseif cmd == "script" then
                     log(data)
                     send_command(to_shift_jis(message[3]))
+                    log(message)
 
                 -- Sent the skillchains to watch for
                 elseif cmd == "skillchain" then

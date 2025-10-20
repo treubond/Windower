@@ -569,6 +569,23 @@ do
 
     -- NPC Interaction Type 1
     function packet_in_0x032(data)
+    set_interaction_type("Type 1")
+        if process_NPC(data, '0x032') then return true end
+    end
+
+    -- String NPC Interaction
+    function packet_in_0x033(data)
+    set_interaction_type("Type String")
+        if process_NPC(data, '0x033') then return true end
+    end
+
+    -- NPC Interaction Type 2
+    function packet_in_0x034(data)
+    set_interaction_type("Type 2")
+        if process_NPC(data, '0x034') then return true end
+    end
+
+    function process_NPC(data, type)
         -- This is in response to the client sending a Action packet to start interaction.
         local packet = parse_packet('incoming', data)
         if not packet then return end
@@ -578,15 +595,18 @@ do
         
         log('Menu ID ['..packet['Menu ID']..']')
 
+        log(packet)
+        log(type)
+
         -- Block the menu on a trade
-        if get_trade() and not get_mirroring() then npc_inject() return true end
+        if get_trade() and not get_mirroring() then npc_inject() log('got here') return true end
 
         -- Non standard way to start a mirror (clears so set menu after)
         if get_mirror_on() and not get_mirroring() then
 
-            if not check_incoming_sequence('0x032',data) then return true end
+            if not check_incoming_sequence(type,data) then return true end
 
-            log("interact called 0x032")
+            log("interact called "..type)
             packet['Target'] = packet['NPC']
             local p = get_player_data()
             for index, value in ipairs(p.buffs) do
@@ -597,115 +617,28 @@ do
 
         if get_injecting() and not get_mid_inject() then
 
-            if not check_incoming_sequence('0x032',data) then return true end
+            if not check_incoming_sequence(type,data) then return true end
 
             -- Assign the Menu ID
             set_menu_id(packet['Menu ID'])
             set_interaction_type("Type 1")
 
-            -- Menu will be blocked so you can go ahead and start sending the messages
-            log('npc_inject() called from [0x032] with Menu ID of ['..get_menu_id()..']')
-            npc_inject()
+            if get_mirror_message()[1] ~= "Poke" then
+                -- Menu will be blocked so you can go ahead and start sending the messages
+                log('npc_inject() called from '..type..' with Menu ID of ['..get_menu_id()..']')
+                npc_inject()
 
-            --Blocks the menu
-            log("Blocking on the 0x032 Packet [Type 1]")
-            return true
-        end
-    end
-
-    -- String NPC Interaction
-    function packet_in_0x033(data)
-        -- This is in response to the client sending a Action packet to start interaction.
-        local packet = parse_packet('incoming', data)
-        if not packet then return end
-
-        -- Store a temp menu ID to cancel the active dialog for warps/doors
-        set_temp_menu_id(packet['Menu ID'])
-
-        log('Menu ID ['..packet['Menu ID']..']')
-
-        -- Block the menu on a trade
-        if get_trade() and not get_mirroring() then npc_inject() return true end
-
-        -- Non standard way to start a mirror (clears so set menu after)
-        if get_mirror_on() and not get_mirroring() then
-
-            if not check_incoming_sequence('0x033',data) then return true end
-
-            log("interact called 0x033")
-            packet['Target'] = packet['NPC']
-            local p = get_player_data()
-            for index, value in ipairs(p.buffs) do
-                if value == 254 then log('Battle Field Exit') clear_npc_data() return end
+                --Blocks the menu
+                log('Blocking on the '..type..' Packet')
+                return true
+            else
+                log('Poke Detected')
+                clear_npc_data()
             end
-            npc_mirror_start(packet)
-        end
-
-        if get_injecting() and not get_mid_inject() then
-
-            if not check_incoming_sequence('0x033',data) then return true end
-
-            -- Assign the Menu ID
-            set_menu_id(packet['Menu ID'])
-            set_interaction_type("Type String")
-
-            -- Menu will be blocked so you can go ahead and start sending the messages
-            log('npc_inject() called from [0x033] with Menu ID of ['..get_menu_id()..']')
-            npc_inject()
-
-            --Blocks the menu
-            log("Blocking on the 0x033 Packet [String]")
-            return true
-        end
-    end
-
-    -- NPC Interaction Type 2
-    function packet_in_0x034(data)
-        -- This is in response to the client sending a Action packet to start interaction.
-        local packet = parse_packet('incoming', data)
-        if not packet then return end
-
-        -- Store a temp menu ID to cancel the active dialog for warps/doors
-        set_temp_menu_id(packet['Menu ID'])
-
-        log('Menu ID ['..packet['Menu ID']..']')
-
-        -- Block the menu on a trade
-        if get_trade() and not get_mirroring() then npc_inject() return true end
-
-        -- Non standard way to start a mirror (clears so set menu after)
-        if get_mirror_on() and not get_mirroring() then
-
-            if not check_incoming_sequence('0x034',data) then return true end
-
-            log("interact called 0x034")
-            packet['Target'] = packet['NPC']
-            local p = get_player_data()
-            for index, value in ipairs(p.buffs) do
-                if value == 254 then log('Battle Field Exit') clear_npc_data() return end
-            end
-            npc_mirror_start(packet)
-        end
-
-        if get_injecting() and not get_mid_inject() then
-
-            if not check_incoming_sequence('0x034',data) then return true end
-
-            -- Assign the Menu ID
-            set_menu_id(packet['Menu ID'])
-            set_interaction_type("Type 2")
-
-            -- Menu will be blocked so you can go ahead and start sending the messages
-            log('npc_inject() called from [0x034] with Menu ID of ['..get_menu_id()..']')
-            npc_inject()
-
-            --Blocks the menu
-            log("Blocking on the 0x034 Packet [Type 2]")
-            return true
         end
 
         -- Augmentation addon
-        if get_augmentation_enabled() then if augmentation_npc_response(packet) then return true end end
+        if get_augmentation_enabled() and type == '0x034' then if augmentation_npc_response(packet) then return true end end
 
     end
 
@@ -963,15 +896,10 @@ do
 
             -- Modifiy the packet
             local target = get_mirror_target()
-
-            if target then
+            if target and target.name == "Generated Target" then
                 packet['X'] = tonumber(target.x)
                 packet['Y'] = tonumber(target.y)
                 packet['Z'] = tonumber(target.z)
-            else
-                info('Unable to find target - Aborting')
-                set_outgoing_warp(false)
-                return
             end
 
             -- This allows the first 0x015 to position before trying to inject
@@ -1063,6 +991,7 @@ do
         -- Start the mirroring actions if not black listed
         set_trade(true)
         npc_mirror_start(packet)
+        log('Trade Packet Out Detected')
 
         -- Do nothing if its blacklisted
         if not get_mirroring() then return end

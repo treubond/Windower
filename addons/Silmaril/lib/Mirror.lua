@@ -86,6 +86,7 @@ do
             end
         else
             log("Blacklisted NPC")
+            trade = false
         end
     end
 
@@ -259,14 +260,12 @@ do
 
             -- Start the interation
             log('Initial NPC Poke')
+
             injecting = true
             inject_packet(action_packet)
             poke_time = os.clock()
             packet_log(action_packet, 'out')
             mirroring_state = "Injecting [0x01A]"
-
-            -- Clear out the messages as we just want a poke so the inject reports completed
-            if message == "Poke" then mirror_message = nil end
 
         elseif packet_out[1] == "0x036" then
             -- Don't inject the action packet and start injection
@@ -317,7 +316,7 @@ do
         if not mirror_message then return end
 
         -- End of messages so reset
-        if #mirror_message == 0 then
+        if not mirror_message or #mirror_message == 0 then
             log('End of messages reached')
 
             if buy_sell then
@@ -457,10 +456,9 @@ do
     function npc_in_release(packet_in)
         if not injecting then return end
         if packet_in['Type'] == 0x00 then
-            log('NPC Release [Standard]')
+            log('Received [Standard] release was a type ['..interaction_type..']')
             -- No messages left to send so consider it done
-            if not mirror_message then 
-                log('Received [Standard] release was a type ['..interaction_type..']')
+            if not mirror_message or mirror_message[1] == "Poke" then 
                 que_packet("mirror_status_completed")
                 clear_npc_data()
             elseif buy_sell then
@@ -468,10 +466,9 @@ do
                 npc_inject()
             end
         elseif packet_in['Type'] == 0x01 then
-            log('NPC Release [Event]')
+            log('Received [Event] release was a type ['..interaction_type..']')
             if not mirror_message or #mirror_message == 0 then 
                 -- Sucessful Event release
-                log('Received [Event] release was a type ['..interaction_type..']')
                 que_packet("mirror_status_completed")
                 clear_npc_data()
             else

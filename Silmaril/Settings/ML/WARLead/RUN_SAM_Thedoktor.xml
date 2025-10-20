@@ -57,13 +57,13 @@
         <Script_Target_Engaged>false</Script_Target_Engaged>
         <Enable_Action_Target>true</Enable_Action_Target>
         <Script_Target>*</Script_Target>
-        <Action_Target>*</Action_Target>
+        <Action_Target>Thedoktor</Action_Target>
         <Name>Treubond</Name>
         <Command />
         <Command_Pause>2</Command_Pause>
         <Category>Magic</Category>
         <Type>White Magic</Type>
-        <Action>Flash</Action>
+        <Action>Barfire</Action>
         <Delay>0</Delay>
         <Repeat>0</Repeat>
         <Enable_HP>false</Enable_HP>
@@ -75,7 +75,7 @@
         <MP_Limit_High>100</MP_Limit_High>
         <MP_Limit_Low>0</MP_Limit_Low>
         <Enemy_HP_Limit_High>100</Enemy_HP_Limit_High>
-        <Enemy_HP_Limit_Low>90</Enemy_HP_Limit_Low>
+        <Enemy_HP_Limit_Low>81</Enemy_HP_Limit_Low>
         <TP_Limit_High>3000</TP_Limit_High>
         <TP_Limit_Low>0</TP_Limit_Low>
         <Enable_Lock_On>false</Enable_Lock_On>
@@ -790,7 +790,29 @@
       <En_Dark>false</En_Dark>
       <En_Light>false</En_Light>
     </Enhancing_Player>
-    <Enhancing_List />
+    <Enhancing_List>
+      <Character_Enhancing>
+        <Name>Thedoktor</Name>
+        <Protect>false</Protect>
+        <Shell>false</Shell>
+        <Haste>false</Haste>
+        <Flurry>false</Flurry>
+        <Animus_Augeo>false</Animus_Augeo>
+        <Animus_Minuo>false</Animus_Minuo>
+        <Refresh>false</Refresh>
+        <Regen>false</Regen>
+        <Phalanx>false</Phalanx>
+        <Adloquium>false</Adloquium>
+        <Storm_Sand>false</Storm_Sand>
+        <Storm_Rain>false</Storm_Rain>
+        <Storm_Wind>false</Storm_Wind>
+        <Storm_Fire>false</Storm_Fire>
+        <Storm_Hail>false</Storm_Hail>
+        <Storm_Thunder>false</Storm_Thunder>
+        <Storm_Void>false</Storm_Void>
+        <Storm_Aurora>false</Storm_Aurora>
+      </Character_Enhancing>
+    </Enhancing_List>
     <High_Priority>
       <string>Reraise</string>
     </High_Priority>

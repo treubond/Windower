@@ -179,23 +179,37 @@ do
             if option2 and #option2 > 1 then 
                 local message = option2:split(',')
                 if message[1] and message[2] and message[3] then
-                    target = {}
-                    target.name = "Generated Target"
-                    target.index = tonumber(index)
-                    target.id = tonumber(param)
-                    target.x = message[1]
-                    target.y = message[2]
-                    target.z = message[3]
 
-                    set_mirror_target(target)  -- Set the target to be used later
-                    set_warp_message(option) -- Set the message to be used later
-                    set_force_warp(true) -- Starts the process
+                    -- Update the player location
+		            p_loc = get_player_info()
+		            if not p_loc then return end
 
-                    -- Wait for the first modified to be sent in Packets.lua
-                    set_warp_spoof(true) 
+                    local distance = 999
+
+                    -- Calculate distance
+                    if target then distance = ((p_loc.x-target.x)^2 + (p_loc.y-target.y)^2):sqrt() end
+
+                    -- Beyond distance so alter your position
+                    if distance > 6 then
+                        log("Forcing Position")
+                        target = {}
+                        target.name = "Generated Target"
+                        target.index = tonumber(index)
+                        target.id = tonumber(param)
+                        target.x = message[1]
+                        target.y = message[2]
+                        target.z = message[3]
+                        set_warp_spoof(true)
+                    end
 
                     -- Allow the process to begin via the 0x015
                     set_outgoing_warp(true)
+
+                    -- Starts the process
+                    set_force_warp(true)
+
+                    set_mirror_target(target)  -- Set the target to be used later
+                    set_warp_message(option) -- Set the message to be used later
 
                     return -- Let the silmaril.lua take over
                 else
@@ -235,6 +249,7 @@ do
             local weaponskill = get_weaponskill(tonumber(param))
             if not weaponskill then return log("Weaponskill not found") end
             local weaponskill_name = weaponskill.en
+            if weaponskill.skill == 26 or weaponskill.skill == 25 then set_command_shot(true) end
             if is_japanese then weaponskill_name = to_shift_jis(weaponskill.ja) end
             local command = weaponskill.prefix..' "'..weaponskill_name..'" '..target.id
             send_chat(command)

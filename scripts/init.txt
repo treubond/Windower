@@ -125,3 +125,7 @@ alias kitty send @all byakko
 alias lizard send @all raptor
 alias getoff send @all /dismount
 alias partyup exec partyup
+alias passall send @all //treasury passall
+alias lotall send @all //treasury lotall
+alias otherspass send @others //treasury passall
+alias otherslot send @others //treasury lotall

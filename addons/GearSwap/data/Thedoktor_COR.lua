@@ -142,6 +142,7 @@ function get_sets()
 		neck="Sanctity Necklace",
 		waist="Sailfi Belt +1",
 		left_ear="Eabani Earring",
+		right_ear="Brutal Earring",
 		left_ring="Meghanada Ring",
 		right_ring="Murky Ring",
 		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+5','"Dual Wield"+10','Phys. dmg. taken-10%',}},

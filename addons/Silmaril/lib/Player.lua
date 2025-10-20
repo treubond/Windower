@@ -23,6 +23,9 @@ do
 
         if not player_info then return end
 
+        -- Process the updated buffs
+        validate_buffs()
+
         -- This is updated at high speed
         local now = os.clock()
 
@@ -92,6 +95,7 @@ do
 
         -- Update the last message
         old_character = update_character
+
     end
 
     -- A built string to send to silmaril with the character information called via Update.lua
@@ -134,8 +138,9 @@ do
     end
 
     function player_packet_buffs(original)    
-        player_buff_ids = {}
         local packet = parse_packet('incoming', original)
+        if not packet then return end
+        player_buff_ids = {}
         for i=1,32 do
             local buff = 'Buffs '..i
             local buff_index = 'Time '..i
@@ -166,7 +171,6 @@ do
 	end
 
     function get_player_buffs()
-        validate_player_buffs()
         return 'playerbuffs_'..player_buffs
     end
 
@@ -213,52 +217,42 @@ do
         --log('Server Delta ['..server_delta..']')
     end
 
-    function validate_player_buffs()
-        -- Not able to get the player data so just return what is stored for now
-        if not player_data then return player_buffs end
+    -- Check for held action packet buffs in Packets.lua
+    function validate_buffs()
 
-        -- Check for held packet buffs in Packets.lua
-        -- The intent is to hold buffs from JA's and Spells for 2 seconds until the packet comes from server with the update
-        local packet_buffs = get_packet_buffs()
-
-        -- Clear the string for new buffs
         player_buffs = ''
 
-        --There is packet information so use that
-        if #player_buff_ids > 0 then
-            for index, target in pairs(packet_buffs) do
-                -- the buff is for the player
-                if target.id == player_data.id then
-                    -- Check to make sure no duplicates
-                    local need_buff = true
-                    -- Can hold up to 32 buffs
-                    for i=1,32 do
-                        if player_buff_ids[i] and player_buff_ids[i].id == target.buff then
-                            need_buff = false
-                            i = 33
-                        end
-                    end
-                    if need_buff then
-                        -- store the unknown buff first and append known later
-                        player_buffs = player_buffs..target.buff..',Unknown|'
-                    end
-                end
-            end
+        -- Build a table of buffs
+        local buff_table = {}
 
-            for i=1,32 do
-                if player_buff_ids[i] then
-                    player_buffs = player_buffs..player_buff_ids[i].id..','..player_buff_ids[i].time..'|'
-                end
+        -- Using packet
+        if #player_buff_ids > 0 then
+            -- Load the player based packet buffs
+            for index, value in pairs(player_buff_ids) do
+                player_buffs = player_buffs..value.id..','..value.time..'|'
+                buff_table[value.id] = true
+                -- log('Adding buff ['..value.id..'] from packet')
             end
-        -- Fall back to standard get_player() buff ids
+        -- Fall back to get_player()
         else
-            log('Using fall back buffs')
-            for index, target in pairs(player_data.buffs) do
-                -- store the unknown buff first and append known later
-                player_buffs = player_buffs..target..',Unknown|'
+            -- store the unknown buff first and append known later
+            for index, value in pairs(player_data.buffs) do
+                player_buffs = player_buffs..value..',Unknown|'
+                buff_table[value] = true
+                -- log('Adding buff ['..value..'] from memory')
             end
         end
+
+        -- The intent is to hold buffs from JA's and Spells for 3 seconds until the packet comes from server with the update
+        local packet_buffs = get_packet_buffs()
+        for index, value in pairs(packet_buffs) do
+            if value.id == player_data.id and not buff_table[value.buff] then
+                -- Buff is for the player and is not currently in the windower table
+                player_buffs = player_buffs..value.buff..',Unknown|'
+                log('Adding unique buff ['..value.buff..']')
+            end
+        end
+
         player_buffs = player_buffs:sub(1, #player_buffs - 1)
     end
-
 end

@@ -11,12 +11,12 @@ do
         local player_id = tonumber(get_player_id())
 
         for k = 0, 5 do
-            local formattedString = nil
+            local formattedString = ''
             local buff_string = ''
             local Uid = data:unpack('I', k * 48 + 5)
 
             -- Limit packets being sent and dont send self (grabs it from status update)
-            if Uid and Uid ~= player_id then
+            if Uid and Uid ~= player_id and Uid ~= 0 then
                 formattedString = "partybuffs_"..Uid.."_"
 
                 for i = 1, 32 do
@@ -28,8 +28,7 @@ do
 
                 if #buff_string > 1 then buff_string = buff_string:sub(1, #buff_string - 1) end
 
-                formattedString = formattedString..buff_string
-                party_buffs[Uid] = formattedString
+                party_buffs[Uid] = formattedString..buff_string
                 --log(formattedString)
             end
         end

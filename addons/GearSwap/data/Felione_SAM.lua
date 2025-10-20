@@ -29,19 +29,14 @@ state.OffenseMode:options('TP','ACC','DT','SB','PDL') -- ACC effects WS and TP m
 state.OffenseMode:set('DT')
 
 --Weapons specific to Samurai
-state.WeaponMode:options('Gekkei', 'Masamune', 'Dojikiri', 'Shining One', 'Yoichinoyumi', 'Soboro')
-state.WeaponMode:set('Gekkei')
+state.WeaponMode:options('Masamune', 'Dojikiri', 'Shining One', 'Yoichinoyumi', 'Soboro')
+state.WeaponMode:set('Masamune')
 
 jobsetup (LockStylePallet,MacroBook,MacroSet)
 
 function get_sets()
 
 	-- Weapon setup
-
-	sets.Weapons['Gekkei'] = {
-		main="Gekkei",
-		sub="Utu Grip",
-	}
 
 	sets.Weapons['Dojikiri'] = {
 		main={ name="Dojikiri Yasutsuna", augments={'Path: A',}},

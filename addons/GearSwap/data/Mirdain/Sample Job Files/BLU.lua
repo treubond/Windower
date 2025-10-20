@@ -1,5 +1,5 @@
 
---Salidar
+--Luthien
 
 -- Load and initialize the include file.
 include('Mirdain-Include')
@@ -30,7 +30,7 @@ state.OffenseMode:set('DT')
 --Command to Lock Style and Set the correct macros
 jobsetup (LockStylePallet,MacroBook,MacroSet)
 
-BlueNuke = S{'Spectral Floe','Entomb', 'Magic Hammer', 'Tenebral Crush'}
+BlueNuke = S{'Spectral Floe','Entomb', 'Magic Hammer', 'Tenebral Crush','Embalming Earth'}
 BlueACC = S{'Cruel Joke','Dream Flower'}
 BlueHealing = S{'Magic Fruit','Healing Breeze','Wild Carrot','Plenilune Embrace'}
 BlueSkill = S{'Occultation','Erratic Flutter','Nature\'s Meditation','Cocoon','Barrier Tusk','Matellic Body','Mighty Guard'}
@@ -38,7 +38,7 @@ BlueTank = S{}
 
 --Weapons specific to Blue Mage
 state.WeaponMode:options('Almace','Naegling','Black Halo','Cleave')
-state.WeaponMode:set('Black Halo')
+state.WeaponMode:set('Almace')
 
 --Enable JobMode for UI
 UI_Name = 'Mode'
@@ -56,7 +56,7 @@ function get_sets()
 
 	sets.Weapons['Almace'] = {
 		main="Almace",
-		sub="Zantetsuken",
+		sub={ name="Sakpata's Sword", augments={'Path: A',}},
 	}
 
 	sets.Weapons['Naegling'] = {
@@ -79,6 +79,9 @@ function get_sets()
 		sub="Genmei Shield",
 	}
 
+	sets.Weapons.Shield = {}
+	sets.Weapons.Sleep = {}
+
 	-- Standard Idle set with -DT,Refresh,Regen and movement gear
 	sets.Idle = {
 		ammo="Staunch Tathlum +1",
@@ -91,10 +94,20 @@ function get_sets()
 		waist="Carrier's Sash",
 		left_ear="Etiolation Earring",
 		right_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
-		left_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
-		right_ring="Stikini Ring +1",
+		left_ring={name="Stikini Ring +1", bag="wardrobe1"}, -- +1 Refresh
+		right_ring={name="Stikini Ring +1", bag="wardrobe2"}, -- +1 Refresh
 		back={ name="Rosmerta's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Damage taken-5%',}},
     }
+	sets.Idle.TP = set_combine(sets.Idle, {})
+	sets.Idle.ACC = set_combine(sets.Idle, {})
+	sets.Idle.DT = set_combine(sets.Idle, {})
+	sets.Idle.PDL = set_combine(sets.Idle, {})
+	sets.Idle.SB = set_combine(sets.Idle, {})
+	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.MEVA = set_combine(sets.Idle, {
+		neck="Warder's Charm +1",
+		waist="Carrier's Sash",
+	})
 
 	sets.Movement = {
 		legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}, priority=1},
@@ -103,12 +116,31 @@ function get_sets()
 	-- Set to be used if you get cursna casted on you
 	sets.Cursna_Received = {
 	    neck="Nicander's Necklace",
-	    left_ring={ name="Saida Ring", bag="wardrobe3", priority=2},
-		right_ring={ name="Saida Ring", bag="wardrobe4", priority=1},
+	    left_ring={ name="Eshmun's Ring", bag="wardrobe1", priority=2},
+		right_ring={ name="Eshmun's Ring", bag="wardrobe2", priority=1},
 		waist="Gishdubar Sash",
 	}
 
-	sets.OffenseMode = {}
+	sets.Subtle_Blow = {
+		neck="Bathy Choker +1",
+		left_ring={ name="Chirich Ring +1", bag="wardrobe2"},
+	}
+
+	sets.OffenseMode = {
+	    ammo={ name="Coiste Bodhar", augments={'Path: A',}},
+		head="Malignance Chapeau",
+		body="Malignance Tabard",
+		hands="Malignance Gloves",
+		legs="Malignance Tights",
+		feet="Malignance Boots",
+		neck={ name="Mirage Stole +2", augments={'Path: A',}},
+		waist="Reiki Yotai",
+		left_ear="Eabani Earring",
+		right_ear={ name="Hashi. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+15','Mag. Acc.+15','"Dbl.Atk."+5',}},
+		left_ring="Epona's Ring",
+		right_ring="Lehko's Ring",
+		back={ name="Rosmerta's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Damage taken-5%',}},
+	}
 
 	sets.OffenseMode.TP = {
 		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
@@ -121,7 +153,7 @@ function get_sets()
 		left_ear="Crep. Earring",
 		right_ear="Telos Earring",
 		left_ring="Epona's Ring",
-		right_ring={ name="Chirich Ring +1", bag="wardrobe2",},
+		right_ring="Lehko's Ring",
 		back={ name="Rosmerta's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Damage taken-5%',}},
 	}
 
@@ -144,13 +176,22 @@ function get_sets()
 	})
 
 	sets.OffenseMode.MEVA = set_combine ( sets.OffenseMode.DT,{
-		left_ring={ name="Chirich Ring +1", bag="wardrobe1", priority=2},
-		right_ring={ name="Chirich Ring +1", bag="wardrobe2", priority=1},
+		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
+		head={ name="Gleti's Mask", augments={'Path: A',}},
+		body={ name="Gleti's Cuirass", augments={'Path: A',}},
+		hands={ name="Gleti's Gauntlets", augments={'Path: A',}},
 		legs={ name="Gleti's Breeches", augments={'Path: A',}},
+		feet={ name="Gleti's Boots", augments={'Path: A',}},
 		neck="Warder's Charm +1",
+		waist="Reiki Yotai",
+		left_ear="Telos Earring",
+		right_ear="Eabani Earring",
+		left_ring="Chirich Ring +1",
+		right_ring="Lehko's Ring",
+		back={ name="Rosmerta's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Damage taken-5%',}},
 	})
 
-	sets.OffenseMode.SB = set_combine ( sets.OffenseMode.TP,{
+	sets.OffenseMode.SB = set_combine ( sets.OffenseMode,{
 		left_ring={ name="Chirich Ring +1", bag="wardrobe1", priority=2},
 		right_ring={ name="Chirich Ring +1", bag="wardrobe2", priority=1},
 	})
@@ -160,24 +201,29 @@ function get_sets()
 		waist="Reiki Yotai",
 	}
 
-
 	sets.Precast = {}
+
 	-- Used for Magic Spells
+	-- 10% FC from sword
 	sets.Precast.FastCast = {
-		ammo="Sapience Orb", --2
+		ammo="Impatiens", -- Quick Magic 2
 		head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}}, --14
 		body={ name="Taeon Tabard", augments={'"Fast Cast"+5','HP+40',}}, -- 9
 		hands={ name="Leyline Gloves", augments={'Accuracy+15','Mag. Acc.+15','"Mag.Atk.Bns."+15','"Fast Cast"+3',}}, -- 8
 		legs="Aya. Cosciales +2", --6
 		feet={ name="Carmine Greaves +1", augments={'HP+80','MP+80','Phys. dmg. taken -4',}}, --8
 		neck="Voltsurge Torque", -- 4
-		waist="Witful Belt", --3
+		waist="Witful Belt", -- Quick Magic 3
 		left_ear="Etiolation Earring", --1
 		right_ear="Loquac. Earring", --2
-		left_ring="Kishar Ring", --4
-		right_ring="Weather. Ring", --5
+		left_ring="Lebeche Ring", -- Quick Magic 2
+		right_ring="Weather. Ring", --5 Quick Magic 3
 		back={ name="Rosmerta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Spell interruption rate down-10%',}}, --10
-	} -- 76
+	} -- 79 and 10% Quick Magic
+
+	sets.Precast.BlueMagic = set_combine (sets.Precast.FastCast, {
+		body="Hashishin Mintan +3", -- 16
+	})
 
 	-- Job Abilities
 	sets.JA = {}
@@ -204,9 +250,7 @@ function get_sets()
 
 
 	--Base set for midcast - if not defined will notify and use your idle set for surviability
-	sets.Midcast = set_combine(sets.Idle, {
-	
-	})
+	sets.Midcast = set_combine(sets.Idle, {})
 
 	--This set is used as base as is overwrote by specific gear changes (Spell Interruption Rate Down)
 	sets.Midcast.SIRD = { --Total = 15 merits + 84 gear = 99 - Cap is 105
@@ -228,7 +272,7 @@ function get_sets()
 		neck="Incanter's Torque",
 		waist="Gishdubar Sash",
 		left_ear="Mendi. Earring",
-		right_ear={ name="Hashi. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+13','Mag. Acc.+13','"Dbl.Atk."+4',}},
+		right_ear="Hashi. Earring +1",
 		left_ring="Lebeche Ring",
 		right_ring="Menelaus's Ring",
 		back={ name="Rosmerta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Spell interruption rate down-10%',}},
@@ -246,45 +290,13 @@ function get_sets()
 		waist="Olympus Sash",
 		left_ear="Mimir Earring",
 		right_ear={ name="Odnowa Earring +1", augments={'Path: A',}, priority=1},
-		left_ring={ name="Stikini Ring +1", bag="wardrobe2"},
-		right_ring={ name="Stikini Ring +1", bag="wardrobe3"},
+		left_ring={name="Stikini Ring +1", bag="wardrobe1"},
+		right_ring={name="Stikini Ring +1", bag="wardrobe2"},
 		back={ name="Rosmerta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Spell interruption rate down-10%',}},
 	}
 
 	-- High MACC for landing spells
-	sets.Midcast.Enfeebling = {
-
-	}
-	-- Specific gear for spells
-	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, {
-		left_ring={ name="Stikini Ring +1", bag="wardrobe2"},
-		right_ring={ name="Stikini Ring +1", bag="wardrobe3"},
-		waist="Siegel Sash",
-		neck="Nodens Gorget",
-	})
-
-    sets.Midcast["Refresh"] = set_combine(sets.Midcast.Enhancing, {
-		waist="Gishdubar Sash"
-	})
-
-    sets.Midcast["Aquaveil"] = set_combine(sets.Midcast.Enhancing, {
-	})
-
-	sets.Midcast["Cruel Joke"] = set_combine(sets.Midcast.Enhancing, {
-	    ammo="Pemphredo Tathlum",
-		head="Malignance Chapeau",
-		body="Malignance Tabard",
-		hands="Malignance Gloves",
-		legs="Malignance Tights",
-		feet="Malignance Boots",
-		neck={ name="Mirage Stole +2", augments={'Path: A',}},
-		waist="Luminary Sash",
-		left_ear="Crep. Earring",
-		right_ear="Hermetic Earring",
-		left_ring="Stikini Ring +1",
-		right_ring="Stikini Ring +1",
-		back={ name="Rosmerta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Spell interruption rate down-10%',}},
-	})
+	sets.Midcast.Enfeebling = {}
 
 	sets.Midcast.Nuke = {
 		ammo="Pemphredo Tathlum",
@@ -302,6 +314,95 @@ function get_sets()
 		back={ name="Rosmerta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Spell interruption rate down-10%',}},
 	}
 
+	-- Blue Magic
+	sets.Midcast.BlueMagic = {}
+	sets.Midcast.BlueMagic.Skill = set_combine(sets.Midcast.Enhancing, {})
+	sets.Midcast.BlueMagic.Nuke = set_combine(sets.Midcast.Nuke, {})
+	sets.Midcast.BlueMagic.Healing = set_combine(sets.Midcast.Cure, {})
+	sets.Midcast.BlueMagic.Enmity = set_combine(sets.Enmity, {})
+	sets.Midcast.BlueMagic.ACC = set_combine(sets.Idle, {
+		ammo="Pemphredo Tathlum",
+		head="Hashishin Kavuk +3",
+		body="Hashishin Mintan +3",
+		hands="Hashi. Bazu. +3",
+		legs="Hashishin Tayt +3",
+		feet="Hashi. Basmak +3",
+		neck="Null Loop",
+		waist="Null Belt",
+		left_ear="Telos Earring",
+		right_ear="Hashi. Earring +1",
+		left_ring={name="Stikini Ring +1", bag="wardrobe1"},
+		right_ring={name="Stikini Ring +1", bag="wardrobe2"},
+		back="Null Shawl",
+	})
+
+	-- Specific gear for spells
+	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, {
+		left_ring={name="Stikini Ring +1", bag="wardrobe1"},
+		right_ring={name="Stikini Ring +1", bag="wardrobe2"},
+		waist="Siegel Sash",
+		neck="Nodens Gorget",
+	})
+
+    sets.Midcast["Refresh"] = set_combine(sets.Midcast.Enhancing, {
+		waist="Gishdubar Sash"
+	})
+
+    sets.Midcast["Aquaveil"] = set_combine(sets.Midcast.Enhancing, {
+	})
+
+	sets.Midcast["Feather Tickle"] = set_combine(sets.Midcast.BlueMagic.ACC, {
+		ammo="Pemphredo Tathlum",
+		head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}},
+		body="Hashishin Mintan +3",
+		hands="Hashi. Bazu. +3",
+		legs="Hashishin Tayt +3",
+		feet="Hashi. Basmak +3",
+		neck="Null Loop",
+		waist="Null Belt",
+		left_ear="Crep. Earring",
+		right_ear="Hashi. Earring +1",
+		left_ring={name="Stikini Ring +1", bag="wardrobe1"},
+		right_ring="Weather. Ring",
+		back={ name="Rosmerta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Spell interruption rate down-10%',}},
+	})
+
+	sets.Midcast["Reaving Wind"] = set_combine(sets.Midcast.BlueMagic.ACC, {
+		ammo="Pemphredo Tathlum",
+		head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}},
+		body="Hashishin Mintan +3",
+		hands="Hashi. Bazu. +3",
+		legs="Hashishin Tayt +3",
+		feet="Hashi. Basmak +3",
+		neck="Null Loop",
+		waist="Null Belt",
+		left_ear="Crep. Earring",
+		right_ear="Hashi. Earring +1",
+		left_ring={name="Stikini Ring +1", bag="wardrobe1"},
+		right_ring="Weather. Ring",
+		back={ name="Rosmerta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Spell interruption rate down-10%',}},
+	})
+
+	sets.Midcast["Cruel Joke"] = set_combine(sets.Midcast.BlueMagic.ACC, {
+		ammo="Pemphredo Tathlum",
+		head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}},
+		body="Hashishin Mintan +3",
+		hands="Hashi. Bazu. +3",
+		legs="Hashishin Tayt +3",
+		feet="Hashi. Basmak +3",
+		neck="Null Loop",
+		waist="Null Belt",
+		left_ear="Crep. Earring",
+		right_ear="Hashi. Earring +1",
+		left_ring={name="Stikini Ring +1", bag="wardrobe1"},
+		right_ring="Weather. Ring",
+		back={ name="Rosmerta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Spell interruption rate down-10%',}},
+	})
+
+	sets.Midcast['Entomb'] = set_combine(sets.Midcast.BlueMagic.Nuke, {
+		neck="Quanpur Necklace",
+	})
+
 	sets.WS = {
 		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head="Hashishin Kavuk +3",
@@ -314,12 +415,15 @@ function get_sets()
 		left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		right_ear="Ishvara Earring",
 		left_ring="Epaminondas's Ring",
-		right_ring="Cornelia's Ring",
+		right_ring="Epona's Ring",
 		back={ name="Rosmerta's Cape", augments={'MND+20','Accuracy+20 Attack+20','MND+10','Weapon skill damage +10%','Damage taken-5%',}},
 	}
 
 	--This set is used when OffenseMode is ACC and a WS is used (Augments the WS base set)
 	sets.WS.ACC = {}
+
+	-- This will augement the WS sets when in the Subtle Blow statnce
+	sets.WS.SB = sets.Subtle_Blow
 
 	sets.WS['Black Halo'] = {
 		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
@@ -333,8 +437,40 @@ function get_sets()
 		left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		right_ear="Ishvara Earring",
 		left_ring="Epaminondas's Ring",
-		right_ring="Cornelia's Ring",
+		right_ring="Epona's Ring",
 		back={ name="Rosmerta's Cape", augments={'MND+20','Accuracy+20 Attack+20','MND+10','Weapon skill damage +10%','Damage taken-5%',}},
+	}
+
+	sets.WS['Expiacion'] = {
+		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
+		head="Hashishin Kavuk +3",
+		body={ name="Nyame Mail", augments={'Path: B',}},
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
+		neck={ name="Mirage Stole +2", augments={'Path: A',}},
+		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+		left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
+		right_ear="Ishvara Earring",
+		left_ring="Epaminondas's Ring",
+		right_ring="Epona's Ring",
+		back={ name="Rosmerta's Cape", augments={'MND+20','Accuracy+20 Attack+20','MND+10','Weapon skill damage +10%','Damage taken-5%',}},
+	}
+
+	sets.WS['Chant du Cygne'] = {
+		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
+		head={ name="Adhemar Bonnet +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
+		body={ name="Gleti's Cuirass", augments={'Path: A',}},
+		hands={ name="Gleti's Gauntlets", augments={'Path: A',}},
+		legs={ name="Gleti's Breeches", augments={'Path: A',}},
+		feet={ name="Gleti's Boots", augments={'Path: A',}},
+		neck={ name="Mirage Stole +2", augments={'Path: A',}},
+		waist="Fotia Belt",
+		left_ear="Odr Earring",
+		right_ear="Hashi. Earring +1",
+		left_ring="Lehko's Ring",
+		right_ring="Epona's Ring",
+		back={ name="Rosmerta's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Damage taken-5%',}},
 	}
 
 	-- Note that the Mote library will unlock these gear spots when used.

@@ -5307,6 +5307,7 @@
   <Always_On_Top_Debug>true</Always_On_Top_Debug>
   <Always_On_Reflect_Message>false</Always_On_Reflect_Message>
   <Always_On_Warp_Menu>false</Always_On_Warp_Menu>
+  <Block_Warp_Position>false</Block_Warp_Position>
   <Verbose_Logs>false</Verbose_Logs>
   <Fast_Follow_Log>false</Fast_Follow_Log>
   <System_Log>false</System_Log>
