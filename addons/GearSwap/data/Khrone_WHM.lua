@@ -248,6 +248,8 @@ function init_gear_sets()
 
     -- Default set for any weaponskill that isn't any more specifically defined
     sets.precast.WS = {
+        neck="Fotia Gorget",
+        waist="Fotia Belt",
         --ammo="Floestone",
         --[[ head="Piety Cap +3",
         body="Piety Briault +3",

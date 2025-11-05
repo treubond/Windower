@@ -2,19 +2,19 @@
 send Treubond /pcmd add Khrone
 wait 1;
 send Khrone /join
-wait 0.5;
+wait 1;
 send Treubond /pcmd add Screamineagle
 wait 1;
 send Screamineagle /join
-wait 0.5;
+wait 1;
 send Treubond /pcmd add Valarmorghulis
 wait 1;
 send Valarmorghulis /join
-wait 0.5;
+wait 1;
 send Treubond /pcmd add Thedoktor
 wait 1;
 send Thedoktor /join
-wait 0.5;
+wait 1;
 send Treubond /pcmd add Felione
 wait 1;
 send Felione /join

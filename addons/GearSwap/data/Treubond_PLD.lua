@@ -338,7 +338,7 @@ function init_gear_sets()
  
     sets.Phalanx = {
         main="Sakpata's Sword",
-        head={ name="Valorous Mask", augments={'Rng.Acc.+22','Accuracy+24','Phalanx +3','Mag. Acc.+8 "Mag.Atk.Bns."+8',}},
+        head={ name="Valorous Mask", augments={'Chance of successful block +1','DEX+7','Phalanx +5',}},
         body={ name="Odyss. Chestplate", augments={'DEX+7','CHR+15','Phalanx +4','Mag. Acc.+5 "Mag.Atk.Bns."+5',}},
         hands="Souv. Handsch. +1",
         legs={ name="Sakpata's Cuisses", augments={'Path: A',}},

@@ -1,6 +1,6 @@
 _addon.name = 'Silmaril'
 _addon.author = 'Mirdain'
-_addon.version = '3.9.20 Beta'
+_addon.version = '4.0 Main'
 _addon.description = 'A multi-boxer tool'
 _addon.commands = {'silmaril','sm'}
 

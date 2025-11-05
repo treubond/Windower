@@ -522,6 +522,8 @@ function get_sets()
 	sets.WS.RA = {
 		ammo=Ammo.Bullet.WS,
 		hands=EMP.Hands,
+		neck="Fotia Gorget",
+		waist="Fotia Belt",
 		back={ name="Camulus's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},
 		--[[ head={ name="Lanun Tricorne +3", augments={'Enhances "Winning Streak" effect',}},
 		body={ name="Ikenga's Vest", augments={'Path: A',}},

@@ -151,6 +151,7 @@ sets.Jugs = {}
 sets.PhantomRoll = {}
 sets.TreasureHunter = {}
 sets.QuickDraw = {}
+sets.Phalanx = {}
 
 sets.Storms = {}
 sets.Enmity = {}
@@ -202,6 +203,11 @@ else
 	state.TreasureMode:options('None','Tag','Full Time')
 	state.TreasureMode:set('None')
 end
+
+--Phalanx mode handling
+state.PhalanxMode = M{['description']='Phalanx Mode'}
+state.PhalanxMode:options('OFF','ON')
+state.PhalanxMode:set('OFF')
 
 --Weapon specific modes
 state.WeaponMode = {}
@@ -2127,6 +2133,20 @@ do
 			display_box_update()
 			equip_set_command()
 			return
+		-- Toggles the Phalanx function off/on
+		elseif command:contains('phalanx') then
+			if command == 'phalanx' then
+				state.PhalanxMode:cycle()
+				info('Phalanx Mode is ['..state.PhalanxMode.value..']')
+			else
+				local mode = {}
+				mode = string.split(cmd," ",2)
+				state.PhalanxMode:set(mode[2])
+				info('Phalanx Mode is ['..state.PhalanxMode.value..']')
+			end
+			display_box_update()
+			equip_set_command()
+			return
 		-- Shuts down instnace
 		elseif command == 'shutdown' then
 			send_command('terminate')
@@ -2456,6 +2476,7 @@ do
 		send_command('unbind f10')
 		send_command('unbind f11')
 		send_command('unbind f12')
+		send_command('unbind ^f10')
 		if user_file_unload then
 			user_file_unload()
 		else
@@ -2477,12 +2498,14 @@ do
 		send_command('bind f9 gs c WeaponMode')
 		send_command('bind ^f12 gs c JobMode')
 		send_command('bind ^f11 gs c JobMode2')
+		send_command('bind ^f10 gs c Phalanx')
 
 		local maxWidth = 40
 		windower.add_to_chat(8,'Stance - '..string.format('[%s]','F12'))
 		windower.add_to_chat(8,'TH Mode - '..string.format('[%s]','F11'))
 		windower.add_to_chat(8,'Auto Buff - '..string.format('[%s]','F10'))
 		windower.add_to_chat(8,'Weapon Mode - '..string.format('[%s]','F9')) 
+		windower.add_to_chat(8,'Phalanx Mode - '..string.format('[%s]','Ctrl + F10'))
 		if UI_Name ~= '' then
 			windower.add_to_chat(8,UI_Name..' - '..string.format('[%s]','Ctrl + F12'))
 		end
@@ -2651,6 +2674,7 @@ do
 		if UI_Name2 ~= "" then
 			dialog[6] = {description = UI_Name2, value = state.JobMode2.value}
 		end
+		dialog[7] = {description = 'Phalanx', value = state.PhalanxMode.value}
 		local lines = T{}
 		for k, v in next, dialog do
 			lines:insert(v.description ..string.format('[%s]',tostring(v.value)):lpad(' ',width-string.len(tostring(v.description))))
@@ -3158,7 +3182,7 @@ do
 					elseif buffactive['Aftermath'] and sets.OffenseMode.AM and sets.OffenseMode.AM[state.WeaponMode.value] then
 						built_set = set_combine(built_set, sets.OffenseMode.AM[state.WeaponMode.value])
 					end
-					-- Check if TreasureMode is activew
+					-- Check if TreasureMode is active
 					if state.TreasureMode.value ~= 'None' then
 						if sets.TreasureHunter then
 							-- Equip TH gear if mob is not marked as tagged
@@ -3174,6 +3198,15 @@ do
 								built_set = set_combine(built_set, sets.TreasureHunter)
 							end
 						else warn('sets.TreasureHunter not found!') end
+					end
+					-- Check if PhalanxMode is ON
+					if state.PhalanxMode.value == 'ON' then
+						if sets.Phalanx then
+							-- Equip Phalanx gear if PhalanxMode is ON
+							if state.PhalanxMode.value == 'ON' then
+								built_set = set_combine(built_set, sets.Phalanx)
+							end
+						else warn('sets.Phalanx not found!') end
 					end
 				else warn('sets.OffenseMode.'..state.OffenseMode.value..' not found!') end
 			else warn('sets.OffenseMode not found!') end
@@ -3230,6 +3263,15 @@ do
 					if sets.Movement then
 						built_set = set_combine(built_set, sets.Movement)
 					else warn('sets.Movement not found!') end
+				end
+				-- Check if PhalanxMode is ON
+				if state.PhalanxMode.value == 'ON' then
+					if sets.Phalanx then
+						-- Equip Phalanx gear if PhalanxMode is ON
+						if state.PhalanxMode.value == 'ON' then
+							built_set = set_combine(built_set, sets.Phalanx)
+						end
+					else warn('sets.Phalanx not found!') end
 				end
 			else warn('sets.Idle not found!') end
 		end

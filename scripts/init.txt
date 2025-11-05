@@ -119,13 +119,13 @@ alias on send @all sm on
 alias off send @all sm off
 alias ringwarp exec ringwarp
 alias reisenwarp exec reisenwarp
-alias gswarp send @all //gs c warp
+alias gswarp send @all gs c warp
 alias seal send @all /item "abdhaljs seal" <me>
 alias kitty send @all byakko
 alias lizard send @all raptor
 alias getoff send @all /dismount
 alias partyup exec partyup
-alias passall send @all //treasury passall
-alias lotall send @all //treasury lotall
-alias otherspass send @others //treasury passall
-alias otherslot send @others //treasury lotall
+alias passall send @all treasury passall
+alias lotall send @all treasury lotall
+alias otherspass send @others treasury passall
+alias otherslot send @others treasury lotall

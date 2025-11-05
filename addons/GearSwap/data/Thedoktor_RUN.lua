@@ -487,6 +487,8 @@ function get_sets()
 
 	--Default WS set base
 	sets.WS = {
+		neck="Fotia Gorget",
+		waist="Fotia Belt",
 		--[[ ammo="Knobkierrie",
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},

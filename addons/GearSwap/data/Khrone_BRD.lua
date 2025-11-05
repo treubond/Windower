@@ -580,6 +580,8 @@ function get_sets()
 	})
 
 	sets.WS.CRIT = set_combine(sets.WS, {
+		neck="Fotia Gorget",
+		waist="Fotia Belt",
 		--[[ neck="Fotia Gorget",
 		waist="Fotia Belt",
 		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},

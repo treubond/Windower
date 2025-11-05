@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Burtgang",
+    sub="Sors Shield",
+    ammo="Staunch Tathlum",
+    head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
+    body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
+    hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
+    legs={ name="Souv. Diechlings +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
+    feet={ name="Souveran Schuhs +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
+    neck="Moonlight Necklace",
+    waist="Plat. Mog. Belt",
+    left_ear="Friomisi Earring",
+    right_ear="Eabani Earring",
+    left_ring="Eihwaz Ring",
+    right_ring="Murky Ring",
+    back="Null Shawl",
+}

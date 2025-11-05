@@ -1,0 +1,12 @@
+//send to other players
+send Treubond tradenpc 1 "Glowing Lamp" "Entry Gate"
+wait 1;
+send Khrone tradenpc 1 "Glowing Lamp" "Entry Gate"
+wait 1;
+send Screamineagle tradenpc 1 "Glowing Lamp" "Entry Gate"
+wait 1;
+send Valarmorghulis tradenpc 1 "Glowing Lamp" "Entry Gate"
+wait 1;
+send Thedoktor tradenpc 1 "Glowing Lamp" "Entry Gate"
+wait 1;
+send Felione tradenpc 1 "Glowing Lamp" "Entry Gate"

@@ -313,6 +313,7 @@ function get_sets()
     sets.me["Retribution"] = set_combine(sets.me["Heavy Swing"], {})
 
     sets.me["Shattersoul"] = {
+      waist="Fotia Belt",
       --[[ ammo="Ghastly Tathlum +1",
       head="Nyame Helm",
       neck="Sorcerer's Stole +2",
@@ -451,8 +452,8 @@ function get_sets()
     }
 
     sets.me["Realmrazer"] = set_combine(sets.me["Black Halo"], {
-      --neck="Fotia Gorget",
-      --waist="Fotia Belt",
+      neck="Fotia Gorget",
+      waist="Fotia Belt",
       --[[ left_ring="Rufescent Ring",
       right_ring={name="Chirich Ring +1",bag="wardrobe 4"}, ]]
     })

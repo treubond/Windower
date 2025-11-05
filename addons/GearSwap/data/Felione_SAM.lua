@@ -337,7 +337,7 @@ function get_sets()
         body="Kasuga Domaru +2",
         hands="Kasuga Kote +2",
         legs="Wakido Haidate +3",
-        feet="Nyame Sollerets",
+        feet={ name="Valorous Greaves", augments={'Pet: Mag. Acc.+12','"Subtle Blow"+3','Weapon skill damage +5%','Accuracy+15 Attack+15',}},
         neck="Rep. Plat. Medal",
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         left_ear="Thrud Earring",
@@ -367,7 +367,9 @@ function get_sets()
 
 	sets.WS.SB = sets.Subtle_Blow
 
-	sets.WS.MAB = set_combine(sets.WS, {		
+	sets.WS.MAB = set_combine(sets.WS, {	
+		neck="Fotia Gorget",
+		waist="Fotia Belt",	
 		--[[ waist="Orpheus's Sash",
 		neck="Fotia Gorget",
 		waist="Orpheus's Sash",

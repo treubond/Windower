@@ -353,8 +353,8 @@ function get_sets()
     -- Weapon Skill sets
 	-- Example:
 	sets.me["Hexa Strike"] = {
-		--[[ neck = "Fotia Gorget",
-		waist = "Fotia Belt", ]]
+		neck = "Fotia Gorget",
+		waist = "Fotia Belt",
 	}
 	sets.me["Judgment"] = {
 		--[[ neck = "Rep. Plat. Medal", ]]
@@ -373,8 +373,8 @@ function get_sets()
 	}
 
     sets.me["Realmrazer"] = {
-		--[[ neck = "Fotia Gorget",
-		waist = "Fotia Belt", ]]
+		neck = "Fotia Gorget",
+		waist = "Fotia Belt",
     }
 	
     sets.me["Exudation"] = {

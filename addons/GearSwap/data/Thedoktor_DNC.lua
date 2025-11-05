@@ -211,6 +211,7 @@ function get_sets()
 	sets.Precast = {}
 
 	sets.Precast.FastCast = {
+		waist="Hachirin-no-Obi",
 		--[[ ammo="Sapience Orb",
 		head={ name="Herculean Helm", augments={'"Subtle Blow"+1','STR+3','"Treasure Hunter"+2','Mag. Acc.+10 "Mag.Atk.Bns."+10',}},
     	hands={ name="Leyline Gloves", augments={'Accuracy+15','Mag. Acc.+15','"Mag.Atk.Bns."+15','"Fast Cast"+3',}},

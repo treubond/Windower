@@ -128,6 +128,8 @@ function get_sets()
 		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Haste+10','Damage taken-5%',}, priority=1}, -- 5/5 ]]
     }
 
+	sets.Idle.TP = sets.Idle
+
 	-- Set is only applied when sublimation is charging
 	sets.Idle.Sublimation = set_combine(sets.Idle, {
 	    waist="Embla Sash", -- +3 Submlimation when active
@@ -281,7 +283,7 @@ function get_sets()
 		legs=EMPY.Legs,
 		feet="Regal Pumps +1",
 		neck="Mizu. Kubikazari",
-		waist="Rumination Sash",
+		waist="Hachirin-no-Obi",
 		left_ear="Malignance Earring",
 		right_ear="Ebers Earring +1",
 		left_ring={name="Stikini Ring +1", bag="wardrobe1"},
@@ -514,6 +516,8 @@ function get_sets()
 	-- ===================================================================================================================
 
 	sets.WS = {
+		neck="Fotia Gorget",
+		waist="Fotia Belt",
 	    --[[ ammo="Oshasha's Treatise",
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},

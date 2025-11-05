@@ -34,53 +34,71 @@
 		<addon>battlemod</addon>
 		<addon>fastcs</addon>
 		<addon>react</addon>
+		<addon>tradenpc</addon>
+		<addon>sellnpc</addon>
 	</Treubond>
 	<Khrone>
 		<plugin>JaZero</plugin>
 		
 		<addon>silmaril</addon>
 		<addon>react</addon>
+		<addon>tradenpc</addon>
+		<addon>sellnpc</addon>
 	</Khrone>
 	<Hybridkiller>
 		<plugin>JaZero</plugin>
 		
 		<addon>silmaril</addon>
 		<addon>react</addon>
+		<addon>tradenpc</addon>
+		<addon>sellnpc</addon>
 	</Hybridkiller>
 	<Screamineagle>
 		<plugin>JaZero</plugin>
 		
 		<addon>silmaril</addon>
 		<addon>react</addon>
+		<addon>tradenpc</addon>
+		<addon>sellnpc</addon>
 	</Screamineagle>
 	<Soliene>
 		<plugin>JaZero</plugin>
 		
 		<addon>silmaril</addon>
 		<addon>react</addon>
+		<addon>tradenpc</addon>
+		<addon>sellnpc</addon>
 	</Soliene>
 	<Swifman>
 		<plugin>JaZero</plugin>
 		
 		<addon>silmaril</addon>
 		<addon>react</addon>
+		<addon>tradenpc</addon>
+		<addon>sellnpc</addon>
 	</Swifman>
 	<Valarmorghulis>
 		<plugin>JaZero</plugin>
 		
 		<addon>silmaril</addon>
 		<addon>react</addon>
+		<addon>tradenpc</addon>
+		<addon>sellnpc</addon>
 	</Valarmorghulis>
 	<Thedoktor>
 		<plugin>JaZero</plugin>
 		
 		<addon>silmaril</addon>
 		<addon>react</addon>
+		<addon>tradenpc</addon>
+		<addon>sellnpc</addon>
 	</Thedoktor>
 	<Felione>
 		<plugin>JaZero</plugin>
 		
 		<addon>silmaril</addon>
 		<addon>react</addon>
+		<addon>tradenpc</addon>
+		<addon>sellnpc</addon>
 	</Felione>
 </settings>

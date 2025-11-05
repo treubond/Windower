@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Sakpata's Sword",
+    sub="Blurred Shield +1",
+    ammo="Staunch Tathlum +1",
+    head={ name="Valorous Mask", augments={'Chance of successful block +1','DEX+7','Phalanx +5',}},
+    body={ name="Odyss. Chestplate", augments={'DEX+7','CHR+15','Phalanx +4','Mag. Acc.+5 "Mag.Atk.Bns."+5',}},
+    hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
+    legs="Sakpata's Cuisses",
+    feet="Souveran Schuhs +1",
+    neck="Loricate Torque +1",
+    waist="Flume Belt +1",
+    left_ear="Odnowa Earring +1",
+    right_ear={ name="Chev. Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+8','Mag. Acc.+8',}},
+    left_ring="Murky Ring",
+    right_ring="Shneddick Ring",
+    back={ name="Weard Mantle", augments={'VIT+4','DEX+1','Enmity+5','Phalanx +5',}},
+}
