@@ -30,7 +30,7 @@ state.OffenseMode:set('DT')
 jobsetup (LockStylePallet,MacroBook,MacroSet)
 
 --Modes for TP
-state.WeaponMode:options('Unlocked', 'Savage Blade', 'Domain', 'Black Halo', 'Crocea Mors', 'Evisceration', 'Chant du Cygne', 'Ullr')--'Seraph Blade', 'Sanguine Blade', 'Chant du Cygne', 'Evisceration', 'Aeolian Edge', 'Ullr')
+state.WeaponMode:options('Unlocked', 'Savage Blade', 'Black Halo', 'Crocea Mors', 'Seraph Blade', 'Evisceration', 'Chant du Cygne', 'Ullr')--'Seraph Blade', 'Sanguine Blade', 'Chant du Cygne', 'Evisceration', 'Aeolian Edge', 'Ullr')
 state.WeaponMode:set('Unlocked')
 
 -- Set to true to run organizer on job changes
@@ -46,15 +46,15 @@ function get_sets()
 	EMPY = {}
 	Telchine = {}
 
-	AF.Body = "Atrophy Tabard +3"
-	AF.Hands = "Atrophy Gloves +3"
-	AF.Legs = "Atrophy Tights +3"
+	AF.Body = "Atrophy Tabard +4"
+	AF.Hands = "Atrophy Gloves +4"
+	AF.Legs = "Atrophy Tights +4"
 
-	RELIC.Head = "Viti. Chapeau +1"
+	RELIC.Head = "Viti. Chapeau +4"
 
 	EMPY.Head = "Leth. Chappel +2"
 	EMPY.Body = "Lethargy Sayon +2"
-	EMPY.Hands = "Leth. Gantherots +2"
+	EMPY.Hands = "Leth. Ganth. +2"
 	EMPY.Legs = "Leth. Fuseau +3"
 	EMPY.Feet = "Leth. Houseaux +3"
 
@@ -103,12 +103,6 @@ function get_sets()
 		--sub={ name="Demers. Degen +1", augments={'Path: A',}},
 	}
 
-	sets.Weapons['Domain'] ={
-		main="Naegling",
-		sub="Demers. Degen +1",
-		--sub={ name="Demers. Degen +1", augments={'Path: A',}},
-	}
-
 	sets.Weapons['Evisceration'] ={
 		main="Tauret",
 		sub={ name="Demers. Degen +1", augments={'Path: A',}},
@@ -132,14 +126,14 @@ function get_sets()
 	sets.Weapons['Unlocked'] ={
 		--main="Daybreak",
 		main="Bolelabunga",
-		sub="Ammurapi Shield",
+		sub="Genmei Shield",
 		--[[ main={ name="Crocea Mors", augments={'Path: C',}},
 		sub={ name="Demers. Degen +1", augments={'Path: A',}}, ]]
 	}
 
 	--Shield used when melee and not dual wield.
 	sets.Weapons.Shield = {
-		sub="Ammurapi Shield",
+		sub="Genmei Shield",
 		--sub="Sacro Bulwark",
 	}
 
@@ -157,7 +151,7 @@ function get_sets()
 
 	-- Standard Idle set with -DT,Refresh,Regen and movement gear
 	sets.Idle = {
-		--ammo="Fortune Egg",
+		ammo="Staunch Tathlum +1", -- 3/3
 		head=RELIC.Head,
 		body=EMPY.Body,
 		hands=EMPY.Hands,
@@ -165,7 +159,7 @@ function get_sets()
 		feet=EMPY.Feet,
 		--neck="Dls. Torque +2",
 		neck="Null Loop",
-		waist="Acuity Belt +1",
+		waist="Null Belt",
 		left_ear="Eabani Earring",
 		right_ear="Etiolation Earring",
 		left_ring={name="Stikini Ring +1", bag="wardrobe1"},
@@ -216,13 +210,14 @@ function get_sets()
 	-- ===================================================================================================================
 
 	sets.OffenseMode = {
-		range="Ullr",
+		--range="Ullr",
 		head="Malignance Chapeau",
-		body=EMPY.Body,
-		hands=AF.Hands,
-		legs="Aya. Cosciales +2",
-		feet=EMPY.Feet,
-		neck="Null Loop",
+		body="Malignance Tabard",
+		hands="Malignance Gloves",
+		--hands=AF.Hands,
+		legs="Malignance Tights",
+		feet="Malignance Boots",
+		neck="Anu Torque",
 		waist="Sailfi Belt +1",
 		left_ear="Sherida Earring",
 		right_ear="Brutal Earring",
@@ -249,10 +244,13 @@ function get_sets()
 	})
 
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode, { 
+		neck="Null Loop",
 		left_ring="Murky Ring",
 	})
 	sets.OffenseMode.ACC = set_combine(sets.OffenseMode, { 
-	
+		hands=AF.Hands,
+		feet=EMPY.Feet,
+		neck="Null Loop",
 	})
 
 	sets.OffenseMode.CRIT = set_combine(sets.OffenseMode, { 
@@ -374,18 +372,17 @@ function get_sets()
 
 	-- Cure Set
 	sets.Midcast.Cure = { -- 64
-		main="Daybreak", -- 30
+		ammo="Staunch Tathlum +1", -- 3/3
 		sub="Sors Shield", -- 3
 		--ammo="Fortune Egg",
 		head=RELIC.Head,
-		body=EMPY.Body,
+		body={ name="Chironic Doublet", augments={'"Cure" potency +10%','Enmity-3','Accuracy+17 Attack+17','Mag. Acc.+5 "Mag.Atk.Bns."+5',}}, -- 13 + 10 = 23
 		hands=Telchine.Hands, -- 7
 		legs=AF.Legs, -- 12
 		feet="Vanya Clogs", -- 5
-		--feet=EMPY.Feet,
-		neck="Mizu. Kubikazari",
+		neck={ name="Loricate Torque +1", augments={'Path: A',}},
 		waist="Rumination Sash",
-		left_ear="Eabani Earring",
+		left_ear="Alabaster Earring",
 		right_ear="Malignance Earring",
 		left_ring="Murky Ring",
 		right_ring="Metamor. Ring +1",
@@ -412,6 +409,7 @@ function get_sets()
 
 	-- Enhancing Duration on SELF
 	sets.Midcast.Enhancing = { -- 120
+		ammo="Staunch Tathlum +1", -- 3/3
 		main="Daybreak",
 		sub="Ammurapi Shield", -- 10
 		head=Telchine.Head, -- 9
@@ -472,14 +470,14 @@ function get_sets()
 	sets.Midcast.Enfeebling = {
 		main="Crocea Mors",
 		sub="Ammurapi Shield",
-		range="Ullr",
-		head=EMPY.Head,
+		ammo="Regal Gem",
+		head=RELIC.Head,
 		body=AF.Body,
 		hands=EMPY.Hands,
 		legs=EMPY.Legs,
 		feet=EMPY.Feet,
 		neck="Dls. Torque +2",
-		waist="Eschan Stone",
+		waist="Null Belt",
 		left_ear="Snotra Earring",
 		right_ear="Malignance Earring",
 		left_ring={name="Stikini Ring +1", bag="wardrobe1"},
@@ -506,7 +504,7 @@ function get_sets()
 	sets.Midcast.Enfeebling.MACC = set_combine(sets.Midcast.Enfeebling, {
 		neck="Dls. Torque +2",
 		--neck="Null Loop",
-		back="Kumbira Cape",
+		back="Null Shawl",
 	})
 
 	 -- Potency Basted ('Paralyze','Paralyze II','Slow','Slow II','Addle','Addle II','Distract','Distract II','Distract III','Frazzle III','Blind','Blind II')
@@ -522,6 +520,7 @@ function get_sets()
 
 	-- Duration Based ('Sleep','Sleep II','Sleepga','Sleepga II','Diaga','Dia','Dia II','Dia III','Bio','Bio II','Bio III','Silence','Gravity','Gravity II','Inundation','Break','Breakaga', 'Bind', 'Bind II')
 	sets.Midcast.Enfeebling.Duration = set_combine(sets.Midcast.Enfeebling, {
+		head=RELIC.Head, -- 15s (3x x 5 merits)
 		left_ear="Snotra Earring", -- 10%
 		left_ring="Kishar Ring", -- 10%
 		--[[ head={ name="Viti. Chapeau +3", augments={'Enfeebling Magic duration','Magic Accuracy',}}, -- 15s (3 seconds x 5 merits)
@@ -575,7 +574,7 @@ function get_sets()
 
 	sets.Midcast.Nuke = {
 		main="Marin Staff +1",
-		sub="Bugard Strap +1",
+		sub="Enki Strap",
 		head=EMPY.Head,
 		body=EMPY.Body,
 		hands=EMPY.Hands,
@@ -607,6 +606,7 @@ function get_sets()
 		--left_ring="Mujin Band",
 		head="Ea Hat",
 		body="Ea Houppelande", 
+		hands="Bunzi's Gloves",
 		neck="Mizu. Kubikazari",
 		waist="Acuity Belt +1",
 	})
@@ -617,7 +617,7 @@ function get_sets()
 
 	-- Job Abilities
 	sets.JA = {}
-	sets.JA["Chainspell"] = {--[[ body={ name="Viti. Tabard +3", augments={'Enhances "Chainspell" effect',}} ]]}
+	sets.JA["Chainspell"] = {body="Vitiation Tabard",--[[ body={ name="Viti. Tabard +3", augments={'Enhances "Chainspell" effect',}} ]]}
 	sets.JA["Saboteur"] = {}
 	sets.JA["Spontaneity"] = {}
 	sets.JA["Stymie"] = {}
@@ -635,13 +635,13 @@ function get_sets()
 	-- ===================================================================================================================
 
 	sets.WS = {
-		--ammo="Fortune Egg",
-		head={ name="Merlinic Hood", augments={'Accuracy+1 Attack+1','Pet: Phys. dmg. taken -1%','Weapon skill damage +8%',}},
-		body="Jhakri Robe +2",
+		ammo={ name="Coiste Bodhar", augments={'Path: A',}}, 
+		head=RELIC.Head,
+		body={ name="Nyame Mail", augments={'Path: B',}},
 		hands=AF.Hands,
-		legs={ name="Chironic Hose", augments={'CHR+2','Attack+3','Weapon skill damage +5%','Accuracy+4 Attack+4',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
 		feet=EMPY.Feet,
-		neck="Rep. Plat. Medal",
+		neck={ name="Dls. Torque +2", augments={'Path: A',}},
 		waist="Sailfi Belt +1",
 		left_ear="Brutal Earring",
 		right_ear="Moonshade Earring",
@@ -670,14 +670,14 @@ function get_sets()
 	})
 
 	sets.WS.MAB = {
-		--ammo="Fortune Egg",
+		ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
 		head=EMPY.Head,
 		body=EMPY.Body,
 		hands=AF.Hands,
 		legs=EMPY.Legs,
 		feet=EMPY.Feet,
 		neck="Sanctity Necklace",
-		waist="Eschan Stone",
+		waist="Orpheus's Sash",
 		left_ear="Malignance Earring",
 		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		left_ring="Cornelia's Ring",
@@ -700,17 +700,17 @@ function get_sets()
 
 	sets.WS.CRIT = { -- Setup for Capped Attack
 		--ammo="Fortune Egg",
-		head=EMPY.Head,
+		head=RELIC.Head,
 		body="Ayanmo Corazza +2",
 		hands=AF.Hands,
 		legs=EMPY.Legs,
 		feet=EMPY.Feet,
 		neck="Fotia Gorget",
-		waist="Sailfi Belt +1",
-		left_ear="Brutal Earring",
+		waist="Fotia Belt",
+		left_ear="Sherida Earring",
 		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		left_ring="Cornelia's Ring",
-		right_ring="Chirich Ring",
+		right_ring="Ilabrat Ring",
 		back={ name="Sucellos's Cape", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},
 		--[[ ammo="Yetshila +1",
 		head={ name="Blistering Sallet +1", augments={'Path: A',}},

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>3.9.10 Beta</Version>
+  <Version>4.0 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Geomancy (Indi)</string>
@@ -1426,6 +1426,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -2018,6 +2019,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -2034,8 +2036,8 @@
     <Indi>Indi-Refresh</Indi>
     <Entrust />
     <Geo_Target>Treubond</Geo_Target>
-    <Geo_Assist />
-    <Geo_Check_Enabled>false</Geo_Check_Enabled>
+    <Geo_Assist>Treubond</Geo_Assist>
+    <Geo_Check_Enabled>true</Geo_Check_Enabled>
     <Entrust_Target />
     <Entrust_Assist />
     <Entrust_Check_Enabled>false</Entrust_Check_Enabled>

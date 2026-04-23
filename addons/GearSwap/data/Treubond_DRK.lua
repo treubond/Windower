@@ -66,10 +66,10 @@ function get_sets()
 	AF.Legs = ""
 	AF.Feet = ""
 	
-	RELIC.Head = "Fall. Burgeonet +3"
+	RELIC.Head = "Fall. Burgeonet +4"
 	RELIC.Body = ""
-	RELIC.Hands = "Fall. Fin. Gaunt. +2"
-	RELIC.Legs = "Fallen's Flanchard +3"
+	RELIC.Hands = "Fall. Fin. Gaunt. +4"
+	RELIC.Legs = "Fallen's Flanchard +4"
 	RELIC.Feet = ""
 	
 	EMPY.Head = "Heath. Burgeon. +2"
@@ -107,36 +107,40 @@ function get_sets()
 	}
 
 	sets.Idle = {
-		ammo="Staunch Tathlum +1",
-		head="Sakpata's Helm",
-		body="Sakpata's Plate",
-		hands="Sakpata's Gauntlets",
-		legs="Sakpata's Cuisses",
-		feet="Sakpata's Leggings",
-		neck={ name="Loricate Torque +1", augments={'Path: A',}},
+		ammo="Staunch Tathlum +1", -- 3
+		head="Sakpata's Helm", -- 7
+		body="Adamantite Armor", --20
+		hands="Sakpata's Gauntlets", -- 8
+		legs="Sakpata's Cuisses", -- 9
+		feet="Sakpata's Leggings", -- 6
+		neck="Warder's Charm +1",
 		waist="Flume Belt +1",
 		--waist="Carrier's Sash",
-		left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
+		left_ear={ name="Odnowa Earring +1", augments={'Path: A',}}, -- 3
 		right_ear="Eabani Earring",
 		--right_ear="Etiolation Earring",
-		left_ring="Shneddick Ring",
-		right_ring="Moonlight Ring",
+		left_ring="Murky Ring", -- 10
+		right_ring="Moonlight Ring", -- 5
 		back={ name="Ankou's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
 		--back={ name="Ankou's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Damage taken-5%',}},
 	}
 
 	sets.Idle.DT = set_combine(sets.Idle, {
-
+		neck={ name="Loricate Torque +1", augments={'Path: A',}}, -- 6
 	})
 
 	--Regain set
 	sets.Idle.TP = set_combine(sets.Idle, {
 
 	})
+
+	sets.Idle.SB = set_combine(sets.Idle, {})
+	sets.Idle.ACC = set_combine(sets.Idle, {})
+	sets.Idle.PDL = set_combine(sets.Idle, {})
 	
 
 	sets.Movement = {
-		legs="Carmine Cuisses +1",
+		left_ring="Shneddick Ring",
 		--legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}},
 	}
 
@@ -146,6 +150,12 @@ function get_sets()
 	    --left_ring={ name="Saida Ring", bag="wardrobe1", priority=2},
 		--right_ring={ name="Saida Ring", bag="wardrobe3", priority=1},
 		--waist="Gishdubar Sash",
+	}
+
+	sets.Phalanx = {
+		head={ name="Valorous Mask", augments={'Chance of successful block +1','DEX+7','Phalanx +5',}}, -- 5
+        body="Odyss. Chestplate", -- 4
+        legs={ name="Sakpata's Cuisses", augments={'Path: A',}}, -- 5
 	}
 
 	sets.OffenseMode = {}
@@ -158,8 +168,8 @@ function get_sets()
 		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
 		legs={ name="Sakpata's Cuisses", augments={'Path: A',}},
 		feet="Flam. Gambieras +2",
-		neck="Abyssal Beads +2",
-		--neck={ name="Vim Torque +1", augments={'Path: A',}},
+		--neck="Abyssal Beads +2",
+		neck={ name="Vim Torque +1", augments={'Path: A',}},
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		left_ear="Cessance Earring",
 		right_ear="Telos Earring",
@@ -183,6 +193,7 @@ function get_sets()
 
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode.TP, {
 	    head="Sakpata's Helm",
+		feet="Sakpata's Leggings",
 		--head="Nyame Helm",
 		--hands="Nyame Gauntlets",
 		--legs="Nyame Flanchard",

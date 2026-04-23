@@ -182,10 +182,10 @@ function init_gear_sets()
 	EMPY ={}
 	
 	AF.Head = ""
-	AF.Body = "Pumm. Lorica +3"
+	AF.Body = "Pumm. Lorica +4"
 	AF.Hands = ""
-	AF.Legs = "Pumm. Cuisses +3"
-	AF.Feet = "Pumm. Calligae +3"
+	AF.Legs = "Pumm. Cuisses +4"
+	AF.Feet = "Pumm. Calligae +4"
 	
 	RELIC.Head = ""
 	RELIC.Body = ""
@@ -251,11 +251,11 @@ function init_gear_sets()
     -- General Set
     sets.precast.WS = {
         ammo="Knobkierrie",
-        head="Nyame Helm",
+        head={ name="Nyame Helm", augments={'Path: B',}},
         body=AF.Body,
         hands=EMPY.Hands,
-        legs="Odyssean Cuisses",
-        feet="Sulev. Leggings +1",
+        legs={ name="Nyame Flanchard", augments={'Path: B',}},
+        feet={ name="Nyame Sollerets", augments={'Path: B',}},
         neck={ name="War. Beads +1", augments={'Path: A',}},
         waist="Sailfi Belt +1",
         left_ear="Thrud Earring",
@@ -734,5 +734,5 @@ function select_default_macro_book()
 end
 
 function set_lockstyle()
-    send_command('wait 2; input /lockstyleset ' .. lockstyleset)
+    send_command('wait 10; input /lockstyleset ' .. lockstyleset)
 end

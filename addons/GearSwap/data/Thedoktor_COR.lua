@@ -48,23 +48,23 @@ Ammo_Warning_Limit = 99
 function get_sets()
 
     AF = {}
-    AF.Head="Laksa. Tricorne"
-    AF.Body="Laksa. Frac +3"
+    AF.Head="Laksa. Tricorne +4"
+    AF.Body="Laksa. Frac +2"
     AF.Hands="Laksa. Gants"
-    AF.Legs="Laksa. Trews +2"
+    AF.Legs="Laksa. Trews"
     AF.Feet="Laksa. Bottes +1"
 
     REL = {}
-    REL.Head="Lanun Tricorne"
-    REL.Body=""
+    REL.Head="Lanun Tricorne +4"
+    REL.Body="Lanun Frac +4"
     REL.Hands=""
     REL.Legs=""
-    REL.Feet="Lanun Bottes +3"
+    REL.Feet="Lanun Bottes +4"
 
     EMP = {}
-    EMP.Head=""
-    EMP.Body=""
-    EMP.Hands="Chasseur's Gants +2"
+    EMP.Head="Chass. Tricorne +2"
+    EMP.Body="Chasseur's Frac +2"
+    EMP.Hands="Chasseur's Gants +3"
     EMP.Legs="Chas. Culottes +2"
     EMP.Feet=""
 
@@ -87,20 +87,23 @@ function get_sets()
 	}
 
 	sets.Weapons['Fomalhaut'] = {
-		main={ name="Rostam", augments={'Path: A'}, bag="Wardrobe 4"},
+		main="Rostam",
+		sub={ name="Gleti's Knife", augments={'Path: A',}},
+		range="Fomalhaut",
+		--[[ main={ name="Rostam", augments={'Path: A'}, bag="Wardrobe 4"},
 		sub={ name="Rostam", augments={'Path: C'}, bag="Wardrobe 2"},
-		range={ name="Fomalhaut", augments={'Path: A',}},
+		range={ name="Fomalhaut", augments={'Path: A',}}, ]]
 	}
 
 	sets.Weapons['Death Penalty'] = {
-		main={ name="Rostam", augments={'Path: A'}, bag="Wardrobe 4"},
+		--[[ main={ name="Rostam", augments={'Path: A'}, bag="Wardrobe 4"},
 		sub="Tauret",
-		range={ name="Death Penalty", augments={'Path: A',}},
+		range={ name="Death Penalty", augments={'Path: A',}}, ]]
 	}
 
 	sets.Weapons['Aeolian Edge'] = {
 		ammo=Ammo.Bullet.MAG_WS,
-		main={ name="Rostam", augments={'Path: A'}, bag="Wardrobe 4"},
+		--main={ name="Rostam", augments={'Path: A'}, bag="Wardrobe 4"},
 		sub="Tauret",
 		range={ name="Anarchy +2", augments={'Delay:+60','TP Bonus +1000',}},
 	}
@@ -122,37 +125,37 @@ function get_sets()
 	}
 
 	-- Ammo Selection
-	Ammo.Bullet.RA = "Decimating Bullet" --"Chrono Bullet"		-- TP Ammo
-	Ammo.Bullet.WS = "Decimating Bullet" --"Chrono Bullet"		-- Physical Weaponskills
-	Ammo.Bullet.CRIT = "Decimating Bullet" --"Chrono Bullet"		-- Critical Hit Mode
-	Ammo.Bullet.PDL = "Decimating Bullet" --"Chrono Bullet"		-- Physical Damage Mode
-	Ammo.Bullet.SB = "Decimating Bullet" --"Chrono Bullet"		-- Subtle Blow Mode
+	Ammo.Bullet.RA = "Chrono Bullet"		-- TP Ammo
+	Ammo.Bullet.WS = "Chrono Bullet"		-- Physical Weaponskills
+	Ammo.Bullet.CRIT = "Chrono Bullet"		-- Critical Hit Mode
+	Ammo.Bullet.PDL = "Chrono Bullet"		-- Physical Damage Mode
+	Ammo.Bullet.SB = "Chrono Bullet"		-- Subtle Blow Mode
 	Ammo.Bullet.MAB = "Decimating Bullet" --"Living Bullet"		-- Magical Weaponskills
-	Ammo.Bullet.MACC = "Decimating Bullet" --"Chrono Bullet"		-- Magic Accuracy
+	Ammo.Bullet.MACC = "Chrono Bullet"		-- Magic Accuracy
 	Ammo.Bullet.QD = "Decimating Bullet" --"Hauksbok Bullet"		-- Quick Draw
 	Ammo.Bullet.MAG_WS = "Decimating Bullet" --"Living Bullet"	-- Magic Weapon Skills
 
 	-- Standard Idle set with -DT,Refresh,Regen with NO movement gear
 	sets.Idle = {
-		head="Malignance Chapeau",
-		body="Malignance Tabard",
-		hands="Malignance Gloves",
-		legs=EMP.Legs,
-		feet="Malignance Boots",
+		head={ name="Nyame Helm", augments={'Path: B',}}, -- 7
+		body={ name="Nyame Mail", augments={'Path: B',}}, -- 9
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}}, -- 7
+		legs=EMP.Legs, -- 11
+		feet={ name="Nyame Sollerets", augments={'Path: B',}}, -- 7
 		neck="Sanctity Necklace",
 		waist="Sailfi Belt +1",
 		left_ear="Eabani Earring",
-		right_ear="Brutal Earring",
-		left_ring="Meghanada Ring",
-		right_ring="Murky Ring",
-		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+5','"Dual Wield"+10','Phys. dmg. taken-10%',}},
+		right_ear="Alabaster Earring", -- 5
+		left_ring="Warden's Ring",
+		right_ring="Murky Ring", -- 10
+		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+5','"Dual Wield"+10','Phys. dmg. taken-10%',}}, -- 10/0
 		--[[ ammo = Ammo.Bullet.RA,
-		head={ name="Nyame Helm", augments={'Path: B',}},
-		body={ name="Nyame Mail", augments={'Path: B',}},
-		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
-		legs={ name="Nyame Flanchard", augments={'Path: B',}},
-		feet={ name="Nyame Sollerets", augments={'Path: B',}},
-		neck={ name="Loricate Torque +1", augments={'Path: A',}},
+		head={ name="Nyame Helm", augments={'Path: B',}}, -- 7
+		body={ name="Nyame Mail", augments={'Path: B',}}, -- 9
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}}, -- 7
+		legs={ name="Nyame Flanchard", augments={'Path: B',}}, -- 8
+		feet={ name="Nyame Sollerets", augments={'Path: B',}}, -- 7
+		neck={ name="Loricate Torque +1", augments={'Path: A',}}, -- 6
 		waist="Carrier's Sash",
 		left_ear="Sanare Earring",
 		right_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
@@ -190,10 +193,10 @@ function get_sets()
 		hands="Adhemar Wrist. +1",
 		legs=EMP.Legs,
 		feet="Malignance Boots",
-		neck="Sanctity Necklace",
+		neck="Iskur Gorget",
 		waist="Sailfi Belt +1",
 		left_ear="Eabani Earring",
-		right_ear="Brutal Earring",
+		right_ear="Crep. Earring",
 		left_ring="Petrov Ring",
 		right_ring="Epona's Ring",
 		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+5','"Dual Wield"+10','Phys. dmg. taken-10%',}},
@@ -231,7 +234,7 @@ function get_sets()
 
 	--This set is used when OffenseMode is MEVA and Enaged
 	sets.OffenseMode.MEVA = set_combine(sets.OffenseMode.DT, {
-		head="Malignance Chapeau",
+		--[[ head="Malignance Chapeau",
 		body="Malignance Tabard",
 		hands="Malignance Gloves",
 		legs="Chas. Culottes +3",
@@ -242,12 +245,12 @@ function get_sets()
 		right_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
 		left_ring="Lehko's Ring",
 		right_ring="Murky Ring",
-		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
+		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}}, ]]
 	})
 
 	--The following sets augment the base TP set above for Dual Wielding
 	sets.DualWield = {
-		waist="Reiki Yotai",
+		--waist="Reiki Yotai",
 		left_ear="Eabani Earring",
 	}
 
@@ -265,6 +268,19 @@ function get_sets()
 	--No flurry - 60 Snapshot needed
 	sets.Precast.RA = {
 		ammo=Ammo.Bullet.RA,
+		head=EMP.Head,
+		body="Malignance Tabard",
+		hands="Chasseur's Gants +2",
+		legs=EMP.Legs,
+		feet="Malignance Boots",
+		neck="Iskur Gorget",
+		waist="Null Belt",
+		left_ear="Eabani Earring",
+		right_ear="Alabaster Earring",
+		left_ring="Meghanada Ring",
+		right_ring="Crepuscular Ring", -- 3/0
+		back="Null Shawl",
+		--[[ ammo=Ammo.Bullet.RA,
 		head="Chass. Tricorne +3", -- 0/14
 		body="Oshosi Vest +1", -- 14/0
 		hands={ name="Carmine Fin. Ga. +1", augments={'Rng.Atk.+20','"Mag.Atk.Bns."+12','"Store TP"+6',}}, -- 8/11
@@ -276,17 +292,18 @@ function get_sets()
 		right_ring="Crepuscular Ring", -- 3/0
 		neck={ name="Comm. Charm +2", augments={'Path: A',}}, -- 4/0
 		waist="Yemaya Belt", -- 0/5
-		back={ name="Camulus's Mantle", augments={'HP+60','HP+20','"Snapshot"+10',}}, -- 10/0
+		back={ name="Camulus's Mantle", augments={'HP+60','HP+20','"Snapshot"+10',}}, -- 10/0 ]]
     } -- Totals 59/43
 
 	-- Flurry - 45 Snapshot Needed
 	sets.Precast.RA.Flurry = set_combine(sets.Precast.RA, {
-		body="Laksa. Frac +3", -- 0/20
+		body=AF.Body,
+		--body="Laksa. Frac +3", -- 0/20
 	}) -- Totals 45/63
 
 	-- Flurry II - 30 Snapshot Needed
 	sets.Precast.RA.Flurry_II = set_combine( sets.Precast.RA.Flurry, { 
-		feet={ name="Pursuer's Gaiters", augments={'Rng.Acc.+10','"Rapid Shot"+10','"Recycle"+15',}} -- 0/10
+		--feet={ name="Pursuer's Gaiters", augments={'Rng.Acc.+10','"Rapid Shot"+10','"Recycle"+15',}} -- 0/10
     }) -- Totals 35/73
 
 	-- Fast Cast for Magic
@@ -311,6 +328,19 @@ function get_sets()
 	-- Ranged Attack Gear (Normal Midshot)
     sets.Midcast.RA = set_combine(sets.Midcast, {
 		ammo=Ammo.Bullet.RA,
+		head="Malignance Chapeau",
+		body="Malignance Tabard",
+		hands="Chasseur's Gants +2",
+		legs=EMP.Legs,
+		feet="Malignance Boots",
+		neck="Iskur Gorget",
+		waist="Null Belt",
+		left_ear="Alabaster Earring",
+		right_ear="Crep. Earring",
+		left_ring="Meghanada Ring",
+		right_ring="Crepuscular Ring",
+		back="Null Shawl",
+		--[[ ammo=Ammo.Bullet.RA,
 		head="Ikenga's Hat",
 		body="Ikenga's Vest",
 		hands="Ikenga's Gloves",
@@ -322,7 +352,7 @@ function get_sets()
 		right_ear="Crep. Earring",
 		left_ring="Ilabrat Ring",
 		right_ring="Crepuscular Ring",
-		back={ name="Camulus's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','Rng.Acc.+10','"Store TP"+10','Phys. dmg. taken-10%',}},
+		back={ name="Camulus's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','Rng.Acc.+10','"Store TP"+10','Phys. dmg. taken-10%',}}, ]]
     })
 
 	sets.Midcast.RA.ACC = set_combine(sets.Midcast.RA, {})
@@ -334,23 +364,24 @@ function get_sets()
 
 	-- Ranged CRIT
 	sets.Midcast.RA.CRIT = set_combine(sets.Midcast.RA, {
-		head={ name="Ikenga's Hat", augments={'Path: A',}},
+		--[[ head={ name="Ikenga's Hat", augments={'Path: A',}},
 		feet="Osh. Leggings +1",
 		legs="Ikenga's Trousers",
 		waist="K. Kachina Belt +1",
 		left_ring="Chirich Ring +1",
 		right_ring="Chirich Ring +1",
 		right_ear="Chas. Earring +1",
-		back={ name="Camulus's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','Rng.Acc.+10','Crit.hit rate+10','Damage taken-5%',}},
+		back={ name="Camulus's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','Rng.Acc.+10','Crit.hit rate+10','Damage taken-5%',}}, ]]
     })
 
 	-- Ranged Attack Gear (Triple Shot Midshot)
 	sets.Midcast.RA.TripleShot = set_combine(sets.Midcast.RA, {
-        head="Oshosi Mask +1", -- Missing
+		body=EMP.Body,
+        --[[ head="Oshosi Mask +1", -- Missing
         body="Chasseur's Frac +3", --14
         hands="Lanun Gants +3", -- Tripple shot becomes Quad shot
         legs="Osh. Trousers +1", -- Missing
-        feet="Osh. Leggings +1", --3
+        feet="Osh. Leggings +1", --3 ]]
     }) --28
 
 	sets.Midcast.Utsusemi = set_combine(sets.Idle, {})
@@ -377,9 +408,9 @@ function get_sets()
 	sets.QuickDraw.DMG = {
 		ammo = Ammo.Bullet.QD,
 		head={ name="Nyame Helm", augments={'Path: B',}},
-		body={ name="Lanun Frac +3", augments={'Enhances "Loaded Deck" effect',}},
-		hands="Nyame Gauntlets",
-		legs="Nyame Flanchard",
+		body=REL.Body,  --{ name="Lanun Frac +3", augments={'Enhances "Loaded Deck" effect',}},
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
 		feet="Chass. Bottes +3",
 		neck={ name="Comm. Charm +2", augments={'Path: A',}},
 		waist="Orpheus's Sash",
@@ -443,10 +474,12 @@ function get_sets()
 		--[[ ammo="Yamarang", -- 5
 		hands="Slither Gloves +1", -- 5 ]]
 		legs="Dashing Subligar", -- 10
+		feet="Rawhide Boots", -- 8
 	}) -- 20% Potency
 
 	--Base Set used for all rolls
 	sets.PhantomRoll = {
+		range="Compensator", -- 20 sec Duration
 		main={ name="Rostam", augments={'Path: C'}, priority=1},
 		head=REL.Head,
 		hands=EMP.Hands,
@@ -497,8 +530,10 @@ function get_sets()
 	-- Melee Base set
 	sets.WS = {
 		ammo=Ammo.Bullet.WS,
-		head="Mummu Bonnet +2",
-		hands="Meg. Gloves +2",
+		head={ name="Nyame Helm", augments={'Path: B',}},
+		body={ name="Nyame Mail", augments={'Path: B',}},
+		hands=EMP.Hands,
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
 		feet=REL.Feet,
 		left_ear="Ishvara Earring",
 		left_ring="Epaminondas's Ring",
@@ -525,6 +560,7 @@ function get_sets()
 		hands=EMP.Hands,
 		neck="Fotia Gorget",
 		waist="Fotia Belt",
+		left_ear="Ishvara Earring",
 		back={ name="Camulus's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},
 		--[[ head={ name="Lanun Tricorne +3", augments={'Enhances "Winning Streak" effect',}},
 		body={ name="Ikenga's Vest", augments={'Path: A',}},
@@ -572,6 +608,7 @@ function get_sets()
 
 	sets.WS.MAB = set_combine(sets.WS, {
 		ammo=Ammo.Bullet.MAB,
+		body=REL.Body,
 		feet=REL.Feet,
 		waist="Eschan Stone",
 		left_ear="Friomisi Earring",

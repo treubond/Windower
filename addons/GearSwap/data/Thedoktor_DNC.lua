@@ -25,8 +25,8 @@ Food = "Sublime Sushi"
 state.OffenseMode:options('TP','ACC','DT','PDL','SB','MEVA')
 state.OffenseMode:set('DT')
 
-state.WeaponMode:options('Gleti','JunkStaff','Evisceration','JunkH2H') --'Aeneas','Karambit',
-state.WeaponMode:set('Gleti')
+state.WeaponMode:options('Gleti','JunkStaff','Evisceration','JunkH2H','Aeneas') --,'Karambit',
+state.WeaponMode:set('Aeneas')
 
 -- Initialize Player
 jobsetup (LockStylePallet,MacroBook,MacroSet)
@@ -58,7 +58,7 @@ function get_sets()
 		left_ear="Eabani Earring",
 		right_ear="Brutal Earring",
 		left_ring="Murky Ring",
-		right_ring="Meghanada Ring",
+		right_ring="Moonlight Ring",
 		back="Terebellum Mantle",
 		--[[ ammo="Staunch Tathlum +1",
 		head="Malignance Chapeau",
@@ -107,9 +107,9 @@ function get_sets()
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		left_ear="Eabani Earring",
 		right_ear="Brutal Earring",
-		left_ring="Meghanada Ring",
-		right_ring="Mummu Ring",
-		back="Terebellum Mantle",
+		left_ring="Moonlight Ring",
+		right_ring="Moonlight Ring",
+		back="Null Shawl",
 		--[[ ammo="Yamarang",
 		head="Malignance Chapeau",
 		body="Malignance Tabard",
@@ -132,13 +132,13 @@ function get_sets()
 		hands={ name="Adhemar Wrist. +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
 		legs="Malignance Tights",
 		feet="Malignance Boots",
-		neck="Sanctity Necklace",
+		neck="Anu Torque",
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		left_ear="Eabani Earring",
-		right_ear="Brutal Earring",
-		left_ring="Meghanada Ring",
-		right_ring="Mummu Ring",
-		back="Terebellum Mantle",
+		right_ear="Sherida Earring",
+		left_ring="Gere Ring",
+		right_ring="Epona's Ring",
+		back="Null Shawl",
 		--[[ ammo={ name="Coiste Bodhar", augments={'Path: A',}},
     	head={ name="Adhemar Bonnet +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
     	body={ name="Adhemar Jacket +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
@@ -253,17 +253,18 @@ function get_sets()
 	sets.Flourish["Violent Flourish"] = {} 											-- Stun effect 
 																					-- Flourishes II : Skillchain Enhancers
 	sets.Flourish["Reverse Flourish"] = {} 											-- Returns TP in exchange for Finishing Moves
-	sets.Flourish["Building Flourish"] = {--[[ head="Nyame Helm", ]]}						-- Increases the strength of the next Weapon Skill
+	sets.Flourish["Building Flourish"] = {head="Nyame Helm",}						-- Increases the strength of the next Weapon Skill
 	sets.Flourish["Wild Flourish"] = {}												-- Readies target for Skillchain
 																					-- Flourishes III : Weapon Skill Buffs
 	sets.Flourish["Climactic Flourish"] = {}										-- Forces Critical Hit(s) on the next attack(s) 
-	sets.Flourish["Striking Flourish"] = {--[[ head="Nyame Helm", ]]}						-- Forces a Double Attack on the next swing 
+	sets.Flourish["Striking Flourish"] = {head="Nyame Helm",}						-- Forces a Double Attack on the next swing 
 	sets.Flourish["Ternary Flourish"] = {}											-- Forces a Triple Attack on the next swing
 	-------------------------------------------------------------------------------
 	-- Waltz Potency gear caps at 50%, while Waltz received potency caps at 30%. -- 
 	-------------------------------------------------------------------------------
 	sets.Waltz = {    
 		legs="Dashing Subligar",
+		feet="Rawhide Boots", -- 8
 		--[[ ammo="Yamarang",
     	head={ name="Horos Tiara +1", augments={'Enhances "Trance" effect',}},
     	body="Maxixi Casaque",
@@ -340,16 +341,16 @@ function get_sets()
 	--Default WS set base
 	sets.WS = {
 	    ammo={ name="Coiste Bodhar", augments={'Path: A',}},
-		head={ name="Adhemar Bonnet +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
-		body="Mummu Jacket +2",
-		hands="Meg. Gloves +2",
-		legs="Meg. Chausses +2",
-		feet="Malignance Boots",
+		head={ name="Nyame Helm", augments={'Path: B',}},
+		body={ name="Nyame Mail", augments={'Path: B',}},
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
 		neck="Sanctity Necklace",
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		left_ear="Ishvara Earring",
 		right_ear="Brutal Earring",
-		left_ring="Meghanada Ring",
+		left_ring="Gere Ring",
 		right_ring="Epaminondas's Ring",
 		back="Terebellum Mantle",
 		--[[ ammo={ name="Coiste Bodhar", augments={'Path: A',}},

@@ -35,14 +35,14 @@ function get_sets()
 			ART.BOD	= ""--"Brioso Justaucorps +3"
 			ART.HND	= ""--"Brioso Cuffs +3"
 			ART.LEG	= ""--"Brioso Cannions +3"
-			ART.FEE	= "Brioso Slippers +3"
+			ART.FEE	= "Brioso Slippers +4"
 
 	--------------------
 	--[RELIC ARMOR]-[REL]
 	--------------------    
 		REL = {}		--Leave This Empty
 			REL.HED	= ""--"Bihu Roundlet +3"
-			REL.BOD	= "Bihu Justaucorps +3"
+			REL.BOD	= "Bihu Justaucorps +4"
 			REL.HND	= ""--"Bihu Cuffs +3"
 			REL.LEG	= ""--"Bihu Cannions +3"
 			REL.FEE	= ""--"Bihu Slippers +3"
@@ -126,7 +126,8 @@ function get_sets()
 
 	sets.Weapons['Mordant Rime'] = {
 		main={ name="Carnwenhan", augments={'Path: A',}},
-		sub="Crepuscular Knife",
+		--sub="Crepuscular Knife",
+		sub={ name="Fusetto +2", augments={'TP Bonus +1000',}},
 	}
 
 	sets.Weapons['Aeolian Edge'] = {
@@ -136,12 +137,14 @@ function get_sets()
 
 	sets.Weapons['Shining Strike'] = {
 		main="Daybreak",
-		sub="Crepuscular Knife",
+		--sub="Crepuscular Knife",
+		sub={ name="Fusetto +2", augments={'TP Bonus +1000',}},
 	}
 
 	sets.Weapons['Shining Blade'] = {
 		main="Naegling",
-		sub="Crepuscular Knife",
+		--sub="Crepuscular Knife",
+		sub={ name="Fusetto +2", augments={'TP Bonus +1000',}},
 	}
 
 	sets.Weapons['Savage Blade'] = {
@@ -156,17 +159,19 @@ function get_sets()
 
 	sets.Weapons['Eviceration'] = {
 		main='Tauret',
-		sub="Crepuscular Knife",
+		--sub="Crepuscular Knife",
+		sub={ name="Fusetto +2", augments={'TP Bonus +1000',}},
 	}
 
 	sets.Weapons['Rudra\'s Storm'] = {
 		main={ name="Carnwenhan", augments={'Path: A',}},
-		sub="Crepuscular Knife",
+		--sub="Crepuscular Knife",
+		sub={ name="Fusetto +2", augments={'TP Bonus +1000',}},
 	}
 
 	sets.Weapons.Songs = {
 		main={ name="Carnwenhan", augments={'Path: A',}},
-		sub={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
+		sub="Kali",
 	}
 
 	sets.Weapons.Songs.Precast = {
@@ -209,8 +214,8 @@ function get_sets()
 		body=EMP.BOD,
 		hands=EMP.HND,
 		legs=INY.LEG,
-		feet="Nyame Sollerets",
-		neck="Loricate Torque",
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
+		neck="Loricate Torque +1",
 		waist="Plat. Mog. Belt",
 		left_ear="Odnowa Earring +1",
 		right_ear="Ethereal Earring",
@@ -257,15 +262,15 @@ function get_sets()
 		range={ name="Linos", augments={'Accuracy+15','"Dbl.Atk."+1','Quadruple Attack +3',}},
 		head=AYA.HED,
 		body=AYA.BOD,
-		hands=EMP.HND,
-		legs="Nyame flanchard",
-		feet=EMP.FEE,
-		neck={ name="Bard's Charm +1", augments={'Path: A',}},
+		hands={ name="Bunzi's Gloves", augments={'Path: A',}},
+		legs="Revelation Brais",
+		feet="Nyame Sollerets",
+		neck={ name="Bard's Charm +2", augments={'Path: A',}},
 		waist="Sailfi Belt +1",
 		left_ear="Telos Earring",
 		right_ear="Crep. Earring",
-		left_ring="Chirich Ring +1",
-		right_ring="Lehko's Ring",
+		left_ring="Lehko's Ring",
+		right_ring="Chirich Ring +1",
 		back=JSE.DBL,
 		--[[ range=Instrument.TP,
 		head={ name="Bunzi's Hat", augments={'Path: A',}},
@@ -284,7 +289,8 @@ function get_sets()
 
 	--This set is used when OffenseMode is DT and Enaged (Augments the TP base set)
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode.TP, {
-		head=EMP.HED,
+		head={ name="Bunzi's Hat", augments={'Path: A',}},
+		left_ring="Moonlight Ring",
 		--left_ring={ name="Moonlight ring", bag="wardrobe1", priority=2},
 		--right_ring={ name="Moonlight Ring", bag="wardrobe2", priority=1},
 	})
@@ -301,7 +307,7 @@ function get_sets()
 
 	--The following sets augment the base TP set
 	sets.DualWield = {
-		waist="Reiki Yotai",
+		--waist="Reiki Yotai",
 		--left_ear="Eabani Earring",
 		right_ear="Eabani Earring",
 	}
@@ -529,17 +535,17 @@ function get_sets()
 	--Default WS set base
 	sets.WS = {
 		range={ name="Linos", augments={'Accuracy+15','"Dbl.Atk."+1','Quadruple Attack +3',}},
-		head="Nyame Helm",
+		head={ name="Nyame Helm", augments={'Path: B',}},
 		body=REL.BOD,
 		hands={ name="Chironic Gloves", augments={'Rng.Acc.+3','STR+8','Weapon skill damage +8%',}},
 		legs={ name="Chironic Hose", augments={'"Dbl.Atk."+1','Attack+26','Weapon skill damage +9%','Accuracy+20 Attack+20',}},
-		feet="Nyame Sollerets",
-		neck={ name="Bard's Charm +1", augments={'Path: A',}},
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
+		neck={ name="Bard's Charm +2", augments={'Path: A',}},
 		waist="Sailfi Belt +1",
 		left_ear="Moonshade Earring",
-		right_ear="Cessance Earring",
-		left_ring="Lehko's Ring",
-		right_ring="Rajas Ring",
+		right_ear="Ishvara Earring",
+		left_ring="Sroda Ring",
+		right_ring="Epaminondas's Ring",
 		back=JSE.WSD.STR,
 		--[[ range=Instrument.Mordant,
 		head={ name="Nyame Helm", augments={'Path: B',}},
@@ -551,7 +557,7 @@ function get_sets()
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		left_ear="Ishvara Earring",
 		right_ear="Regal Earring",
-		right_ring="Sroda Ring",
+		left_ring="Sroda Ring",
 		right_ring="Epaminondas's Ring",
 		back={ name="Intarabus's Cape", augments={'CHR+20','Accuracy+20 Attack+20','CHR+10','Weapon skill damage +10%','Damage taken-5%',}}, ]]
 	}
@@ -591,11 +597,13 @@ function get_sets()
 	})
 
 	sets.WS["Savage Blade"] =  set_combine(sets.WS.WSD, {
-		--right_ring="Sroda Ring",
+		left_ring="Sroda Ring",
 	})
 
 	sets.WS["Mordant Rime"] = set_combine(sets.WS, {
 		--range=Instrument.Mordant,
+		left_ear="Regal Earring",
+		left_ring="Metamor. Ring +1",
 	})
 
 	sets.WS["Eviceration"] = sets.WS.CRIT
@@ -612,7 +620,7 @@ function get_sets()
 	})
 
 	sets.WS["Shell Crusher"] = set_combine( sets.WS.WSD, {
-		--right_ring="Sroda Ring",
+		left_ring="Sroda Ring",
 	})
 
 	sets.Charm = set_combine( sets.Idle, {

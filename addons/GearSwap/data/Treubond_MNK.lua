@@ -29,7 +29,7 @@ state.OffenseMode:options('TP','ACC','DT','PDL','SB','MEVA') -- ACC effects WS a
 state.OffenseMode:set('TP')
 
 --Modes for specific to Ninja
-state.WeaponMode:options('Verethragna','Karambit','Pole','Club')
+state.WeaponMode:options('Verethragna','Karambit','Pole','Club','Godhands')
 state.WeaponMode:set('Verethragna')
 
 elemental_ws = S{'Cataclysm', 'Rock Crusher', 'Earth Crusher', 'Starburst','Sunburst'}
@@ -48,7 +48,7 @@ function get_sets()
 	AF.Body = ""
 	AF.Hands = ""
 	AF.Legs = ""
-	AF.Feet = "Anch. Gaiters +3"
+	AF.Feet = "Anch. Gaiters +4"
 	
 	RELIC.Head = ""
 	RELIC.Body = ""
@@ -81,8 +81,7 @@ function get_sets()
 	sets.Weapons = {}
 
 	sets.Weapons['Verethragna'] = {
-		main="Verethragna",
-		--main={ name="Verethragna", augments={'Path: A',}},
+		main={ name="Verethragna", augments={'Path: A',}},
 	}
 
 	sets.Weapons['Karambit'] = {
@@ -98,26 +97,28 @@ function get_sets()
 		main="Warp Cudgel",
 	}
 
+	sets.Weapons['Godhands'] = {
+		main={ name="Godhands", augments={'Path: A',}},
+	}
+
 	sets.Weapons.Sleep = {
 		--main="Varga Purnikawa",
 	}
 
 	-- Standard Idle set with -DT, Refresh, Regen and movement gear
 	sets.Idle = { --70
-		ammo="Staunch Tathlum +1", --2
-		head="Malignance Chapeau", --6
-		body="Malignance Tabard", --9
-		hands="Nyame Gauntlets", --7
+		ammo="Staunch Tathlum +1", --3
+		head={ name="Nyame Helm", augments={'Path: B',}}, --7
+		body="Adamantite Armor", --20
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}}, --7
 		legs=EMPY.Legs, --14
-		feet="Nyame Sollerets", --7
+		feet={ name="Nyame Sollerets", augments={'Path: B',}}, --7
 		neck="Bathy Choker +1",
-		--neck={ name="Loricate Torque +1", augments={'Path: A',}}, --6
 		waist="Moonbow Belt +1", --6
 		left_ear="Tuisto Earring", 
 		right_ear={ name="Odnowa Earring +1", augments={'Path: A',}}, --3
 		left_ring="Chirich Ring +1",
-		--left_ring="Defending Ring", --10
-		right_ring="Shneddick Ring",
+		right_ring="Archon Ring",
 		back={ name="Segomo's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},  --10/0
 	    --[[ ammo="Staunch Tathlum +1",
 		head={ name="Nyame Helm", augments={'Path: B',}},
@@ -145,6 +146,7 @@ function get_sets()
 
 	--Used to swap into movement gear when the player is detected movement when not engaged
 	sets.Movement = {
+		right_ring="Shneddick Ring",
 		--feet="Hermes' Sandals",
 	}
 
@@ -154,6 +156,13 @@ function get_sets()
 	    left_ring={ name="Saida Ring", bag="wardrobe3", priority=2},
 		right_ring={ name="Saida Ring", bag="wardrobe4", priority=1},
 		waist="Gishdubar Sash", ]]
+	}
+
+	sets.Phalanx = {
+		body={ name="Herculean Vest", augments={'Blood Pact Dmg.+7','Pet: DEX+3','Phalanx +4','Accuracy+4 Attack+4','Mag. Acc.+5 "Mag.Atk.Bns."+5',}},
+		hands={ name="Taeon Gloves", augments={'Phalanx +3',}},
+		legs={ name="Taeon Tights", augments={'Phalanx +3',}},
+		feet={ name="Taeon Boots", augments={'Phalanx +3',}},
 	}
 
 	sets.OffenseMode = {}
@@ -254,7 +263,11 @@ function get_sets()
 	} -- FC 64
 
 	sets.Enmity = {
+		ammo="Sapience Orb", -- 2
 		neck="Moonlight Necklace", --15
+		body="Emet Harness +1", -- 10
+		left_ear="Cryptic Earring", -- 4
+		right_ring="Petrov Ring", -- 4
 	    --[[ ammo="Sapience Orb", -- 2
 		neck="Moonlight Necklace", -- 15
 		body="Emet Harness +1", -- 10
@@ -310,7 +323,7 @@ function get_sets()
 
 	--Default WS set base
 	sets.WS = { -- VS Base with Impetus Down
-		ammo="Knobkierrie",
+		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head="Adhemar Bonnet +1",
 		body="Adhemar Jacket +1",
 		hands="Mpaca's Gloves",
@@ -458,7 +471,6 @@ function precast_custom(spell)
 			equipSet = set_combine(equipSet, { neck="Warder's Charm +1", })
 		end
 	end
-	return equipSet
 end
 -- Augment basic equipment sets
 function midcast_custom(spell)

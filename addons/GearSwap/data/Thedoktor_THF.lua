@@ -7,7 +7,7 @@ include('Global-Binds.lua')
 
 --Set to ingame lockstyle and Macro Book/Set
 LockStylePallet = "1"
-MacroBook = "6"
+MacroBook = "2"
 MacroSet = "1"
 
 -- Use "gs c food" to use the specified food item 
@@ -64,7 +64,7 @@ function get_sets()
 
 	-- Standard Idle set with -DT, Refresh, Regen and movement gear
 	sets.Idle = {
-		ammo="Staunch Tathlum",
+		ammo="Staunch Tathlum +1",
 		head="Malignance Chapeau",
 		body="Malignance Tabard",
 		hands="Malignance Gloves",
@@ -123,10 +123,10 @@ function get_sets()
 		feet="Malignance Boots",
 		neck="Anu Torque",
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
-		left_ear="Brutal Earring",
-		right_ear="Sherida Earring",
+		left_ear="Sherida Earring",
+		right_ear="Skulk. Earring +1",
 		left_ring="Epona's Ring",
-		right_ring="Moonlight Ring",
+		right_ring="Gere Ring",
 		back="Null Shawl",
 		--[[ ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head={ name="Adhemar Bonnet +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
@@ -247,6 +247,7 @@ function get_sets()
 	-------------------------------------------------------------------------------
 	sets.Waltz = set_combine(sets.OffenseMode.DT, {
 		legs="Dashing Subligar", -- 10%
+		feet="Rawhide Boots", -- 8
 		neck={ name="Loricate Torque +1", augments={'Path: A',}},
 		waist="Plat. Mog. Belt",
 		right_ring="Murky Ring",
@@ -268,8 +269,18 @@ function get_sets()
 
 	--Default WS set base
 	sets.WS = {
+		ammo="Coiste Bodhar",
+		head={ name="Nyame Helm", augments={'Path: B',}},
+		body={ name="Nyame Mail", augments={'Path: B',}},
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
 		neck="Fotia Gorget",
 		waist="Fotia Belt",
+		left_ear="Sherida Earring",
+		right_ear="Ishvara Earring",
+		left_ring="Cornelia's Ring",
+		right_ring="Gere Ring",
 		--[[ ammo="Yetshila +1",
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},
@@ -309,6 +320,7 @@ function get_sets()
 	sets.WS["Shark Bite"] = {}
 	sets.WS["Evisceration"] = {}
 	sets.WS["Aeolian Edge"] = set_combine( sets.WS.MAB, {
+		feet="Skulk. Poulaines +2",
 		--feet="Skulk. Poulaines +3",
 	})
 
@@ -316,7 +328,8 @@ function get_sets()
 	sets.Custom = {}
 
 	sets.TreasureHunter = {
-		ammo="Per. Lucky Egg",
+		ammo="Per. Lucky Egg", -- 1
+		feet="Skulk. Poulaines +2", -- 4
 		--feet="Skulk. Poulaines +3",
 	}
 end

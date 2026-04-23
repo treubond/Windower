@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Naegling",
+    sub="Blurred Shield +1",
+    ammo="Crepuscular Pebble",
+    head="Sakpata's Helm",
+    body="Sakpata's Plate",
+    hands="Sakpata's Gauntlets",
+    legs="Sakpata's Cuisses",
+    feet="Sakpata's Leggings",
+    neck="Bathy Choker +1",
+    waist="Plat. Mog. Belt",
+    left_ear="Eabani Earring",
+    right_ear={ name="Boii Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+8','Mag. Acc.+8',}},
+    left_ring="Murky Ring",
+    right_ring="Chirich Ring +1",
+    back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Damage taken-5%',}},
+}

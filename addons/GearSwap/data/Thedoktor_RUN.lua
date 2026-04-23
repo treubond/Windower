@@ -77,7 +77,7 @@ function get_sets()
     --------------------    
     AF = {}		--Leave This Empty
     AF.Head	= "Rune. Bandeau +1"
-    AF.Body	= "Runeist Coat +2"
+    AF.Body	= "Runeist Coat +4"
     AF.Hands = "Runeist Mitons"
     AF.Legs	= "Runeist Trousers"
     AF.Feet	= "Runeist Bottes"
@@ -85,12 +85,11 @@ function get_sets()
     --[RELIC ARMOR]-[RELIC]
     --------------------    
     RELIC = {}		--Leave This Empty
-    RELIC.Head	= "Futhark Bandeau"
+    RELIC.Head	= "Fu. Bandeau +4"
     RELIC.Body	= "Futhark Coat"
     RELIC.Hands	= "Futhark Mitons"
     RELIC.Legs	= "Futhark Trousers"
     RELIC.Feet	= "Futhark Boots"
-    RELIC.Neck  = "Futhark Torque"
     --------------------
     --[EMPERYAN ARMOR]-[EMPY]
     --------------------    
@@ -105,10 +104,10 @@ function get_sets()
 	sets.Weapons = {}
 
 	sets.Weapons['Epeolatry'] = {
-		--main="Epeolatry",
-		--sub="Utu Grip",
-		main="Aettir",
-		sub="Pole Grip",
+		main="Epeolatry",
+		sub="Utu Grip",
+		--main="Aettir",
+		--sub="Pole Grip",
 	}
 
 	sets.Weapons['Naegling'] = {
@@ -122,8 +121,10 @@ function get_sets()
 	}
 
 	sets.Weapons['Great Axe'] = {
-		main="Lycurgos",
+		main="Kaja Chopper",
 		sub="Utu Grip",
+		--main="Lycurgos",
+		--sub="Utu Grip",
 	}
 
 	sets.Weapons['Club'] = {
@@ -135,13 +136,13 @@ function get_sets()
 
 	-- Standard Idle set
 	sets.Idle = {
-	    ammo="Staunch Tathlum", -- 2
-		head="Erilaz Galea +2",
+	    ammo="Staunch Tathlum +1", -- 3
+		head={ name="Nyame Helm", augments={'Path: B',}}, -- 7/7
 		body=EMPY.Body,
 		hands="Erilaz Gauntlets +2", -- 10
 		legs="Eri. Leg Guards +2", -- 12
 		feet="Erilaz Greaves +2", -- 10
-		neck={ name="Loricate Torque +1", augments={'Path: A',}},
+		neck={ name="Loricate Torque +1", augments={'Path: A',}}, -- 6
 		waist="Plat. Mog. Belt", -- 3
 		left_ear="Eabani Earring",
 		right_ear={ name="Erilaz Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Damage taken-4%',}}, -- 4
@@ -220,6 +221,7 @@ function get_sets()
 
 	-- Set to be used if you get 
 	sets.Cursna_Received = {
+		neck="Nicander's Necklace",
 	    --[[ neck="Nicander's Necklace",
 	    left_ring={ name="Eshmun's Ring", bag="wardrobe1", priority=2},
 		right_ring={ name="Eshmun's Ring", bag="wardrobe2", priority=1},
@@ -272,6 +274,7 @@ function get_sets()
 
 	--Physical Damage Taken set for tanking
 	sets.OffenseMode.PDT = set_combine(sets.OffenseMode, {
+		head={ name="Nyame Helm", augments={'Path: B',}},
 		left_ring="Moonlight Ring",
 		--[[ head={ name="Nyame Helm", augments={'Path: B',}},
 		body="Adamantite Armor",
@@ -297,7 +300,7 @@ function get_sets()
 
 	-- Set used for hate generation on Job abilities
 	sets.Enmity = { -- 23 Epo
-		ammo="Staunch Tathlum",
+		ammo="Staunch Tathlum +1",
 		head="Erilaz Galea +2",
 		body="Erilaz Surcoat +2",
 		hands="Erilaz Gauntlets +2",
@@ -326,12 +329,13 @@ function get_sets()
 	} -- 99 Enmity 2884 HP / 840 MP
 
 	--This set is used as base as is overwrote by specific gear changes (Spell Interruption Rate Down)
-	sets.SIRD = set_combine(sets.Idle.DT, { -- 85 gear + 10 merits = 95
-		ammo="Staunch Tathlum", -- 10
+	sets.SIRD = set_combine(sets.Idle.DT, { -- 96 gear + 10 merits = 106
+		ammo="Staunch Tathlum +1", -- 11
 		head=EMPY.Head, -- 15
 		hands="Rawhide Gloves", -- 15
 		legs="Carmine Cuisses +1", -- 20
 		neck="Moonlight Necklace", -- 15
+		waist="Audumbla Sash", -- 10
 		back={ name="Ogma's cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Spell interruption rate down-10%',}}, -- 10
 		--[[ ammo="Staunch Tathlum +1", -- 11
 		head="Erilaz Galea +3", -- 20
@@ -345,7 +349,14 @@ function get_sets()
 	sets.Precast = {}
 	-- Used for Magic Spells
 
-	sets.Precast.FastCast = {
+	sets.Precast.FastCast = { -- 57
+		head=AF.Head, -- 10
+		body=EMPY.Body, -- 10
+		hands={ name="Leyline Gloves", augments={'Accuracy+12','Mag. Acc.+14','"Mag.Atk.Bns."+15','"Fast Cast"+2',}}, -- 7
+		legs=RELIC.Legs, -- 12 for enhancing only
+		left_ring="Kishar Ring", -- 4
+		neck="Voltsurge Torque", -- 4
+		back={ name="Ogma's cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Spell interruption rate down-10%',}}, -- 10
 		--[[ ammo="Sapience Orb", -- 2
 		head="Rune. Bandeau +3", -- 14
 		body="Erilaz Surcoat +3", -- 13
@@ -373,6 +384,14 @@ function get_sets()
 
 	-- Enhancing Skill
 	sets.Midcast.Enhancing = {
+		ammo="Staunch Tathlum +1", -- 11
+		head=EMPY.Head, -- 15
+		body=AF.Body,
+		hands="Rawhide Gloves", -- 15
+		legs="Carmine Cuisses +1", -- 20
+		neck="Moonlight Necklace", -- 15
+		waist="Audumbla Sash", -- 10
+		back={ name="Ogma's cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Spell interruption rate down-10%',}}, -- 10
 		--[[ ammo="Staunch Tathlum +1",
 	    head="Erilaz Galea +3",
 		body="Runeist Coat +3",
@@ -424,10 +443,13 @@ function get_sets()
 	})
 
 	sets.Midcast["Aquaveil"] = set_combine(sets.Midcast.Enhancing, sets.SIRD, {
+		body=AF.Body,
 		--body="Runeist Coat +3",
 	})
 
 	sets.Midcast["Phalanx"] = set_combine(sets.Midcast.Enhancing, {
+		head=RELIC.Head,
+		body=AF.Body,
 		--[[ head={ name="Fu. Bandeau +3", augments={'Enhances "Battuta" effect',}}, --7
 		neck={ name="Warder's Charm +1", augments={'Path: A',}},
 		waist="Carrier's Sash",
@@ -439,6 +461,7 @@ function get_sets()
 	})
 
 	sets.Midcast["Flash"] = set_combine(sets.Enmity, {
+		body=AF.Body,
 		--[[ neck={ name="Warder's Charm +1", augments={'Path: A',}},
 		waist="Carrier's Sash",
 		left_ear="Tuisto Earring",
@@ -450,6 +473,7 @@ function get_sets()
 	})
 
 	sets.Midcast["Foil"] = set_combine(sets.Enmity, {
+		body=AF.Body,
 		--[[ neck={ name="Warder's Charm +1", augments={'Path: A',}},
 		waist="Carrier's Sash",
 		left_ear="Tuisto Earring",
@@ -468,17 +492,19 @@ function get_sets()
     sets.JA["Liement"] = set_combine(sets.Enmity, { body=RELIC.Body, --[[ body="Futhark Coat +3" ]] })
     sets.JA["One For All"] = sets.Idle
     sets.JA["Valiance"] = set_combine(sets.Enmity, {
+		body=AF.Body,
         --[[ body="Runeist Coat +3",
 		back={ name="Ogma's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Damage taken-5%',}}, -- 5/5
         legs="Futhark Trousers +3" ]]
     })
     sets.JA["Vallation"] = set_combine(sets.Enmity, {
+		body=AF.Body,
         --[[ body="Runeist Coat +3",
 		back={ name="Ogma's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Damage taken-5%',}}, -- 5/5
         legs="Futhark Trousers +3" ]]
     })
     sets.JA["Pflug"] = set_combine(sets.Enmity, { --[[ feet="Runeist Bottes +3" ]] })
-    sets.JA["Battuta"] = set_combine(sets.Enmity, { --[[ head="Futhark Bandeau +3" ]] })
+    sets.JA["Battuta"] = set_combine(sets.Enmity, { head=RELIC.Head, --[[ head="Futhark Bandeau +3" ]] })
     sets.JA["Vivacious Pulse"] = set_combine(sets.Precast.Divine, { --[[ head="Erilaz Galea +3" ]] })
     sets.JA["Embolden"] = set_combine(sets.Enmity, sets.Embolden)
     sets.JA["Swordplay"] = set_combine(sets.Enmity, { --[[ hands="Futhark Mitons +3" ]] })
@@ -487,6 +513,11 @@ function get_sets()
 
 	--Default WS set base
 	sets.WS = {
+		head={ name="Nyame Helm", augments={'Path: B',}},
+		body={ name="Nyame Mail", augments={'Path: B',}},
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
 		neck="Fotia Gorget",
 		waist="Fotia Belt",
 		--[[ ammo="Knobkierrie",

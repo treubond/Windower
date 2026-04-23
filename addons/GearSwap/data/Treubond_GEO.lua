@@ -199,7 +199,7 @@ function get_sets()
 	
 	AF.Head = "Geomancy Galero"
 	AF.Body = "Geomancy Tunic"
-	AF.Hands = "Geomancy Mitaines +3"
+	AF.Hands = "Geomancy Mitaines +4"
 	AF.Legs = "Geomancy Pants"
 	AF.Feet = "Geomancy Sandals"
 	
@@ -207,7 +207,7 @@ function get_sets()
 	RELIC.Body = "Bagua Tunic"
 	RELIC.Hands = "Bagua Mitaines"
 	RELIC.Legs = "Bagua Pants"
-	RELIC.Feet = "Bagua Sandals +3"
+	RELIC.Feet = "Bagua Sandals +4"
 	
 	EMPY.Head = "Azimuth Hood +3"
 	EMPY.Body = "Azimuth Coat +2"
@@ -543,6 +543,7 @@ function get_sets()
     sets.midcast.geo = set_combine(sets.midcast.casting,{
 		main = "Idris",
 		head = EMPY.Head,
+		hands = AF.Hands,
 		feet = EMPY.Feet,
 		neck={ name="Bagua Charm +2", augments={'Path: A',}},
 		--[[ main = "Solstice",

@@ -29,8 +29,8 @@ state.OffenseMode:options('DT','TP','PDL','ACC','SB','CRIT') -- ACC effects WS a
 state.OffenseMode:set('TP')
 
 --Modes for specific to Dragoon
-state.WeaponMode:options('ShiningOne','Savage Blade','Staff') --'Trishula')
-state.WeaponMode:set('ShiningOne') --'Trishula')
+state.WeaponMode:options('ShiningOne','Savage Blade','Staff','Trishula')
+state.WeaponMode:set('Trishula')
 
 -- Initialize Player
 jobsetup(LockStylePallet,MacroBook,MacroSet)
@@ -45,10 +45,10 @@ function get_sets()
 		sub="Utu Grip",
 	}
 
-	--[[ sets.Weapons['Trishula'] = {
+	sets.Weapons['Trishula'] = {
 		main={ name="Trishula", augments={'Path: A',}},
 		sub="Utu Grip",
-	} ]]
+	}
 
 	sets.Weapons['Naegling'] = {
 		main="Naegling",
@@ -103,11 +103,9 @@ function get_sets()
 
 	--Base TP set to build off
 	sets.OffenseMode.TP = {
-		ammo="Ginsen",
-		--ammo={ name="Coiste Bodhar", augments={'Path: A',}},
+		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head="Flam. Zucchetto +2",
-		body="Flamma Korazin +2",
-		--body="Hjarrandi Breast.",
+		body="Hjarrandi Breast.",
 		hands="Flam. Manopolas +2",
 		legs="Flamma Dirs +2",
 		--legs={ name="Nyame Flanchard", augments={'Path: B',}},
@@ -118,12 +116,13 @@ function get_sets()
 		right_ear="Telos Earring",
 		left_ring="Niqmaddu Ring",
 		right_ring="Lehko's Ring",
+		back="Null Shawl",
 		--right_ring="Moonlight Ring",
 		--back={ name="Brigantia's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Magic dmg. taken-10%',}},
 	}
 
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode.TP, {
-		neck={ name="Dgn. Collar +2", augments={'Path: A',}},
+		--neck={ name="Dgn. Collar +2", augments={'Path: A',}},
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},
 		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
@@ -160,7 +159,7 @@ function get_sets()
 
 	-- Used for Magic Spells (Fast Cast)
 	sets.Precast.FastCast = {
-		ammo="Sapience Orb", --2
+		--[[ ammo="Sapience Orb", --2
 		head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}}, --14
 		body={ name="Taeon Tabard", augments={'"Fast Cast"+5','HP+44',}}, --9
 		hands={ name="Leyline Gloves", augments={'Accuracy+15','Mag. Acc.+15','"Mag.Atk.Bns."+15','"Fast Cast"+3',}}, --8
@@ -170,7 +169,7 @@ function get_sets()
 		left_ear="Etiolation Earring", --1
 		right_ear="Tuisto Earring",
 		left_ring="Weather. Ring", --5
-		right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
+		right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}}, ]]
 	}
 		
 	sets.Enmity = {}
@@ -205,14 +204,14 @@ function get_sets()
 		--body={ name="Ptero. Mail +3", augments={'Enhances "Spirit Surge" effect',}},
 		--legs="Vishap Brais +3",
 		--feet={ name="Ptero. Greaves +3", augments={'Enhances "Empathy" effect',}},
-		neck={ name="Dgn. Collar +2", augments={'Path: A',}},
+		--neck={ name="Dgn. Collar +2", augments={'Path: A',}},
 	}
 	sets.JA['Ancient Circle'] = {} --legs="Vishap Brais +3"
 	sets.JA['Spirit Link'] = {
 		--head="Vishap Armet +3",
 		--hands="Pel. Vambraces",
 		--feet={ name="Ptero. Greaves +3", augments={'Enhances "Empathy" effect',}},
-		neck={ name="Dgn. Collar +2", augments={'Path: A',}},
+		--neck={ name="Dgn. Collar +2", augments={'Path: A',}},
 	}
 
 	sets.Jump = {
@@ -269,8 +268,8 @@ function get_sets()
 		left_ear="Sherida Earring",
 		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		left_ring="Niqmaddu Ring",
-		right_ring="Regal Ring",
-		--right_ring="Epaminondas's Ring",
+		right_ring="Epaminondas's Ring",
+		back="Null Shawl",
 		--back={ name="Brigantia's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Magic dmg. taken-10%',}},
 	}
 
@@ -280,11 +279,11 @@ function get_sets()
 	})
 
 	sets.WS.PDL = set_combine(sets.WS, {
-		head={ name="Gleti's Mask", augments={'Path: A',}},
+		--[[ head={ name="Gleti's Mask", augments={'Path: A',}},
 		body={ name="Gleti's Cuirass", augments={'Path: A',}},
 		hands={ name="Gleti's Gauntlets", augments={'Path: A',}},
 		legs={ name="Gleti's Breeches", augments={'Path: A',}},
-		feet={ name="Gleti's Boots", augments={'Path: A',}},
+		feet={ name="Gleti's Boots", augments={'Path: A',}}, ]]
 	})
 
 	sets.WS.WSD = set_combine(sets.WS, {
@@ -308,6 +307,7 @@ function get_sets()
 	sets.WS['Stardiver'] = set_combine( sets.WS, {
 	    --[[ ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 	    body={ name="Gleti's Cuirass", augments={'Path: A',}}, ]]
+		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		neck="Fotia Gorget",
 		waist="Fotia Belt",
 		right_ring="Regal Ring",

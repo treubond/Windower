@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>3.9.7 Beta</Version>
+  <Version>4.0.2 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
@@ -238,8 +238,8 @@
       <Enabled>true</Enabled>
       <Enable_Enemy_HP>false</Enable_Enemy_HP>
       <MP_Limit>false</MP_Limit>
-      <WeaponType>Great Axe</WeaponType>
-      <WeaponSkill>Upheaval</WeaponSkill>
+      <WeaponType>Sword</WeaponType>
+      <WeaponSkill>Savage Blade</WeaponSkill>
       <Enable_Target>false</Enable_Target>
       <Engaged_Check>false</Engaged_Check>
       <Disable_Face>false</Disable_Face>
@@ -797,7 +797,7 @@
     <Main_Job>
       <Name>Warrior</Name>
       <Warrior>
-        <Mighty_Strikes>false</Mighty_Strikes>
+        <Mighty_Strikes>true</Mighty_Strikes>
         <Provoke>false</Provoke>
         <Berserk>true</Berserk>
         <Defender>false</Defender>
@@ -805,10 +805,10 @@
         <Aggressor>true</Aggressor>
         <Retaliation>true</Retaliation>
         <Warriors_Charge>true</Warriors_Charge>
-        <Tomahawk>false</Tomahawk>
+        <Tomahawk>true</Tomahawk>
         <Restraint>false</Restraint>
         <Blood_Rage>false</Blood_Rage>
-        <Brazen_Rush>false</Brazen_Rush>
+        <Brazen_Rush>true</Brazen_Rush>
         <Berserk_TP>1000</Berserk_TP>
         <Warcry_TP>1000</Warcry_TP>
         <Aggressor_TP>1000</Aggressor_TP>
@@ -1015,8 +1015,8 @@
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -1379,6 +1379,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -1607,8 +1608,8 @@
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -1971,6 +1972,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -2244,6 +2246,7 @@
     <NiTro_Warning_Time>0</NiTro_Warning_Time>
     <NiTro_Range>21</NiTro_Range>
     <NiTro_Players>0</NiTro_Players>
+    <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
     <On_Load />

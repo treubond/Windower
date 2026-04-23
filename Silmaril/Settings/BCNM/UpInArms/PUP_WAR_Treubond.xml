@@ -1,34 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>3.4 Main Release</Version>
+  <Version>4.0.2 Main</Version>
   <Priority>
     <Priority_Rank>
+      <string>Fighting</string>
+      <string>Combat</string>
       <string>Job Abilities</string>
     </Priority_Rank>
   </Priority>
   <Fighting>
     <Combat_Action>
       <Combat>
-        <Enabled>false</Enabled>
-        <Auto_Distance>false</Auto_Distance>
         <Name />
-        <Engage>false</Engage>
-        <Run>false</Run>
-        <Face_Toward>false</Face_Toward>
+        <Enabled>true</Enabled>
+        <Auto_Distance>false</Auto_Distance>
+        <Engage>true</Engage>
+        <Disengage>false</Disengage>
+        <Run>true</Run>
+        <Allow_Interruptions>false</Allow_Interruptions>
+        <Face_Toward>true</Face_Toward>
         <Face_Away>false</Face_Away>
-        <Lockon>false</Lockon>
-        <Max_Distance>3</Max_Distance>
-        <Min_Distance>0</Min_Distance>
+        <Lockon>true</Lockon>
+        <Lockoff>false</Lockoff>
+        <Max_Distance>19.75</Max_Distance>
+        <Min_Distance>16.5</Min_Distance>
+        <Position>
+          <Enabled>false</Enabled>
+          <All_Enemies>true</All_Enemies>
+          <Player_Type>false</Player_Type>
+          <Enemy_Type>false</Enemy_Type>
+          <Static_Type>false</Static_Type>
+          <Player_Name />
+          <White_List />
+          <Zone_ID>0</Zone_ID>
+          <Zone_Name />
+          <Position_X>0</Position_X>
+          <Position_Y>0</Position_Y>
+          <Position_Z>0</Position_Z>
+          <Direction />
+          <Face_Angle>30</Face_Angle>
+          <Delay_Time>1</Delay_Time>
+          <Enabled_Reposition>true</Enabled_Reposition>
+          <Dwell_Time>1</Dwell_Time>
+          <Enable_Gaze>true</Enable_Gaze>
+          <Gaze_Angle>5</Gaze_Angle>
+        </Position>
       </Combat>
       <Combat_Script_1>
         <Enabled>false</Enabled>
         <Reset>false</Reset>
         <Enable_Script_Target>false</Enable_Script_Target>
+        <Script_Target_Engaged>false</Script_Target_Engaged>
         <Enable_Action_Target>false</Enable_Action_Target>
         <Script_Target />
         <Action_Target />
         <Name />
         <Command />
+        <Command_Pause>2</Command_Pause>
         <Category />
         <Type />
         <Action />
@@ -52,11 +80,13 @@
         <Enabled>false</Enabled>
         <Reset>false</Reset>
         <Enable_Script_Target>false</Enable_Script_Target>
+        <Script_Target_Engaged>false</Script_Target_Engaged>
         <Enable_Action_Target>false</Enable_Action_Target>
         <Script_Target />
         <Action_Target />
         <Name />
         <Command />
+        <Command_Pause>2</Command_Pause>
         <Category />
         <Type />
         <Action />
@@ -80,11 +110,13 @@
         <Enabled>false</Enabled>
         <Reset>false</Reset>
         <Enable_Script_Target>false</Enable_Script_Target>
+        <Script_Target_Engaged>false</Script_Target_Engaged>
         <Enable_Action_Target>false</Enable_Action_Target>
         <Script_Target />
         <Action_Target />
         <Name />
         <Command />
+        <Command_Pause>2</Command_Pause>
         <Category />
         <Type />
         <Action />
@@ -108,11 +140,13 @@
         <Enabled>false</Enabled>
         <Reset>false</Reset>
         <Enable_Script_Target>false</Enable_Script_Target>
+        <Script_Target_Engaged>false</Script_Target_Engaged>
         <Enable_Action_Target>false</Enable_Action_Target>
         <Script_Target />
         <Action_Target />
         <Name />
         <Command />
+        <Command_Pause>2</Command_Pause>
         <Category />
         <Type />
         <Action />
@@ -136,11 +170,13 @@
         <Enabled>false</Enabled>
         <Reset>false</Reset>
         <Enable_Script_Target>false</Enable_Script_Target>
+        <Script_Target_Engaged>false</Script_Target_Engaged>
         <Enable_Action_Target>false</Enable_Action_Target>
         <Script_Target />
         <Action_Target />
         <Name />
         <Command />
+        <Command_Pause>2</Command_Pause>
         <Category />
         <Type />
         <Action />
@@ -164,11 +200,13 @@
         <Enabled>false</Enabled>
         <Reset>false</Reset>
         <Enable_Script_Target>false</Enable_Script_Target>
+        <Script_Target_Engaged>false</Script_Target_Engaged>
         <Enable_Action_Target>false</Enable_Action_Target>
         <Script_Target />
         <Action_Target />
         <Name />
         <Command />
+        <Command_Pause>2</Command_Pause>
         <Category />
         <Type />
         <Action />
@@ -197,14 +235,17 @@
     </Combat_Action>
     <Weaponskills>
       <Enabled>false</Enabled>
-      <Engaged>false</Engaged>
       <Enable_Enemy_HP>false</Enable_Enemy_HP>
       <MP_Limit>false</MP_Limit>
-      <Enable_Lock_On>false</Enable_Lock_On>
       <WeaponType />
       <WeaponSkill />
+      <Enable_Target>false</Enable_Target>
+      <Engaged_Check>false</Engaged_Check>
+      <Disable_Face>false</Disable_Face>
+      <Enable_Lock_On>false</Enable_Lock_On>
       <Target />
       <Script />
+      <Command_Pause>2</Command_Pause>
       <TP_Threshold>1000</TP_Threshold>
       <High_MP_Threshold>100</High_MP_Threshold>
       <Low_MP_Threshold>0</Low_MP_Threshold>
@@ -239,6 +280,7 @@
       <Leader>
         <Enabled>false</Enabled>
         <Partner />
+        <Enable_Target>false</Enable_Target>
         <Target />
         <Enable_Lock_On>false</Enable_Lock_On>
         <Partner_TP_Threshold>1000</Partner_TP_Threshold>
@@ -248,6 +290,7 @@
         <WeaponType />
         <WeaponSkill />
         <Script />
+        <Command_Pause>2</Command_Pause>
         <Cycle>10</Cycle>
         <Strat>0</Strat>
       </Leader>
@@ -258,9 +301,11 @@
         <Partner_WeaponSkill />
         <Start>0</Start>
         <End>7.5</End>
+        <TP_Threshold>0</TP_Threshold>
         <WeaponType />
         <WeaponSkill />
         <Script />
+        <Command_Pause>2</Command_Pause>
         <Cycle>5</Cycle>
         <Pause>false</Pause>
       </Follower1>
@@ -271,9 +316,11 @@
         <Partner_WeaponSkill />
         <Start>0</Start>
         <End>7.5</End>
+        <TP_Threshold>0</TP_Threshold>
         <WeaponType />
         <WeaponSkill />
         <Script />
+        <Command_Pause>2</Command_Pause>
         <Cycle>5</Cycle>
         <Pause>false</Pause>
       </Follower2>
@@ -284,9 +331,11 @@
         <Partner_WeaponSkill />
         <Start>0</Start>
         <End>7.5</End>
+        <TP_Threshold>0</TP_Threshold>
         <WeaponType />
         <WeaponSkill />
         <Script />
+        <Command_Pause>2</Command_Pause>
         <Cycle>5</Cycle>
         <Pause>false</Pause>
       </Follower3>
@@ -297,9 +346,11 @@
         <Partner_WeaponSkill />
         <Start>0</Start>
         <End>7.5</End>
+        <TP_Threshold>0</TP_Threshold>
         <WeaponType />
         <WeaponSkill />
         <Script />
+        <Command_Pause>2</Command_Pause>
         <Cycle>5</Cycle>
         <Pause>false</Pause>
       </Follower4>
@@ -312,8 +363,12 @@
         <Promote>false</Promote>
         <Demote>false</Demote>
         <Ebullience>false</Ebullience>
+        <Elemental_Seal>false</Elemental_Seal>
         <Delay>0</Delay>
+        <Low_HP_Threshold>0</Low_HP_Threshold>
+        <High_HP_Threshold>100</High_HP_Threshold>
         <Command />
+        <Command_Pause>2</Command_Pause>
         <Mode />
         <Element />
         <Type />
@@ -326,8 +381,12 @@
         <Promote>false</Promote>
         <Demote>false</Demote>
         <Ebullience>false</Ebullience>
+        <Elemental_Seal>false</Elemental_Seal>
         <Delay>0</Delay>
+        <Low_HP_Threshold>0</Low_HP_Threshold>
+        <High_HP_Threshold>100</High_HP_Threshold>
         <Command />
+        <Command_Pause>2</Command_Pause>
         <Mode />
         <Element />
         <Type />
@@ -340,8 +399,12 @@
         <Promote>false</Promote>
         <Demote>false</Demote>
         <Ebullience>false</Ebullience>
+        <Elemental_Seal>false</Elemental_Seal>
         <Delay>0</Delay>
+        <Low_HP_Threshold>0</Low_HP_Threshold>
+        <High_HP_Threshold>100</High_HP_Threshold>
         <Command />
+        <Command_Pause>2</Command_Pause>
         <Mode />
         <Element />
         <Type />
@@ -354,8 +417,12 @@
         <Promote>false</Promote>
         <Demote>false</Demote>
         <Ebullience>false</Ebullience>
+        <Elemental_Seal>false</Elemental_Seal>
         <Delay>0</Delay>
+        <Low_HP_Threshold>0</Low_HP_Threshold>
+        <High_HP_Threshold>100</High_HP_Threshold>
         <Command />
+        <Command_Pause>2</Command_Pause>
         <Mode />
         <Element />
         <Type />
@@ -368,8 +435,12 @@
         <Promote>false</Promote>
         <Demote>false</Demote>
         <Ebullience>false</Ebullience>
+        <Elemental_Seal>false</Elemental_Seal>
         <Delay>0</Delay>
+        <Low_HP_Threshold>0</Low_HP_Threshold>
+        <High_HP_Threshold>100</High_HP_Threshold>
         <Command />
+        <Command_Pause>2</Command_Pause>
         <Mode />
         <Element />
         <Type />
@@ -382,8 +453,12 @@
         <Promote>false</Promote>
         <Demote>false</Demote>
         <Ebullience>false</Ebullience>
+        <Elemental_Seal>false</Elemental_Seal>
         <Delay>0</Delay>
+        <Low_HP_Threshold>0</Low_HP_Threshold>
+        <High_HP_Threshold>100</High_HP_Threshold>
         <Command />
+        <Command_Pause>2</Command_Pause>
         <Mode />
         <Element />
         <Type />
@@ -404,10 +479,12 @@
       <Impact_Burst>false</Impact_Burst>
     </Burst>
     <Offense>
-      <Enabled>false</Enabled>
+      <Enabled>true</Enabled>
       <Validate_IDs>true</Validate_IDs>
       <Smart_Target>false</Smart_Target>
-      <Fighting_Mode>Aggressive</Fighting_Mode>
+      <Target_Lockon>false</Target_Lockon>
+      <Pause_Weakened>false</Pause_Weakened>
+      <Fighting_Mode>Passive</Fighting_Mode>
       <Targeting_Mode>Any</Targeting_Mode>
       <Player />
       <Movement>Self</Movement>
@@ -570,7 +647,10 @@
     <Priority_Mode />
     <Enemy_Count>1</Enemy_Count>
     <Claim_Delay>1</Claim_Delay>
+    <Distance>21</Distance>
+    <Elevation>10</Elevation>
     <Smart_Target>false</Smart_Target>
+    <Pause_Weakened>false</Pause_Weakened>
     <Validate_IDs>false</Validate_IDs>
     <Immuno_Mode>false</Immuno_Mode>
     <Immuno_Count>6</Immuno_Count>
@@ -797,6 +877,8 @@
         <Stymie>false</Stymie>
         <Stymie_Spell />
         <Stymie_Name />
+        <Saboteur_Spell />
+        <Saboteur_Name />
       </Red_Mage>
       <Thief>
         <Perfect_Dodge>false</Perfect_Dodge>
@@ -887,18 +969,8 @@
         <Stay>false</Stay>
         <Snarl>false</Snarl>
         <Ready>false</Ready>
-        <Ready_1>false</Ready_1>
-        <Ready_1_Target>false</Ready_1_Target>
-        <Ready_1_Target_Name />
-        <Ready_2>false</Ready_2>
-        <Ready_2_Target>false</Ready_2_Target>
-        <Ready_2_Target_Name />
-        <Ready_3>false</Ready_3>
-        <Ready_3_Target>false</Ready_3_Target>
-        <Ready_3_Target_Name />
         <Spur>false</Spur>
         <Run_Wild>false</Run_Wild>
-        <Ready_Target>false</Ready_Target>
         <Ready_Only>false</Ready_Only>
         <Auto_Run_To>false</Auto_Run_To>
         <Auto_Run_Away>false</Auto_Run_Away>
@@ -906,17 +978,44 @@
         <Assist_Player>false</Assist_Player>
         <Assist />
         <Fight_Mode />
-        <Pet_Ready_1 />
-        <Pet_Ready_2 />
-        <Pet_Ready_3 />
+        <Ready_1>
+          <Enable>false</Enable>
+          <Repeat_Time>0</Repeat_Time>
+          <Move />
+          <Target>false</Target>
+          <Target_Name />
+          <Target_Mode />
+          <Assist_Player />
+          <Ready_Completed>false</Ready_Completed>
+        </Ready_1>
+        <Ready_2>
+          <Enable>false</Enable>
+          <Repeat_Time>0</Repeat_Time>
+          <Move />
+          <Target>false</Target>
+          <Target_Name />
+          <Target_Mode />
+          <Assist_Player />
+          <Ready_Completed>false</Ready_Completed>
+        </Ready_2>
+        <Ready_3>
+          <Enable>false</Enable>
+          <Repeat_Time>0</Repeat_Time>
+          <Move />
+          <Target>false</Target>
+          <Target_Name />
+          <Target_Mode />
+          <Assist_Player />
+          <Ready_Completed>false</Ready_Completed>
+        </Ready_3>
       </Beastmaster>
       <Bard>
         <Soul_Voice>false</Soul_Voice>
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -969,6 +1068,8 @@
         <Third_Eye_HPP>0</Third_Eye_HPP>
         <Hasso>false</Hasso>
         <Meditate>false</Meditate>
+        <Meditate_Engaged_Only>false</Meditate_Engaged_Only>
+        <Meditate_TP>0</Meditate_TP>
         <Seigan>false</Seigan>
         <Sekkanoki>false</Sekkanoki>
         <Konzen_ittai>false</Konzen_ittai>
@@ -1066,6 +1167,7 @@
         <Winning_Streak>false</Winning_Streak>
         <Snake_Eye_Aggressive>false</Snake_Eye_Aggressive>
         <Pause_Dead>false</Pause_Dead>
+        <Coward>false</Coward>
         <Phantom_Roll_TP_Enable>false</Phantom_Roll_TP_Enable>
         <Roll_1>
           <Name />
@@ -1110,24 +1212,24 @@
       <Puppetmaster>
         <Overdrive>false</Overdrive>
         <Activate>true</Activate>
-        <Deus_Ex_Automata>false</Deus_Ex_Automata>
-        <Repair>false</Repair>
+        <Deus_Ex_Automata>true</Deus_Ex_Automata>
+        <Repair>true</Repair>
         <Maintenance>false</Maintenance>
         <Ventriloquy>false</Ventriloquy>
         <Role_Reversal>false</Role_Reversal>
         <Tactical_Switch>false</Tactical_Switch>
         <Cooldown>false</Cooldown>
         <Heady_Artifice>false</Heady_Artifice>
-        <Repair_HP>0</Repair_HP>
+        <Repair_HP>35</Repair_HP>
         <Deploy>true</Deploy>
         <Retrieve>false</Retrieve>
         <Maneuver>true</Maneuver>
         <Overload_Rate>25</Overload_Rate>
-        <Deploy_Mode>Target Locked or Engaged</Deploy_Mode>
+        <Deploy_Mode>Engaged</Deploy_Mode>
         <Retrieve_Mode />
-        <Maneuver_1>Light Maneuver</Maneuver_1>
-        <Maneuver_2>Earth Maneuver</Maneuver_2>
-        <Maneuver_3>Fire Maneuver</Maneuver_3>
+        <Maneuver_1>Fire Maneuver</Maneuver_1>
+        <Maneuver_2>Light Maneuver</Maneuver_2>
+        <Maneuver_3>Thunder Maneuver</Maneuver_3>
       </Puppetmaster>
       <Dancer>
         <Trance>false</Trance>
@@ -1224,6 +1326,8 @@
         <Debuff_Accession>false</Debuff_Accession>
         <Klimaform_Manifestation>false</Klimaform_Manifestation>
         <Klimaform_Force>false</Klimaform_Force>
+        <Refresh_Force>false</Refresh_Force>
+        <Refresh_Perpetuance>false</Refresh_Perpetuance>
       </Scholar>
       <Geomancer>
         <Bolster>false</Bolster>
@@ -1272,6 +1376,9 @@
         <Flash>false</Flash>
         <Vivacious_HP>0</Vivacious_HP>
         <Vivacious_MP>0</Vivacious_MP>
+        <Flash_Speed>0</Flash_Speed>
+        <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -1363,6 +1470,8 @@
         <Stymie>false</Stymie>
         <Stymie_Spell />
         <Stymie_Name />
+        <Saboteur_Spell />
+        <Saboteur_Name />
       </Red_Mage>
       <Thief>
         <Perfect_Dodge>false</Perfect_Dodge>
@@ -1453,18 +1562,8 @@
         <Stay>false</Stay>
         <Snarl>false</Snarl>
         <Ready>false</Ready>
-        <Ready_1>false</Ready_1>
-        <Ready_1_Target>false</Ready_1_Target>
-        <Ready_1_Target_Name />
-        <Ready_2>false</Ready_2>
-        <Ready_2_Target>false</Ready_2_Target>
-        <Ready_2_Target_Name />
-        <Ready_3>false</Ready_3>
-        <Ready_3_Target>false</Ready_3_Target>
-        <Ready_3_Target_Name />
         <Spur>false</Spur>
         <Run_Wild>false</Run_Wild>
-        <Ready_Target>false</Ready_Target>
         <Ready_Only>false</Ready_Only>
         <Auto_Run_To>false</Auto_Run_To>
         <Auto_Run_Away>false</Auto_Run_Away>
@@ -1472,17 +1571,44 @@
         <Assist_Player>false</Assist_Player>
         <Assist />
         <Fight_Mode />
-        <Pet_Ready_1 />
-        <Pet_Ready_2 />
-        <Pet_Ready_3 />
+        <Ready_1>
+          <Enable>false</Enable>
+          <Repeat_Time>0</Repeat_Time>
+          <Move />
+          <Target>false</Target>
+          <Target_Name />
+          <Target_Mode />
+          <Assist_Player />
+          <Ready_Completed>false</Ready_Completed>
+        </Ready_1>
+        <Ready_2>
+          <Enable>false</Enable>
+          <Repeat_Time>0</Repeat_Time>
+          <Move />
+          <Target>false</Target>
+          <Target_Name />
+          <Target_Mode />
+          <Assist_Player />
+          <Ready_Completed>false</Ready_Completed>
+        </Ready_2>
+        <Ready_3>
+          <Enable>false</Enable>
+          <Repeat_Time>0</Repeat_Time>
+          <Move />
+          <Target>false</Target>
+          <Target_Name />
+          <Target_Mode />
+          <Assist_Player />
+          <Ready_Completed>false</Ready_Completed>
+        </Ready_3>
       </Beastmaster>
       <Bard>
         <Soul_Voice>false</Soul_Voice>
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -1535,6 +1661,8 @@
         <Third_Eye_HPP>0</Third_Eye_HPP>
         <Hasso>false</Hasso>
         <Meditate>false</Meditate>
+        <Meditate_Engaged_Only>false</Meditate_Engaged_Only>
+        <Meditate_TP>0</Meditate_TP>
         <Seigan>false</Seigan>
         <Sekkanoki>false</Sekkanoki>
         <Konzen_ittai>false</Konzen_ittai>
@@ -1632,6 +1760,7 @@
         <Winning_Streak>false</Winning_Streak>
         <Snake_Eye_Aggressive>false</Snake_Eye_Aggressive>
         <Pause_Dead>false</Pause_Dead>
+        <Coward>false</Coward>
         <Phantom_Roll_TP_Enable>false</Phantom_Roll_TP_Enable>
         <Roll_1>
           <Name />
@@ -1790,6 +1919,8 @@
         <Debuff_Accession>false</Debuff_Accession>
         <Klimaform_Manifestation>false</Klimaform_Manifestation>
         <Klimaform_Force>false</Klimaform_Force>
+        <Refresh_Force>false</Refresh_Force>
+        <Refresh_Perpetuance>false</Refresh_Perpetuance>
       </Scholar>
       <Geomancer>
         <Bolster>false</Bolster>
@@ -1838,6 +1969,9 @@
         <Flash>false</Flash>
         <Vivacious_HP>0</Vivacious_HP>
         <Vivacious_MP>0</Vivacious_MP>
+        <Flash_Speed>0</Flash_Speed>
+        <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -2111,6 +2245,7 @@
     <NiTro_Warning_Time>0</NiTro_Warning_Time>
     <NiTro_Range>21</NiTro_Range>
     <NiTro_Players>0</NiTro_Players>
+    <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
     <On_Load />
@@ -2119,4 +2254,1134 @@
     <On_Stop />
     <Command />
   </Scripts>
+  <Triggers>
+    <Trigger_I>
+      <Enabled>false</Enabled>
+      <Actor_Type />
+      <Actor />
+      <Actor_All>false</Actor_All>
+      <Category />
+      <Type />
+      <Action />
+      <Buff_State />
+      <Buff_Time>30</Buff_Time>
+      <HP_Enabled>false</HP_Enabled>
+      <HP_Low>0</HP_Low>
+      <HP_High>100</HP_High>
+      <MP_Enabled>false</MP_Enabled>
+      <MP_Low>0</MP_Low>
+      <MP_High>100</MP_High>
+      <TP_Enabled>false</TP_Enabled>
+      <TP_Low>0</TP_Low>
+      <TP_High>100</TP_High>
+      <State />
+      <Chat_Type />
+      <Chat_Mode />
+      <Chat_Message />
+      <Response_Command />
+      <Command_Pause>2</Command_Pause>
+      <Response_Category />
+      <Response_Type />
+      <Response_Action />
+      <Response_Target_Type />
+      <Response_Target />
+      <Delay>0</Delay>
+      <Time_Out>5</Time_Out>
+      <Reset_Enable>true</Reset_Enable>
+      <Reset>10</Reset>
+      <Enable_Lock_On>false</Enable_Lock_On>
+      <Enable_Engaged>false</Enable_Engaged>
+      <Enable_HP>false</Enable_HP>
+      <Enable_MP>false</Enable_MP>
+      <Enable_TP>false</Enable_TP>
+      <Enable_Actor_HP>false</Enable_Actor_HP>
+      <HP_Limit_High>100</HP_Limit_High>
+      <HP_Limit_Low>0</HP_Limit_Low>
+      <Actor_HP_Limit_High>100</Actor_HP_Limit_High>
+      <Actor_HP_Limit_Low>0</Actor_HP_Limit_Low>
+      <MP_Limit_High>100</MP_Limit_High>
+      <MP_Limit_Low>0</MP_Limit_Low>
+      <TP_Limit_High>3000</TP_Limit_High>
+      <TP_Limit_Low>0</TP_Limit_Low>
+      <Combat>
+        <Name />
+        <Enabled>true</Enabled>
+        <Auto_Distance>false</Auto_Distance>
+        <Engage>false</Engage>
+        <Disengage>false</Disengage>
+        <Run>false</Run>
+        <Allow_Interruptions>false</Allow_Interruptions>
+        <Face_Toward>false</Face_Toward>
+        <Face_Away>false</Face_Away>
+        <Lockon>false</Lockon>
+        <Lockoff>false</Lockoff>
+        <Max_Distance>5</Max_Distance>
+        <Min_Distance>0</Min_Distance>
+        <Position>
+          <Enabled>false</Enabled>
+          <All_Enemies>true</All_Enemies>
+          <Player_Type>false</Player_Type>
+          <Enemy_Type>false</Enemy_Type>
+          <Static_Type>false</Static_Type>
+          <Player_Name />
+          <White_List />
+          <Zone_ID>0</Zone_ID>
+          <Zone_Name />
+          <Position_X>0</Position_X>
+          <Position_Y>0</Position_Y>
+          <Position_Z>0</Position_Z>
+          <Direction />
+          <Face_Angle>30</Face_Angle>
+          <Delay_Time>1</Delay_Time>
+          <Enabled_Reposition>true</Enabled_Reposition>
+          <Dwell_Time>1</Dwell_Time>
+          <Enable_Gaze>true</Enable_Gaze>
+          <Gaze_Angle>5</Gaze_Angle>
+        </Position>
+      </Combat>
+      <Start_Type>Default</Start_Type>
+      <Warning_Enable_Start>false</Warning_Enable_Start>
+      <Warning_Message_Start />
+      <Warning_Type_Start />
+      <Warning_Name_Start />
+      <Warning_Enable_End>false</Warning_Enable_End>
+      <Warning_Message_End />
+      <Warning_Type_End />
+      <Warning_Name_End />
+    </Trigger_I>
+    <Trigger_II>
+      <Enabled>false</Enabled>
+      <Actor_Type />
+      <Actor />
+      <Actor_All>false</Actor_All>
+      <Category />
+      <Type />
+      <Action />
+      <Buff_State />
+      <Buff_Time>30</Buff_Time>
+      <HP_Enabled>false</HP_Enabled>
+      <HP_Low>0</HP_Low>
+      <HP_High>100</HP_High>
+      <MP_Enabled>false</MP_Enabled>
+      <MP_Low>0</MP_Low>
+      <MP_High>100</MP_High>
+      <TP_Enabled>false</TP_Enabled>
+      <TP_Low>0</TP_Low>
+      <TP_High>100</TP_High>
+      <State />
+      <Chat_Type />
+      <Chat_Mode />
+      <Chat_Message />
+      <Response_Command />
+      <Command_Pause>2</Command_Pause>
+      <Response_Category />
+      <Response_Type />
+      <Response_Action />
+      <Response_Target_Type />
+      <Response_Target />
+      <Delay>0</Delay>
+      <Time_Out>5</Time_Out>
+      <Reset_Enable>true</Reset_Enable>
+      <Reset>10</Reset>
+      <Enable_Lock_On>false</Enable_Lock_On>
+      <Enable_Engaged>false</Enable_Engaged>
+      <Enable_HP>false</Enable_HP>
+      <Enable_MP>false</Enable_MP>
+      <Enable_TP>false</Enable_TP>
+      <Enable_Actor_HP>false</Enable_Actor_HP>
+      <HP_Limit_High>100</HP_Limit_High>
+      <HP_Limit_Low>0</HP_Limit_Low>
+      <Actor_HP_Limit_High>100</Actor_HP_Limit_High>
+      <Actor_HP_Limit_Low>0</Actor_HP_Limit_Low>
+      <MP_Limit_High>100</MP_Limit_High>
+      <MP_Limit_Low>0</MP_Limit_Low>
+      <TP_Limit_High>3000</TP_Limit_High>
+      <TP_Limit_Low>0</TP_Limit_Low>
+      <Combat>
+        <Name />
+        <Enabled>true</Enabled>
+        <Auto_Distance>false</Auto_Distance>
+        <Engage>false</Engage>
+        <Disengage>false</Disengage>
+        <Run>false</Run>
+        <Allow_Interruptions>false</Allow_Interruptions>
+        <Face_Toward>false</Face_Toward>
+        <Face_Away>false</Face_Away>
+        <Lockon>false</Lockon>
+        <Lockoff>false</Lockoff>
+        <Max_Distance>5</Max_Distance>
+        <Min_Distance>0</Min_Distance>
+        <Position>
+          <Enabled>false</Enabled>
+          <All_Enemies>true</All_Enemies>
+          <Player_Type>false</Player_Type>
+          <Enemy_Type>false</Enemy_Type>
+          <Static_Type>false</Static_Type>
+          <Player_Name />
+          <White_List />
+          <Zone_ID>0</Zone_ID>
+          <Zone_Name />
+          <Position_X>0</Position_X>
+          <Position_Y>0</Position_Y>
+          <Position_Z>0</Position_Z>
+          <Direction />
+          <Face_Angle>30</Face_Angle>
+          <Delay_Time>1</Delay_Time>
+          <Enabled_Reposition>true</Enabled_Reposition>
+          <Dwell_Time>1</Dwell_Time>
+          <Enable_Gaze>true</Enable_Gaze>
+          <Gaze_Angle>5</Gaze_Angle>
+        </Position>
+      </Combat>
+      <Start_Type>Default</Start_Type>
+      <Warning_Enable_Start>false</Warning_Enable_Start>
+      <Warning_Message_Start />
+      <Warning_Type_Start />
+      <Warning_Name_Start />
+      <Warning_Enable_End>false</Warning_Enable_End>
+      <Warning_Message_End />
+      <Warning_Type_End />
+      <Warning_Name_End />
+    </Trigger_II>
+    <Trigger_III>
+      <Enabled>false</Enabled>
+      <Actor_Type />
+      <Actor />
+      <Actor_All>false</Actor_All>
+      <Category />
+      <Type />
+      <Action />
+      <Buff_State />
+      <Buff_Time>30</Buff_Time>
+      <HP_Enabled>false</HP_Enabled>
+      <HP_Low>0</HP_Low>
+      <HP_High>100</HP_High>
+      <MP_Enabled>false</MP_Enabled>
+      <MP_Low>0</MP_Low>
+      <MP_High>100</MP_High>
+      <TP_Enabled>false</TP_Enabled>
+      <TP_Low>0</TP_Low>
+      <TP_High>100</TP_High>
+      <State />
+      <Chat_Type />
+      <Chat_Mode />
+      <Chat_Message />
+      <Response_Command />
+      <Command_Pause>2</Command_Pause>
+      <Response_Category />
+      <Response_Type />
+      <Response_Action />
+      <Response_Target_Type />
+      <Response_Target />
+      <Delay>0</Delay>
+      <Time_Out>5</Time_Out>
+      <Reset_Enable>true</Reset_Enable>
+      <Reset>10</Reset>
+      <Enable_Lock_On>false</Enable_Lock_On>
+      <Enable_Engaged>false</Enable_Engaged>
+      <Enable_HP>false</Enable_HP>
+      <Enable_MP>false</Enable_MP>
+      <Enable_TP>false</Enable_TP>
+      <Enable_Actor_HP>false</Enable_Actor_HP>
+      <HP_Limit_High>100</HP_Limit_High>
+      <HP_Limit_Low>0</HP_Limit_Low>
+      <Actor_HP_Limit_High>100</Actor_HP_Limit_High>
+      <Actor_HP_Limit_Low>0</Actor_HP_Limit_Low>
+      <MP_Limit_High>100</MP_Limit_High>
+      <MP_Limit_Low>0</MP_Limit_Low>
+      <TP_Limit_High>3000</TP_Limit_High>
+      <TP_Limit_Low>0</TP_Limit_Low>
+      <Combat>
+        <Name />
+        <Enabled>true</Enabled>
+        <Auto_Distance>false</Auto_Distance>
+        <Engage>false</Engage>
+        <Disengage>false</Disengage>
+        <Run>false</Run>
+        <Allow_Interruptions>false</Allow_Interruptions>
+        <Face_Toward>false</Face_Toward>
+        <Face_Away>false</Face_Away>
+        <Lockon>false</Lockon>
+        <Lockoff>false</Lockoff>
+        <Max_Distance>5</Max_Distance>
+        <Min_Distance>0</Min_Distance>
+        <Position>
+          <Enabled>false</Enabled>
+          <All_Enemies>true</All_Enemies>
+          <Player_Type>false</Player_Type>
+          <Enemy_Type>false</Enemy_Type>
+          <Static_Type>false</Static_Type>
+          <Player_Name />
+          <White_List />
+          <Zone_ID>0</Zone_ID>
+          <Zone_Name />
+          <Position_X>0</Position_X>
+          <Position_Y>0</Position_Y>
+          <Position_Z>0</Position_Z>
+          <Direction />
+          <Face_Angle>30</Face_Angle>
+          <Delay_Time>1</Delay_Time>
+          <Enabled_Reposition>true</Enabled_Reposition>
+          <Dwell_Time>1</Dwell_Time>
+          <Enable_Gaze>true</Enable_Gaze>
+          <Gaze_Angle>5</Gaze_Angle>
+        </Position>
+      </Combat>
+      <Start_Type>Default</Start_Type>
+      <Warning_Enable_Start>false</Warning_Enable_Start>
+      <Warning_Message_Start />
+      <Warning_Type_Start />
+      <Warning_Name_Start />
+      <Warning_Enable_End>false</Warning_Enable_End>
+      <Warning_Message_End />
+      <Warning_Type_End />
+      <Warning_Name_End />
+    </Trigger_III>
+    <Trigger_IV>
+      <Enabled>false</Enabled>
+      <Actor_Type />
+      <Actor />
+      <Actor_All>false</Actor_All>
+      <Category />
+      <Type />
+      <Action />
+      <Buff_State />
+      <Buff_Time>30</Buff_Time>
+      <HP_Enabled>false</HP_Enabled>
+      <HP_Low>0</HP_Low>
+      <HP_High>100</HP_High>
+      <MP_Enabled>false</MP_Enabled>
+      <MP_Low>0</MP_Low>
+      <MP_High>100</MP_High>
+      <TP_Enabled>false</TP_Enabled>
+      <TP_Low>0</TP_Low>
+      <TP_High>100</TP_High>
+      <State />
+      <Chat_Type />
+      <Chat_Mode />
+      <Chat_Message />
+      <Response_Command />
+      <Command_Pause>2</Command_Pause>
+      <Response_Category />
+      <Response_Type />
+      <Response_Action />
+      <Response_Target_Type />
+      <Response_Target />
+      <Delay>0</Delay>
+      <Time_Out>5</Time_Out>
+      <Reset_Enable>true</Reset_Enable>
+      <Reset>10</Reset>
+      <Enable_Lock_On>false</Enable_Lock_On>
+      <Enable_Engaged>false</Enable_Engaged>
+      <Enable_HP>false</Enable_HP>
+      <Enable_MP>false</Enable_MP>
+      <Enable_TP>false</Enable_TP>
+      <Enable_Actor_HP>false</Enable_Actor_HP>
+      <HP_Limit_High>100</HP_Limit_High>
+      <HP_Limit_Low>0</HP_Limit_Low>
+      <Actor_HP_Limit_High>100</Actor_HP_Limit_High>
+      <Actor_HP_Limit_Low>0</Actor_HP_Limit_Low>
+      <MP_Limit_High>100</MP_Limit_High>
+      <MP_Limit_Low>0</MP_Limit_Low>
+      <TP_Limit_High>3000</TP_Limit_High>
+      <TP_Limit_Low>0</TP_Limit_Low>
+      <Combat>
+        <Name />
+        <Enabled>true</Enabled>
+        <Auto_Distance>false</Auto_Distance>
+        <Engage>false</Engage>
+        <Disengage>false</Disengage>
+        <Run>false</Run>
+        <Allow_Interruptions>false</Allow_Interruptions>
+        <Face_Toward>false</Face_Toward>
+        <Face_Away>false</Face_Away>
+        <Lockon>false</Lockon>
+        <Lockoff>false</Lockoff>
+        <Max_Distance>5</Max_Distance>
+        <Min_Distance>0</Min_Distance>
+        <Position>
+          <Enabled>false</Enabled>
+          <All_Enemies>true</All_Enemies>
+          <Player_Type>false</Player_Type>
+          <Enemy_Type>false</Enemy_Type>
+          <Static_Type>false</Static_Type>
+          <Player_Name />
+          <White_List />
+          <Zone_ID>0</Zone_ID>
+          <Zone_Name />
+          <Position_X>0</Position_X>
+          <Position_Y>0</Position_Y>
+          <Position_Z>0</Position_Z>
+          <Direction />
+          <Face_Angle>30</Face_Angle>
+          <Delay_Time>1</Delay_Time>
+          <Enabled_Reposition>true</Enabled_Reposition>
+          <Dwell_Time>1</Dwell_Time>
+          <Enable_Gaze>true</Enable_Gaze>
+          <Gaze_Angle>5</Gaze_Angle>
+        </Position>
+      </Combat>
+      <Start_Type>Default</Start_Type>
+      <Warning_Enable_Start>false</Warning_Enable_Start>
+      <Warning_Message_Start />
+      <Warning_Type_Start />
+      <Warning_Name_Start />
+      <Warning_Enable_End>false</Warning_Enable_End>
+      <Warning_Message_End />
+      <Warning_Type_End />
+      <Warning_Name_End />
+    </Trigger_IV>
+    <Trigger_V>
+      <Enabled>false</Enabled>
+      <Actor_Type />
+      <Actor />
+      <Actor_All>false</Actor_All>
+      <Category />
+      <Type />
+      <Action />
+      <Buff_State />
+      <Buff_Time>30</Buff_Time>
+      <HP_Enabled>false</HP_Enabled>
+      <HP_Low>0</HP_Low>
+      <HP_High>100</HP_High>
+      <MP_Enabled>false</MP_Enabled>
+      <MP_Low>0</MP_Low>
+      <MP_High>100</MP_High>
+      <TP_Enabled>false</TP_Enabled>
+      <TP_Low>0</TP_Low>
+      <TP_High>100</TP_High>
+      <State />
+      <Chat_Type />
+      <Chat_Mode />
+      <Chat_Message />
+      <Response_Command />
+      <Command_Pause>2</Command_Pause>
+      <Response_Category />
+      <Response_Type />
+      <Response_Action />
+      <Response_Target_Type />
+      <Response_Target />
+      <Delay>0</Delay>
+      <Time_Out>5</Time_Out>
+      <Reset_Enable>true</Reset_Enable>
+      <Reset>10</Reset>
+      <Enable_Lock_On>false</Enable_Lock_On>
+      <Enable_Engaged>false</Enable_Engaged>
+      <Enable_HP>false</Enable_HP>
+      <Enable_MP>false</Enable_MP>
+      <Enable_TP>false</Enable_TP>
+      <Enable_Actor_HP>false</Enable_Actor_HP>
+      <HP_Limit_High>100</HP_Limit_High>
+      <HP_Limit_Low>0</HP_Limit_Low>
+      <Actor_HP_Limit_High>100</Actor_HP_Limit_High>
+      <Actor_HP_Limit_Low>0</Actor_HP_Limit_Low>
+      <MP_Limit_High>100</MP_Limit_High>
+      <MP_Limit_Low>0</MP_Limit_Low>
+      <TP_Limit_High>3000</TP_Limit_High>
+      <TP_Limit_Low>0</TP_Limit_Low>
+      <Combat>
+        <Name />
+        <Enabled>true</Enabled>
+        <Auto_Distance>false</Auto_Distance>
+        <Engage>false</Engage>
+        <Disengage>false</Disengage>
+        <Run>false</Run>
+        <Allow_Interruptions>false</Allow_Interruptions>
+        <Face_Toward>false</Face_Toward>
+        <Face_Away>false</Face_Away>
+        <Lockon>false</Lockon>
+        <Lockoff>false</Lockoff>
+        <Max_Distance>5</Max_Distance>
+        <Min_Distance>0</Min_Distance>
+        <Position>
+          <Enabled>false</Enabled>
+          <All_Enemies>true</All_Enemies>
+          <Player_Type>false</Player_Type>
+          <Enemy_Type>false</Enemy_Type>
+          <Static_Type>false</Static_Type>
+          <Player_Name />
+          <White_List />
+          <Zone_ID>0</Zone_ID>
+          <Zone_Name />
+          <Position_X>0</Position_X>
+          <Position_Y>0</Position_Y>
+          <Position_Z>0</Position_Z>
+          <Direction />
+          <Face_Angle>30</Face_Angle>
+          <Delay_Time>1</Delay_Time>
+          <Enabled_Reposition>true</Enabled_Reposition>
+          <Dwell_Time>1</Dwell_Time>
+          <Enable_Gaze>true</Enable_Gaze>
+          <Gaze_Angle>5</Gaze_Angle>
+        </Position>
+      </Combat>
+      <Start_Type>Default</Start_Type>
+      <Warning_Enable_Start>false</Warning_Enable_Start>
+      <Warning_Message_Start />
+      <Warning_Type_Start />
+      <Warning_Name_Start />
+      <Warning_Enable_End>false</Warning_Enable_End>
+      <Warning_Message_End />
+      <Warning_Type_End />
+      <Warning_Name_End />
+    </Trigger_V>
+    <Trigger_VI>
+      <Enabled>false</Enabled>
+      <Actor_Type />
+      <Actor />
+      <Actor_All>false</Actor_All>
+      <Category />
+      <Type />
+      <Action />
+      <Buff_State />
+      <Buff_Time>30</Buff_Time>
+      <HP_Enabled>false</HP_Enabled>
+      <HP_Low>0</HP_Low>
+      <HP_High>100</HP_High>
+      <MP_Enabled>false</MP_Enabled>
+      <MP_Low>0</MP_Low>
+      <MP_High>100</MP_High>
+      <TP_Enabled>false</TP_Enabled>
+      <TP_Low>0</TP_Low>
+      <TP_High>100</TP_High>
+      <State />
+      <Chat_Type />
+      <Chat_Mode />
+      <Chat_Message />
+      <Response_Command />
+      <Command_Pause>2</Command_Pause>
+      <Response_Category />
+      <Response_Type />
+      <Response_Action />
+      <Response_Target_Type />
+      <Response_Target />
+      <Delay>0</Delay>
+      <Time_Out>5</Time_Out>
+      <Reset_Enable>true</Reset_Enable>
+      <Reset>10</Reset>
+      <Enable_Lock_On>false</Enable_Lock_On>
+      <Enable_Engaged>false</Enable_Engaged>
+      <Enable_HP>false</Enable_HP>
+      <Enable_MP>false</Enable_MP>
+      <Enable_TP>false</Enable_TP>
+      <Enable_Actor_HP>false</Enable_Actor_HP>
+      <HP_Limit_High>100</HP_Limit_High>
+      <HP_Limit_Low>0</HP_Limit_Low>
+      <Actor_HP_Limit_High>100</Actor_HP_Limit_High>
+      <Actor_HP_Limit_Low>0</Actor_HP_Limit_Low>
+      <MP_Limit_High>100</MP_Limit_High>
+      <MP_Limit_Low>0</MP_Limit_Low>
+      <TP_Limit_High>3000</TP_Limit_High>
+      <TP_Limit_Low>0</TP_Limit_Low>
+      <Combat>
+        <Name />
+        <Enabled>true</Enabled>
+        <Auto_Distance>false</Auto_Distance>
+        <Engage>false</Engage>
+        <Disengage>false</Disengage>
+        <Run>false</Run>
+        <Allow_Interruptions>false</Allow_Interruptions>
+        <Face_Toward>false</Face_Toward>
+        <Face_Away>false</Face_Away>
+        <Lockon>false</Lockon>
+        <Lockoff>false</Lockoff>
+        <Max_Distance>5</Max_Distance>
+        <Min_Distance>0</Min_Distance>
+        <Position>
+          <Enabled>false</Enabled>
+          <All_Enemies>true</All_Enemies>
+          <Player_Type>false</Player_Type>
+          <Enemy_Type>false</Enemy_Type>
+          <Static_Type>false</Static_Type>
+          <Player_Name />
+          <White_List />
+          <Zone_ID>0</Zone_ID>
+          <Zone_Name />
+          <Position_X>0</Position_X>
+          <Position_Y>0</Position_Y>
+          <Position_Z>0</Position_Z>
+          <Direction />
+          <Face_Angle>30</Face_Angle>
+          <Delay_Time>1</Delay_Time>
+          <Enabled_Reposition>true</Enabled_Reposition>
+          <Dwell_Time>1</Dwell_Time>
+          <Enable_Gaze>true</Enable_Gaze>
+          <Gaze_Angle>5</Gaze_Angle>
+        </Position>
+      </Combat>
+      <Start_Type>Default</Start_Type>
+      <Warning_Enable_Start>false</Warning_Enable_Start>
+      <Warning_Message_Start />
+      <Warning_Type_Start />
+      <Warning_Name_Start />
+      <Warning_Enable_End>false</Warning_Enable_End>
+      <Warning_Message_End />
+      <Warning_Type_End />
+      <Warning_Name_End />
+    </Trigger_VI>
+    <Trigger_VII>
+      <Enabled>false</Enabled>
+      <Actor_Type />
+      <Actor />
+      <Actor_All>false</Actor_All>
+      <Category />
+      <Type />
+      <Action />
+      <Buff_State />
+      <Buff_Time>30</Buff_Time>
+      <HP_Enabled>false</HP_Enabled>
+      <HP_Low>0</HP_Low>
+      <HP_High>100</HP_High>
+      <MP_Enabled>false</MP_Enabled>
+      <MP_Low>0</MP_Low>
+      <MP_High>100</MP_High>
+      <TP_Enabled>false</TP_Enabled>
+      <TP_Low>0</TP_Low>
+      <TP_High>100</TP_High>
+      <State />
+      <Chat_Type />
+      <Chat_Mode />
+      <Chat_Message />
+      <Response_Command />
+      <Command_Pause>2</Command_Pause>
+      <Response_Category />
+      <Response_Type />
+      <Response_Action />
+      <Response_Target_Type />
+      <Response_Target />
+      <Delay>0</Delay>
+      <Time_Out>5</Time_Out>
+      <Reset_Enable>true</Reset_Enable>
+      <Reset>10</Reset>
+      <Enable_Lock_On>false</Enable_Lock_On>
+      <Enable_Engaged>false</Enable_Engaged>
+      <Enable_HP>false</Enable_HP>
+      <Enable_MP>false</Enable_MP>
+      <Enable_TP>false</Enable_TP>
+      <Enable_Actor_HP>false</Enable_Actor_HP>
+      <HP_Limit_High>100</HP_Limit_High>
+      <HP_Limit_Low>0</HP_Limit_Low>
+      <Actor_HP_Limit_High>100</Actor_HP_Limit_High>
+      <Actor_HP_Limit_Low>0</Actor_HP_Limit_Low>
+      <MP_Limit_High>100</MP_Limit_High>
+      <MP_Limit_Low>0</MP_Limit_Low>
+      <TP_Limit_High>3000</TP_Limit_High>
+      <TP_Limit_Low>0</TP_Limit_Low>
+      <Combat>
+        <Name />
+        <Enabled>true</Enabled>
+        <Auto_Distance>false</Auto_Distance>
+        <Engage>false</Engage>
+        <Disengage>false</Disengage>
+        <Run>false</Run>
+        <Allow_Interruptions>false</Allow_Interruptions>
+        <Face_Toward>false</Face_Toward>
+        <Face_Away>false</Face_Away>
+        <Lockon>false</Lockon>
+        <Lockoff>false</Lockoff>
+        <Max_Distance>5</Max_Distance>
+        <Min_Distance>0</Min_Distance>
+        <Position>
+          <Enabled>false</Enabled>
+          <All_Enemies>true</All_Enemies>
+          <Player_Type>false</Player_Type>
+          <Enemy_Type>false</Enemy_Type>
+          <Static_Type>false</Static_Type>
+          <Player_Name />
+          <White_List />
+          <Zone_ID>0</Zone_ID>
+          <Zone_Name />
+          <Position_X>0</Position_X>
+          <Position_Y>0</Position_Y>
+          <Position_Z>0</Position_Z>
+          <Direction />
+          <Face_Angle>30</Face_Angle>
+          <Delay_Time>1</Delay_Time>
+          <Enabled_Reposition>true</Enabled_Reposition>
+          <Dwell_Time>1</Dwell_Time>
+          <Enable_Gaze>true</Enable_Gaze>
+          <Gaze_Angle>5</Gaze_Angle>
+        </Position>
+      </Combat>
+      <Start_Type>Default</Start_Type>
+      <Warning_Enable_Start>false</Warning_Enable_Start>
+      <Warning_Message_Start />
+      <Warning_Type_Start />
+      <Warning_Name_Start />
+      <Warning_Enable_End>false</Warning_Enable_End>
+      <Warning_Message_End />
+      <Warning_Type_End />
+      <Warning_Name_End />
+    </Trigger_VII>
+    <Trigger_VIII>
+      <Enabled>false</Enabled>
+      <Actor_Type />
+      <Actor />
+      <Actor_All>false</Actor_All>
+      <Category />
+      <Type />
+      <Action />
+      <Buff_State />
+      <Buff_Time>30</Buff_Time>
+      <HP_Enabled>false</HP_Enabled>
+      <HP_Low>0</HP_Low>
+      <HP_High>100</HP_High>
+      <MP_Enabled>false</MP_Enabled>
+      <MP_Low>0</MP_Low>
+      <MP_High>100</MP_High>
+      <TP_Enabled>false</TP_Enabled>
+      <TP_Low>0</TP_Low>
+      <TP_High>100</TP_High>
+      <State />
+      <Chat_Type />
+      <Chat_Mode />
+      <Chat_Message />
+      <Response_Command />
+      <Command_Pause>2</Command_Pause>
+      <Response_Category />
+      <Response_Type />
+      <Response_Action />
+      <Response_Target_Type />
+      <Response_Target />
+      <Delay>0</Delay>
+      <Time_Out>5</Time_Out>
+      <Reset_Enable>true</Reset_Enable>
+      <Reset>10</Reset>
+      <Enable_Lock_On>false</Enable_Lock_On>
+      <Enable_Engaged>false</Enable_Engaged>
+      <Enable_HP>false</Enable_HP>
+      <Enable_MP>false</Enable_MP>
+      <Enable_TP>false</Enable_TP>
+      <Enable_Actor_HP>false</Enable_Actor_HP>
+      <HP_Limit_High>100</HP_Limit_High>
+      <HP_Limit_Low>0</HP_Limit_Low>
+      <Actor_HP_Limit_High>100</Actor_HP_Limit_High>
+      <Actor_HP_Limit_Low>0</Actor_HP_Limit_Low>
+      <MP_Limit_High>100</MP_Limit_High>
+      <MP_Limit_Low>0</MP_Limit_Low>
+      <TP_Limit_High>3000</TP_Limit_High>
+      <TP_Limit_Low>0</TP_Limit_Low>
+      <Combat>
+        <Name />
+        <Enabled>true</Enabled>
+        <Auto_Distance>false</Auto_Distance>
+        <Engage>false</Engage>
+        <Disengage>false</Disengage>
+        <Run>false</Run>
+        <Allow_Interruptions>false</Allow_Interruptions>
+        <Face_Toward>false</Face_Toward>
+        <Face_Away>false</Face_Away>
+        <Lockon>false</Lockon>
+        <Lockoff>false</Lockoff>
+        <Max_Distance>5</Max_Distance>
+        <Min_Distance>0</Min_Distance>
+        <Position>
+          <Enabled>false</Enabled>
+          <All_Enemies>true</All_Enemies>
+          <Player_Type>false</Player_Type>
+          <Enemy_Type>false</Enemy_Type>
+          <Static_Type>false</Static_Type>
+          <Player_Name />
+          <White_List />
+          <Zone_ID>0</Zone_ID>
+          <Zone_Name />
+          <Position_X>0</Position_X>
+          <Position_Y>0</Position_Y>
+          <Position_Z>0</Position_Z>
+          <Direction />
+          <Face_Angle>30</Face_Angle>
+          <Delay_Time>1</Delay_Time>
+          <Enabled_Reposition>true</Enabled_Reposition>
+          <Dwell_Time>1</Dwell_Time>
+          <Enable_Gaze>true</Enable_Gaze>
+          <Gaze_Angle>5</Gaze_Angle>
+        </Position>
+      </Combat>
+      <Start_Type>Default</Start_Type>
+      <Warning_Enable_Start>false</Warning_Enable_Start>
+      <Warning_Message_Start />
+      <Warning_Type_Start />
+      <Warning_Name_Start />
+      <Warning_Enable_End>false</Warning_Enable_End>
+      <Warning_Message_End />
+      <Warning_Type_End />
+      <Warning_Name_End />
+    </Trigger_VIII>
+    <Trigger_IX>
+      <Enabled>false</Enabled>
+      <Actor_Type />
+      <Actor />
+      <Actor_All>false</Actor_All>
+      <Category />
+      <Type />
+      <Action />
+      <Buff_State />
+      <Buff_Time>30</Buff_Time>
+      <HP_Enabled>false</HP_Enabled>
+      <HP_Low>0</HP_Low>
+      <HP_High>100</HP_High>
+      <MP_Enabled>false</MP_Enabled>
+      <MP_Low>0</MP_Low>
+      <MP_High>100</MP_High>
+      <TP_Enabled>false</TP_Enabled>
+      <TP_Low>0</TP_Low>
+      <TP_High>100</TP_High>
+      <State />
+      <Chat_Type />
+      <Chat_Mode />
+      <Chat_Message />
+      <Response_Command />
+      <Command_Pause>2</Command_Pause>
+      <Response_Category />
+      <Response_Type />
+      <Response_Action />
+      <Response_Target_Type />
+      <Response_Target />
+      <Delay>0</Delay>
+      <Time_Out>5</Time_Out>
+      <Reset_Enable>true</Reset_Enable>
+      <Reset>10</Reset>
+      <Enable_Lock_On>false</Enable_Lock_On>
+      <Enable_Engaged>false</Enable_Engaged>
+      <Enable_HP>false</Enable_HP>
+      <Enable_MP>false</Enable_MP>
+      <Enable_TP>false</Enable_TP>
+      <Enable_Actor_HP>false</Enable_Actor_HP>
+      <HP_Limit_High>100</HP_Limit_High>
+      <HP_Limit_Low>0</HP_Limit_Low>
+      <Actor_HP_Limit_High>100</Actor_HP_Limit_High>
+      <Actor_HP_Limit_Low>0</Actor_HP_Limit_Low>
+      <MP_Limit_High>100</MP_Limit_High>
+      <MP_Limit_Low>0</MP_Limit_Low>
+      <TP_Limit_High>3000</TP_Limit_High>
+      <TP_Limit_Low>0</TP_Limit_Low>
+      <Combat>
+        <Name />
+        <Enabled>true</Enabled>
+        <Auto_Distance>false</Auto_Distance>
+        <Engage>false</Engage>
+        <Disengage>false</Disengage>
+        <Run>false</Run>
+        <Allow_Interruptions>false</Allow_Interruptions>
+        <Face_Toward>false</Face_Toward>
+        <Face_Away>false</Face_Away>
+        <Lockon>false</Lockon>
+        <Lockoff>false</Lockoff>
+        <Max_Distance>5</Max_Distance>
+        <Min_Distance>0</Min_Distance>
+        <Position>
+          <Enabled>false</Enabled>
+          <All_Enemies>true</All_Enemies>
+          <Player_Type>false</Player_Type>
+          <Enemy_Type>false</Enemy_Type>
+          <Static_Type>false</Static_Type>
+          <Player_Name />
+          <White_List />
+          <Zone_ID>0</Zone_ID>
+          <Zone_Name />
+          <Position_X>0</Position_X>
+          <Position_Y>0</Position_Y>
+          <Position_Z>0</Position_Z>
+          <Direction />
+          <Face_Angle>30</Face_Angle>
+          <Delay_Time>1</Delay_Time>
+          <Enabled_Reposition>true</Enabled_Reposition>
+          <Dwell_Time>1</Dwell_Time>
+          <Enable_Gaze>true</Enable_Gaze>
+          <Gaze_Angle>5</Gaze_Angle>
+        </Position>
+      </Combat>
+      <Start_Type>Default</Start_Type>
+      <Warning_Enable_Start>false</Warning_Enable_Start>
+      <Warning_Message_Start />
+      <Warning_Type_Start />
+      <Warning_Name_Start />
+      <Warning_Enable_End>false</Warning_Enable_End>
+      <Warning_Message_End />
+      <Warning_Type_End />
+      <Warning_Name_End />
+    </Trigger_IX>
+    <Trigger_X>
+      <Enabled>false</Enabled>
+      <Actor_Type />
+      <Actor />
+      <Actor_All>false</Actor_All>
+      <Category />
+      <Type />
+      <Action />
+      <Buff_State />
+      <Buff_Time>30</Buff_Time>
+      <HP_Enabled>false</HP_Enabled>
+      <HP_Low>0</HP_Low>
+      <HP_High>100</HP_High>
+      <MP_Enabled>false</MP_Enabled>
+      <MP_Low>0</MP_Low>
+      <MP_High>100</MP_High>
+      <TP_Enabled>false</TP_Enabled>
+      <TP_Low>0</TP_Low>
+      <TP_High>100</TP_High>
+      <State />
+      <Chat_Type />
+      <Chat_Mode />
+      <Chat_Message />
+      <Response_Command />
+      <Command_Pause>2</Command_Pause>
+      <Response_Category />
+      <Response_Type />
+      <Response_Action />
+      <Response_Target_Type />
+      <Response_Target />
+      <Delay>0</Delay>
+      <Time_Out>5</Time_Out>
+      <Reset_Enable>true</Reset_Enable>
+      <Reset>10</Reset>
+      <Enable_Lock_On>false</Enable_Lock_On>
+      <Enable_Engaged>false</Enable_Engaged>
+      <Enable_HP>false</Enable_HP>
+      <Enable_MP>false</Enable_MP>
+      <Enable_TP>false</Enable_TP>
+      <Enable_Actor_HP>false</Enable_Actor_HP>
+      <HP_Limit_High>100</HP_Limit_High>
+      <HP_Limit_Low>0</HP_Limit_Low>
+      <Actor_HP_Limit_High>100</Actor_HP_Limit_High>
+      <Actor_HP_Limit_Low>0</Actor_HP_Limit_Low>
+      <MP_Limit_High>100</MP_Limit_High>
+      <MP_Limit_Low>0</MP_Limit_Low>
+      <TP_Limit_High>3000</TP_Limit_High>
+      <TP_Limit_Low>0</TP_Limit_Low>
+      <Combat>
+        <Name />
+        <Enabled>true</Enabled>
+        <Auto_Distance>false</Auto_Distance>
+        <Engage>false</Engage>
+        <Disengage>false</Disengage>
+        <Run>false</Run>
+        <Allow_Interruptions>false</Allow_Interruptions>
+        <Face_Toward>false</Face_Toward>
+        <Face_Away>false</Face_Away>
+        <Lockon>false</Lockon>
+        <Lockoff>false</Lockoff>
+        <Max_Distance>5</Max_Distance>
+        <Min_Distance>0</Min_Distance>
+        <Position>
+          <Enabled>false</Enabled>
+          <All_Enemies>true</All_Enemies>
+          <Player_Type>false</Player_Type>
+          <Enemy_Type>false</Enemy_Type>
+          <Static_Type>false</Static_Type>
+          <Player_Name />
+          <White_List />
+          <Zone_ID>0</Zone_ID>
+          <Zone_Name />
+          <Position_X>0</Position_X>
+          <Position_Y>0</Position_Y>
+          <Position_Z>0</Position_Z>
+          <Direction />
+          <Face_Angle>30</Face_Angle>
+          <Delay_Time>1</Delay_Time>
+          <Enabled_Reposition>true</Enabled_Reposition>
+          <Dwell_Time>1</Dwell_Time>
+          <Enable_Gaze>true</Enable_Gaze>
+          <Gaze_Angle>5</Gaze_Angle>
+        </Position>
+      </Combat>
+      <Start_Type>Default</Start_Type>
+      <Warning_Enable_Start>false</Warning_Enable_Start>
+      <Warning_Message_Start />
+      <Warning_Type_Start />
+      <Warning_Name_Start />
+      <Warning_Enable_End>false</Warning_Enable_End>
+      <Warning_Message_End />
+      <Warning_Type_End />
+      <Warning_Name_End />
+    </Trigger_X>
+    <Trigger_XI>
+      <Enabled>false</Enabled>
+      <Actor_Type />
+      <Actor />
+      <Actor_All>false</Actor_All>
+      <Category />
+      <Type />
+      <Action />
+      <Buff_State />
+      <Buff_Time>30</Buff_Time>
+      <HP_Enabled>false</HP_Enabled>
+      <HP_Low>0</HP_Low>
+      <HP_High>100</HP_High>
+      <MP_Enabled>false</MP_Enabled>
+      <MP_Low>0</MP_Low>
+      <MP_High>100</MP_High>
+      <TP_Enabled>false</TP_Enabled>
+      <TP_Low>0</TP_Low>
+      <TP_High>100</TP_High>
+      <State />
+      <Chat_Type />
+      <Chat_Mode />
+      <Chat_Message />
+      <Response_Command />
+      <Command_Pause>2</Command_Pause>
+      <Response_Category />
+      <Response_Type />
+      <Response_Action />
+      <Response_Target_Type />
+      <Response_Target />
+      <Delay>0</Delay>
+      <Time_Out>5</Time_Out>
+      <Reset_Enable>true</Reset_Enable>
+      <Reset>10</Reset>
+      <Enable_Lock_On>false</Enable_Lock_On>
+      <Enable_Engaged>false</Enable_Engaged>
+      <Enable_HP>false</Enable_HP>
+      <Enable_MP>false</Enable_MP>
+      <Enable_TP>false</Enable_TP>
+      <Enable_Actor_HP>false</Enable_Actor_HP>
+      <HP_Limit_High>100</HP_Limit_High>
+      <HP_Limit_Low>0</HP_Limit_Low>
+      <Actor_HP_Limit_High>100</Actor_HP_Limit_High>
+      <Actor_HP_Limit_Low>0</Actor_HP_Limit_Low>
+      <MP_Limit_High>100</MP_Limit_High>
+      <MP_Limit_Low>0</MP_Limit_Low>
+      <TP_Limit_High>3000</TP_Limit_High>
+      <TP_Limit_Low>0</TP_Limit_Low>
+      <Combat>
+        <Name />
+        <Enabled>true</Enabled>
+        <Auto_Distance>false</Auto_Distance>
+        <Engage>false</Engage>
+        <Disengage>false</Disengage>
+        <Run>false</Run>
+        <Allow_Interruptions>false</Allow_Interruptions>
+        <Face_Toward>false</Face_Toward>
+        <Face_Away>false</Face_Away>
+        <Lockon>false</Lockon>
+        <Lockoff>false</Lockoff>
+        <Max_Distance>5</Max_Distance>
+        <Min_Distance>0</Min_Distance>
+        <Position>
+          <Enabled>false</Enabled>
+          <All_Enemies>true</All_Enemies>
+          <Player_Type>false</Player_Type>
+          <Enemy_Type>false</Enemy_Type>
+          <Static_Type>false</Static_Type>
+          <Player_Name />
+          <White_List />
+          <Zone_ID>0</Zone_ID>
+          <Zone_Name />
+          <Position_X>0</Position_X>
+          <Position_Y>0</Position_Y>
+          <Position_Z>0</Position_Z>
+          <Direction />
+          <Face_Angle>30</Face_Angle>
+          <Delay_Time>1</Delay_Time>
+          <Enabled_Reposition>true</Enabled_Reposition>
+          <Dwell_Time>1</Dwell_Time>
+          <Enable_Gaze>true</Enable_Gaze>
+          <Gaze_Angle>5</Gaze_Angle>
+        </Position>
+      </Combat>
+      <Start_Type>Default</Start_Type>
+      <Warning_Enable_Start>false</Warning_Enable_Start>
+      <Warning_Message_Start />
+      <Warning_Type_Start />
+      <Warning_Name_Start />
+      <Warning_Enable_End>false</Warning_Enable_End>
+      <Warning_Message_End />
+      <Warning_Type_End />
+      <Warning_Name_End />
+    </Trigger_XI>
+    <Trigger_XII>
+      <Enabled>false</Enabled>
+      <Actor_Type />
+      <Actor />
+      <Actor_All>false</Actor_All>
+      <Category />
+      <Type />
+      <Action />
+      <Buff_State />
+      <Buff_Time>30</Buff_Time>
+      <HP_Enabled>false</HP_Enabled>
+      <HP_Low>0</HP_Low>
+      <HP_High>100</HP_High>
+      <MP_Enabled>false</MP_Enabled>
+      <MP_Low>0</MP_Low>
+      <MP_High>100</MP_High>
+      <TP_Enabled>false</TP_Enabled>
+      <TP_Low>0</TP_Low>
+      <TP_High>100</TP_High>
+      <State />
+      <Chat_Type />
+      <Chat_Mode />
+      <Chat_Message />
+      <Response_Command />
+      <Command_Pause>2</Command_Pause>
+      <Response_Category />
+      <Response_Type />
+      <Response_Action />
+      <Response_Target_Type />
+      <Response_Target />
+      <Delay>0</Delay>
+      <Time_Out>5</Time_Out>
+      <Reset_Enable>true</Reset_Enable>
+      <Reset>10</Reset>
+      <Enable_Lock_On>false</Enable_Lock_On>
+      <Enable_Engaged>false</Enable_Engaged>
+      <Enable_HP>false</Enable_HP>
+      <Enable_MP>false</Enable_MP>
+      <Enable_TP>false</Enable_TP>
+      <Enable_Actor_HP>false</Enable_Actor_HP>
+      <HP_Limit_High>100</HP_Limit_High>
+      <HP_Limit_Low>0</HP_Limit_Low>
+      <Actor_HP_Limit_High>100</Actor_HP_Limit_High>
+      <Actor_HP_Limit_Low>0</Actor_HP_Limit_Low>
+      <MP_Limit_High>100</MP_Limit_High>
+      <MP_Limit_Low>0</MP_Limit_Low>
+      <TP_Limit_High>3000</TP_Limit_High>
+      <TP_Limit_Low>0</TP_Limit_Low>
+      <Combat>
+        <Name />
+        <Enabled>true</Enabled>
+        <Auto_Distance>false</Auto_Distance>
+        <Engage>false</Engage>
+        <Disengage>false</Disengage>
+        <Run>false</Run>
+        <Allow_Interruptions>false</Allow_Interruptions>
+        <Face_Toward>false</Face_Toward>
+        <Face_Away>false</Face_Away>
+        <Lockon>false</Lockon>
+        <Lockoff>false</Lockoff>
+        <Max_Distance>5</Max_Distance>
+        <Min_Distance>0</Min_Distance>
+        <Position>
+          <Enabled>false</Enabled>
+          <All_Enemies>true</All_Enemies>
+          <Player_Type>false</Player_Type>
+          <Enemy_Type>false</Enemy_Type>
+          <Static_Type>false</Static_Type>
+          <Player_Name />
+          <White_List />
+          <Zone_ID>0</Zone_ID>
+          <Zone_Name />
+          <Position_X>0</Position_X>
+          <Position_Y>0</Position_Y>
+          <Position_Z>0</Position_Z>
+          <Direction />
+          <Face_Angle>30</Face_Angle>
+          <Delay_Time>1</Delay_Time>
+          <Enabled_Reposition>true</Enabled_Reposition>
+          <Dwell_Time>1</Dwell_Time>
+          <Enable_Gaze>true</Enable_Gaze>
+          <Gaze_Angle>5</Gaze_Angle>
+        </Position>
+      </Combat>
+      <Start_Type>Default</Start_Type>
+      <Warning_Enable_Start>false</Warning_Enable_Start>
+      <Warning_Message_Start />
+      <Warning_Type_Start />
+      <Warning_Name_Start />
+      <Warning_Enable_End>false</Warning_Enable_End>
+      <Warning_Message_End />
+      <Warning_Type_End />
+      <Warning_Name_End />
+    </Trigger_XII>
+  </Triggers>
 </PlayerConfig>

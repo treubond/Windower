@@ -1,0 +1,18 @@
+sets.exported = {
+    main="Naegling",
+    sub="Gleti's Knife",
+    range="Anarchy +2",
+    ammo="Decimating Bullet",
+    head="Malignance Chapeau",
+    body="Malignance Tabard",
+    hands="Chasseur's Gants +2",
+    legs="Chas. Culottes +2",
+    feet="Malignance Boots",
+    neck="Iskur Gorget",
+    waist="Null Belt",
+    left_ear="Eabani Earring",
+    right_ear="Alabaster Earring",
+    left_ring="Meghanada Ring",
+    right_ring="Mummu Ring",
+    back="Null Shawl",
+}

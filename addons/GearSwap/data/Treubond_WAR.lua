@@ -56,6 +56,7 @@ function get_sets()
     send_command('bind ^numpad5 input /ws "Fell Cleave" <t>')
     send_command('bind ^numpad6 input /ws "Steel Cyclone" <t>')
 	send_command('bind ^numpad1 input /ws "Savage Blade" <t>')
+	send_command('bind ^numpad2 input /ws "Fast Blade" <t>')
     send_command('bind ^numpad3 input /ws "Judgment" <t>')
 
 
@@ -113,18 +114,18 @@ function get_sets()
 
 	-- Base set for when the player is not engaged or casting.  Other sets build off this set
 	sets.Idle = {
-		ammo="Staunch Tathlum +1",
-		head="Boii Mask +3",
-        body="Boii Lorica +2",
+		ammo="Staunch Tathlum +1", -- 3
+		head="Boii Mask +3", -- 11
+        body="Adamantite Armor", --20
         hands="Boii Mufflers +3",
-        legs="Sakpata's Cuisses",
-        feet="Boii Calligae +2",
+        legs="Sakpata's Cuisses", -- 9
+        feet="Boii Calligae +2", -- 9
         neck="Bathy Choker +1",
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
-        left_ear="Odnowa Earring +1",
-        right_ear="Boii Earring +1",
+        left_ear="Odnowa Earring +1", -- 3
+        right_ear="Tuisto Earring",
         left_ring="Chirich Ring +1",
-        right_ring={ name="Moonlight Ring", bag="wardrobe4", priority=3},
+        right_ring={ name="Moonlight Ring", bag="wardrobe4", priority=3}, -- 5
         back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
 		--[[ ammo="Staunch Tathlum +1",
 		head="Sakpata's Helm",
@@ -179,11 +180,11 @@ function get_sets()
 	}
 
 	sets.Phalanx = {
-        head={ name="Valorous Mask", augments={'Chance of successful block +1','DEX+7','Phalanx +5',}},
-        body={ name="Odyss. Chestplate", augments={'DEX+7','CHR+15','Phalanx +4','Mag. Acc.+5 "Mag.Atk.Bns."+5',}},
-        hands="Souv. Handsch. +1",
-        legs={ name="Sakpata's Cuisses", augments={'Path: A',}},
-        feet="Souveran Schuhs +1",
+        head={ name="Valorous Mask", augments={'Chance of successful block +1','DEX+7','Phalanx +5',}}, -- 5
+        body="Odyss. Chestplate", -- 4
+        hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, -- 5
+        legs={ name="Sakpata's Cuisses", augments={'Path: A',}}, -- 5
+        feet={ name="Souveran Schuhs +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, -- 5
     }
 
 	--WAR Double attack
@@ -196,9 +197,9 @@ function get_sets()
         head="Boii Mask +3", -- 11
         body="Sakpata's Plate", -- 10
         hands={ name="Sakpata's Gauntlets", augments={'Path: A',}}, -- 8
-        legs="Pumm. Cuisses +3", -- PDT 5
+        legs="Pumm. Cuisses +4", -- PDT 5
         feet="Pumm. Calligae +4", 
-        neck={ name="War. Beads +1", augments={'Path: A',}},
+        neck={ name="War. Beads +2", augments={'Path: A',}},
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         left_ear="Schere Earring",
         right_ear="Boii Earring +1",
@@ -242,7 +243,7 @@ function get_sets()
 	sets.OffenseMode.MEVA = set_combine(sets.OffenseMode, {
 		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head={ name="Sakpata's Helm", augments={'Path: A',}},
-		neck={ name="Warder's Charm +1", augments={'Path: A',}},
+		neck="Warder's Charm +1",
 		--waist="Carrier's Sash",
 		left_ring="Lehko's Ring",
 		right_ring="Moonlight Ring",
@@ -250,7 +251,7 @@ function get_sets()
 
 	-- Max SB set (SB 50 and SBII 15) Need auspice (29) to cap
 	sets.OffenseMode.SB = set_combine(sets.OffenseMode, { 
-		--head="Hjarrandi Helm",
+		head="Hjarrandi Helm",
 		body="Sakpata's Plate",
 		legs="Sakpata's Cuisses",
 		feet="Sakpata's Leggings",
@@ -292,7 +293,8 @@ function get_sets()
 		head="Sakpata's Helm", --8
 		body="Sacro Breastplate", --10
 		hands="Leyline Gloves",
-		neck="Voltsurge Torque", -- 4
+		neck="Baetyl Pendant", -- 4
+		--neck="Voltsurge Torque", -- 4
 		--left_ear="Etiolation Earring", --1
 		right_ear="Loquac. Earring", -- 3
 		--left_ring="Prolix Ring", -- 2
@@ -305,7 +307,7 @@ function get_sets()
 	sets.Precast.Enmity = {
 		ammo="Sapience Orb", -- 2
 		head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
-		body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --20
+		--body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --20
 		hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
 		legs={ name="Souv. Diechlings +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
 		feet={ name="Souveran Schuhs +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
@@ -378,8 +380,8 @@ function get_sets()
 	-- Job Abilities
 	sets.JA = {}
 	sets.JA["Mighty Strikes"] = {}
-	sets.JA["Berserk"] = {body="Pumm. Lorica +3"}
-	sets.JA["Warcry"] = {head={ name="Agoge Mask +3", augments={'Enhances "Savagery" effect',}}}
+	sets.JA["Berserk"] = {body="Pumm. Lorica +4"}
+	sets.JA["Warcry"] = {head={ name="Agoge Mask +4", augments={'Enhances "Savagery" effect',}}}
 	sets.JA["Defender"] = {}
 	sets.JA["Aggressor"] = {}
 	sets.JA["Provoke"] = sets.Precast.Enmity
@@ -392,12 +394,12 @@ function get_sets()
 	--Default WS set base
 	sets.WS = {
 		ammo="Knobkierrie",
-        head="Agoge Mask +3",
-        body="Pumm. Lorica +3",
+        head="Agoge Mask +4",
+        body="Pumm. Lorica +4",
         hands="Boii Mufflers +3",
         legs={ name="Nyame Flanchard", augments={'Path: B',}},
-        feet="Sulev. Leggings +2",
-        neck={ name="War. Beads +1", augments={'Path: A',}},
+        feet={ name="Nyame Sollerets", augments={'Path: B',}},
+        neck={ name="War. Beads +2", augments={'Path: A',}},
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         left_ear="Thrud Earring",
         right_ear="Moonshade Earring",
@@ -433,6 +435,17 @@ function get_sets()
 
 	-- Modes
 	sets.WS.CRIT = {
+		head={ name="Sakpata's Helm", augments={'Path: A',}},
+		body="Hjarrandi Breast.",
+		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
+		legs={ name="Sakpata's Cuisses", augments={'Path: A',}},
+		feet={ name="Sakpata's Leggings", augments={'Path: A',}},
+		neck={ name="War. Beads +2", augments={'Path: A',}},
+		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+		left_ear={ name="Schere Earring", augments={'Path: A',}},
+		right_ear="Boii Earring +1",
+		left_ring="Niqmaddu Ring",
+		right_ring="Lehko's Ring",
 		--[[ ammo="Yetshila +1",
 		head={ name="Sakpata's Helm", augments={'Path: A',}},
 		body="Hjarrandi Breast.",
@@ -480,7 +493,7 @@ function get_sets()
 	sets.WS.AM3.RA['Some Relic Gun'] = {}
 
 	-- Great Axe WS
-	sets.WS["Ukko's Fury"] = {
+	sets.WS["Ukko's Fury"] = sets.WS.CRIT--{
 	    --[[ ammo="Yetshila +1",
 		head={ name="Sakpata's Helm", augments={'Path: A',}},
 		body={ name="Sakpata's Plate", augments={'Path: A',}},
@@ -494,15 +507,15 @@ function get_sets()
 		left_ring="Niqmaddu Ring",
 		right_ring="Lehko's Ring",
 		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}, ]]
-	}
+	--}
 	sets.WS["Upheaval"] = {
 		ammo="Knobkierrie",
-        head="Agoge Mask +3",
-        body="Pumm. Lorica +3",
+        head="Agoge Mask +4",
+        body="Pumm. Lorica +4",
         hands="Boii Mufflers +3",
         legs={ name="Nyame Flanchard", augments={'Path: B',}},
         feet="Sulev. Leggings +2",
-        neck={ name="War. Beads +1", augments={'Path: A',}},
+        neck={ name="War. Beads +2", augments={'Path: A',}},
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         left_ear="Thrud Earring",
         right_ear="Moonshade Earring",
@@ -665,6 +678,7 @@ function user_file_unload()
     send_command('unbind ^numpad5')
     send_command('unbind ^numpad6')
     send_command('unbind ^numpad1')
+	send_command('unbind ^numpad2')
     send_command('unbind ^numpad3')
 end
 

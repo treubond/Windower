@@ -36,6 +36,8 @@
 		<addon>react</addon>
 		<addon>tradenpc</addon>
 		<addon>sellnpc</addon>
+		<addon>roe</addon>
+		<addon>porterpacker</addon>
 	</Treubond>
 	<Khrone>
 		<plugin>JaZero</plugin>
@@ -44,6 +46,8 @@
 		<addon>react</addon>
 		<addon>tradenpc</addon>
 		<addon>sellnpc</addon>
+		<addon>roe</addon>
+		<addon>porterpacker</addon>
 	</Khrone>
 	<Hybridkiller>
 		<plugin>JaZero</plugin>
@@ -52,6 +56,8 @@
 		<addon>react</addon>
 		<addon>tradenpc</addon>
 		<addon>sellnpc</addon>
+		<addon>roe</addon>
+		<addon>porterpacker</addon>
 	</Hybridkiller>
 	<Screamineagle>
 		<plugin>JaZero</plugin>
@@ -60,6 +66,8 @@
 		<addon>react</addon>
 		<addon>tradenpc</addon>
 		<addon>sellnpc</addon>
+		<addon>roe</addon>
+		<addon>porterpacker</addon>
 	</Screamineagle>
 	<Soliene>
 		<plugin>JaZero</plugin>
@@ -68,6 +76,8 @@
 		<addon>react</addon>
 		<addon>tradenpc</addon>
 		<addon>sellnpc</addon>
+		<addon>roe</addon>
+		<addon>porterpacker</addon>
 	</Soliene>
 	<Swifman>
 		<plugin>JaZero</plugin>
@@ -76,6 +86,8 @@
 		<addon>react</addon>
 		<addon>tradenpc</addon>
 		<addon>sellnpc</addon>
+		<addon>roe</addon>
+		<addon>porterpacker</addon>
 	</Swifman>
 	<Valarmorghulis>
 		<plugin>JaZero</plugin>
@@ -84,6 +96,8 @@
 		<addon>react</addon>
 		<addon>tradenpc</addon>
 		<addon>sellnpc</addon>
+		<addon>roe</addon>
+		<addon>porterpacker</addon>
 	</Valarmorghulis>
 	<Thedoktor>
 		<plugin>JaZero</plugin>
@@ -92,6 +106,8 @@
 		<addon>react</addon>
 		<addon>tradenpc</addon>
 		<addon>sellnpc</addon>
+		<addon>roe</addon>
+		<addon>porterpacker</addon>
 	</Thedoktor>
 	<Felione>
 		<plugin>JaZero</plugin>
@@ -100,5 +116,7 @@
 		<addon>react</addon>
 		<addon>tradenpc</addon>
 		<addon>sellnpc</addon>
+		<addon>roe</addon>
+		<addon>porterpacker</addon>
 	</Felione>
 </settings>

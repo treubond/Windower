@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Naegling",
+    sub="Fusetto +2",
+    range={ name="Linos", augments={'Accuracy+15','"Dbl.Atk."+1','Quadruple Attack +3',}},
+    head="Fili Calot +2",
+    body="Fili Hongreline +3",
+    hands="Fili Manchettes +2",
+    legs="Revelation Brais",
+    feet="Nyame Sollerets",
+    neck="Loricate Torque +1",
+    waist="Plat. Mog. Belt",
+    left_ear="Odnowa Earring +1",
+    right_ear="Ethereal Earring",
+    left_ring="Murky Ring",
+    right_ring="Chirich Ring +1",
+    back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Damage taken-5%',}},
+}

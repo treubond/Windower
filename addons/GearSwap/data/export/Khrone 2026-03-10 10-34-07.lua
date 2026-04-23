@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Daybreak",
+    sub="Culminus",
+    ammo="Crepuscular Pebble",
+    head={ name="Chironic Hat", augments={'Pet: Attack+11 Pet: Rng.Atk.+11','STR+9','"Refresh"+2','Accuracy+6 Attack+6','Mag. Acc.+9 "Mag.Atk.Bns."+9',}},
+    body="Ebers Bliaut +2",
+    hands="Ebers Mitts +2",
+    legs={ name="Telchine Braconi", augments={'Enh. Mag. eff. dur. +8',}},
+    feet={ name="Telchine Pigaches", augments={'Enh. Mag. eff. dur. +9',}},
+    neck="Clr. Torque +1",
+    waist="Embla Sash",
+    left_ear="Ethereal Earring",
+    right_ear={ name="Ebers Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Damage taken-3%',}},
+    left_ring="Stikini Ring +1",
+    right_ring="Murky Ring",
+    back="Fi Follet Cape +1",
+}

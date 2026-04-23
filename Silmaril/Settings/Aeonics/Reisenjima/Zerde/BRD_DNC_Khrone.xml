@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>3.9.7 Beta</Version>
+  <Version>4.0.2 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
@@ -12,6 +12,7 @@
       <string>Debuff (Normal Priority)</string>
       <string>Follow</string>
       <string>Curing Waltz</string>
+      <string>Songs</string>
     </Priority_Rank>
   </Priority>
   <Fighting>
@@ -1411,8 +1412,8 @@
         <Pianissimo>false</Pianissimo>
         <Nightingale>true</Nightingale>
         <Troubadour>true</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>true</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>true</Clarion_Call>
       </Bard>
       <Ranger>
@@ -1775,6 +1776,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -2003,8 +2005,8 @@
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -2367,6 +2369,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -2485,8 +2488,8 @@
   </Items>
   <Songs>
     <Ignore_List />
-    <Enabled>false</Enabled>
-    <Dummy_Count>3</Dummy_Count>
+    <Enabled>true</Enabled>
+    <Dummy_Count>2</Dummy_Count>
     <Base_Count>4</Base_Count>
     <Total_Song_Count>5</Total_Song_Count>
     <Pianissmo_Dummy>true</Pianissmo_Dummy>
@@ -2499,11 +2502,11 @@
       <ID>417</ID>
     </Song_1>
     <Song_2>
-      <Name>Valor Minuet V</Name>
+      <Name>Valor Minuet III</Name>
       <Target />
       <Buff>Minuet</Buff>
       <Buff2 />
-      <ID>398</ID>
+      <ID>396</ID>
     </Song_2>
     <Song_3>
       <Name>Blade Madrigal</Name>
@@ -2520,11 +2523,11 @@
       <ID>397</ID>
     </Song_4>
     <Song_5>
-      <Name>Fire Carol II</Name>
+      <Name>Valor Minuet V</Name>
       <Target />
-      <Buff>Carol</Buff>
+      <Buff>Minuet</Buff>
       <Buff2 />
-      <ID>446</ID>
+      <ID>398</ID>
     </Song_5>
     <Dummy_1>
       <Name>Army's Paeon III</Name>
@@ -2562,18 +2565,18 @@
       <ID>0</ID>
     </Dummy_5>
     <Pianissimo_1>
-      <Name />
-      <Target />
-      <Buff />
-      <Buff2 />
-      <ID>0</ID>
+      <Name>Mage's Ballad III</Name>
+      <Target>Valarmorghulis</Target>
+      <Buff>Ballad</Buff>
+      <Buff2>Minuet</Buff2>
+      <ID>388</ID>
     </Pianissimo_1>
     <Pianissimo_2>
-      <Name />
-      <Target />
-      <Buff />
-      <Buff2 />
-      <ID>0</ID>
+      <Name>Mage's Ballad II</Name>
+      <Target>Valarmorghulis</Target>
+      <Buff>Ballad</Buff>
+      <Buff2>Madrigal</Buff2>
+      <ID>387</ID>
     </Pianissimo_2>
     <Pianissimo_3>
       <Name />
@@ -2640,6 +2643,7 @@
     <NiTro_Warning_Time>20</NiTro_Warning_Time>
     <NiTro_Range>21</NiTro_Range>
     <NiTro_Players>4</NiTro_Players>
+    <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
     <On_Load />

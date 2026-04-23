@@ -39,7 +39,7 @@ function get_sets()
 	-- Weapon setup
 
 	sets.Weapons['Dojikiri'] = {
-		main={ name="Dojikiri Yasutsuna", augments={'Path: A',}},
+		main="Dojikiri Yasutsuna",
 		sub="Utu Grip",
 	}
 
@@ -73,16 +73,16 @@ function get_sets()
 	-- Standard Idle set with -DT, Refresh and Regen gear
 	sets.Idle = {
         ammo={ name="Coiste Bodhar", augments={'Path: A',}},
-        head="Nyame Helm",
-        body="Nyame Mail",
-        hands="Nyame Gauntlets",
-        legs="Nyame Flanchard",
-        feet="Nyame Sollerets",
+        head={ name="Nyame Helm", augments={'Path: B',}},
+        body={ name="Nyame Mail", augments={'Path: B',}},
+        hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+        legs={ name="Nyame Flanchard", augments={'Path: B',}},
+        feet={ name="Nyame Sollerets", augments={'Path: B',}},
         neck="Sanctity Necklace",
-        waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+        waist="Plat. Mog. Belt",
         left_ear="Eabani Earring",
         right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+8','Mag. Acc.+8',}},
-        left_ring="Warden's Ring",
+        left_ring="Murky Ring",
         right_ring="Chirich Ring +1",
         back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Store TP"+10','Phys. dmg. taken-10%',}},
 		--[[ ammo="Staunch Tathlum +1",
@@ -179,6 +179,8 @@ function get_sets()
 
 	--This set is used when OffenseMode is DT and Enaged (Augments the TP base set)
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode, {
+		left_ear="Alabaster Earring",
+		right_ring="Murky Ring",
 		--[[ head="Kasuga Kabuto +2",
 		hands="Mpaca's Gloves", ]]
 	})
@@ -307,7 +309,9 @@ function get_sets()
 	sets.JA["Aggressor"] = {}
 	sets.JA["Provoke"] = sets.Precast.Enmity
 	sets.JA["Third Eye"] = {}
+	sets.JA["Blade Bash"] = {hands={ name="Sakonji Kote +4", augments={'Enhances "Blade Bash" effect',}},}
 	sets.JA["Meditate"] = {
+		hands={ name="Sakonji Kote +4", augments={'Enhances "Blade Bash" effect',}},
 	    --[[ head="Wakido Kabuto +3",
 		hands={ name="Sakonji Kote +3", augments={'Enhances "Blade Bash" effect',}},
 		back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Store TP"+10','Damage taken-5%',}}, ]]
@@ -333,12 +337,12 @@ function get_sets()
 	--Default Weapon Skill set base
 	sets.WS = {
         ammo="Knobkierrie",
-        head="Kasuga Kabuto +2",
-        body="Kasuga Domaru +2",
-        hands="Kasuga Kote +2",
-        legs="Wakido Haidate +3",
-        feet={ name="Valorous Greaves", augments={'Pet: Mag. Acc.+12','"Subtle Blow"+3','Weapon skill damage +5%','Accuracy+15 Attack+15',}},
-        neck="Rep. Plat. Medal",
+        head={ name="Nyame Helm", augments={'Path: B',}},
+        body="Sakonji Domaru +4",
+        hands="Kasuga Kote +3",
+        legs="Wakido Haidate +4",
+        feet={ name="Nyame Sollerets", augments={'Path: B',}},
+        neck={ name="Sam. Nodowa +2", augments={'Path: A',}},
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         left_ear="Thrud Earring",
         right_ear="Ishvara Earring",

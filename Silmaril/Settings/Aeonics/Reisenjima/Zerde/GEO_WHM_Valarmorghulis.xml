@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>3.9.7 Beta</Version>
+  <Version>4.0.2 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Enhancing (High Priority)</string>
@@ -544,9 +544,9 @@
         <Enabled>true</Enabled>
         <Curaga_I>179</Curaga_I>
         <Curaga_I_Enabled>true</Curaga_I_Enabled>
-        <Curaga_II>338</Curaga_II>
+        <Curaga_II>404</Curaga_II>
         <Curaga_II_Enabled>true</Curaga_II_Enabled>
-        <Curaga_III>674</Curaga_III>
+        <Curaga_III>770</Curaga_III>
         <Curaga_III_Enabled>true</Curaga_III_Enabled>
         <Curaga_IV>1206</Curaga_IV>
         <Curaga_IV_Enabled>false</Curaga_IV_Enabled>
@@ -1385,8 +1385,8 @@
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -1701,7 +1701,7 @@
         <Refresh_Perpetuance>false</Refresh_Perpetuance>
       </Scholar>
       <Geomancer>
-        <Bolster>false</Bolster>
+        <Bolster>true</Bolster>
         <Full_Circle>true</Full_Circle>
         <Full_Circle_Target>6</Full_Circle_Target>
         <Full_Circle_Player>21</Full_Circle_Player>
@@ -1749,6 +1749,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -1977,8 +1978,8 @@
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -2341,6 +2342,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -2354,12 +2356,12 @@
     <Enable_Indi>true</Enable_Indi>
     <Enable_Entrust>true</Enable_Entrust>
     <Geo>Geo-Frailty</Geo>
-    <Indi>Indi-Focus</Indi>
-    <Entrust>Indi-Attunement</Entrust>
+    <Indi>Indi-Fury</Indi>
+    <Entrust>Indi-Focus</Entrust>
     <Geo_Target>Treubond</Geo_Target>
     <Geo_Assist>Treubond</Geo_Assist>
     <Geo_Check_Enabled>true</Geo_Check_Enabled>
-    <Entrust_Target>Treubond</Entrust_Target>
+    <Entrust_Target>Screamineagle</Entrust_Target>
     <Entrust_Assist>Treubond</Entrust_Assist>
     <Entrust_Check_Enabled>true</Entrust_Check_Enabled>
     <Geo_Offset>1</Geo_Offset>
@@ -2614,6 +2616,7 @@
     <NiTro_Warning_Time>0</NiTro_Warning_Time>
     <NiTro_Range>21</NiTro_Range>
     <NiTro_Players>0</NiTro_Players>
+    <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
     <On_Load>gs c weaponmode Unlocked;

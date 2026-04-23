@@ -53,7 +53,7 @@ function get_sets()
 	AF.Feet = ""
 	
 	RELIC.Head = ""
-	RELIC.Body = ""
+	RELIC.Body = "Peda. Gown +4"
 	RELIC.Hands = ""
 	RELIC.Legs = ""
 	RELIC.Feet = ""
@@ -97,19 +97,19 @@ function get_sets()
 	sets.Idle = { -- HP:2151 MP:1493
 	    main="Daybreak",
 		sub="Ammurapi Shield",
-		ammo="Hydrocera",
+		ammo="Staunch Tathlum",
 		head=EMPY.Head,
-		body="Jhakri Robe +2",
-		hands="Jhakri Cuffs +1",
+		body="Agwu's Robe",
+		hands={ name="Nyame Gauntlets", priority=2}, -- 7/7
 		legs=EMPY.Legs,
-		feet="Jhakri Pigaches +2",
+		feet={ name="Nyame Sollerets", augments={'Path: B',}}, -- 7/7
 		neck="Loricate Torque +1",
 		waist="Plat. Mog. Belt",
 		left_ear="Lugalbanda Earring",
-		right_ear="Malignance Earring",
+		right_ear="Arbatel Earring +2",
 		left_ring="Gurebu's Ring",
 		right_ring="Stikini Ring +1",
-		back="Solemnity Cape",
+		back={ name="Lugh's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','"Fast Cast"+10','Damage taken-5%',}}, -- 5/5
 --[[ 		main={ name="Mpaca's Staff", augments={'Path: A',}},
 		sub="Enki Strap",
 		ammo="Staunch Tathlum +1", -- 3/3
@@ -161,10 +161,12 @@ function get_sets()
 
 	-- Sets are used for when player is engaged
 	sets.OffenseMode = {
+		ammo="Staunch Tathlum",
 		head=EMPY.Head,
 		hands=EMPY.Hands,
 		legs=EMPY.Legs,
 		neck="Loricate Torque +1",
+		back={ name="Lugh's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','"Fast Cast"+10','Damage taken-5%',}},
 		--[[ ammo="Staunch Tathlum +1",
 		head="Arbatel Bonnet +3",
 		body="Arbatel Gown +3",
@@ -192,22 +194,22 @@ function get_sets()
 	-- Set to use when casting spells (sent with Mid-Cast packet - only concern is HP/MP and Fastcast)
 	sets.Precast = {}
 
-	sets.Precast.FastCast = {
-		main="Musa",
+	sets.Precast.FastCast = { -- 71
+		main="Musa", -- 10
 		sub="Enki Strap",
 		ammo="Hydrocera",
-		head="Jhakri Coronal +2",
-		body="Jhakri Robe +2",
-		hands="Jhakri Cuffs +1",
-		legs="Jhakri Slops +1",
-		feet="Jhakri Pigaches +2",
+		head="Welkin Crown", -- 7
+		body="Agwu's Robe", -- 8
+		hands="Agwu's Gages", -- 6
+		legs="Agwu's Slops", -- 7
+		feet="Agwu's Pigaches", -- 4
 		neck="Voltsurge Torque", -- 4
-		waist="Embla Sash",
-		left_ear="Loquac. Earring",
-		right_ear="Malignance Earring",
-		left_ring="Kishar Ring",
-		right_ring="Jhakri Ring",
-		back="Solemnity Cape",
+		waist="Embla Sash", -- 5
+		left_ear="Loquac. Earring", -- 2
+		right_ear="Malignance Earring", -- 4
+		left_ring="Kishar Ring", -- 4
+		right_ring="Murky Ring",
+		back={ name="Lugh's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','"Fast Cast"+10','Damage taken-5%',}}, -- 10% FC
 --[[ 		-- 10 FC from Musa staff 
 		main={ name="Musa", augments={'Path: C',}},
 		sub="Enki Strap",
@@ -269,18 +271,18 @@ function get_sets()
 
 	-- Cure Set
 	sets.Midcast.Cure = {
-		main="Daybreak", -- 30
-		sub="Ammurapi Shield",
+		main={ name="Musa", augments={'Path: C',}},
+		sub="Enki Strap",
 		ammo="Hydrocera",
-		head=EMPY.Head,
-		body="Jhakri Robe +2",
+		head="Vanya Hood", -- 10
+		body="Agwu's Robe",
 		hands=Telchine.Hands, --10
-		legs=EMPY.Legs,
-		feet="Jhakri Pigaches +2",
+		legs="Gyve Trousers", -- 10
+		feet="Agwu's Pigaches",
 		neck="Sanctity Necklace",
 		waist="Refoccilation Stone",
 		left_ear="Mendi. Earring", --5
-		right_ear="Malignance Earring",
+		right_ear="Arbatel Earring +2",
 		left_ring="Kishar Ring",
 		right_ring="Metamor. Ring +1",
 		back="Solemnity Cape", --7
@@ -303,6 +305,7 @@ function get_sets()
 
 	-- Cursna Gear
 	sets.Midcast.Cursna = set_combine(sets.Midcast.Cure, {
+		body=RELIC.Body,
 		--[[ body={ name="Peda. Gown +3", augments={'Enhances "Enlightenment" effect',}},
 		legs="Acad. Pants +3",
 		feet="Gende. Galosh. +1",
@@ -313,21 +316,21 @@ function get_sets()
 
 	-- Enhancing Skill
 	sets.Midcast.Enhancing = {
-	    main="Musa",
+	    main={ name="Musa", augments={'Path: C',}},
 		sub="Enki Strap",
 		ammo="Hydrocera",
 		head=Telchine.Head,
-		body=Telchine.Body,
+		body=RELIC.Body,
 		hands=Telchine.Hands,
 		legs=Telchine.Legs,
 		feet=Telchine.Feet,
 		neck="Sanctity Necklace",
 		waist="Embla Sash",
-		left_ear="Loquac. Earring",
-		right_ear="Malignance Earring",
+		left_ear="Malignance Earring",
+		right_ear="Arbatel Earring +2",
 		left_ring="Kishar Ring",
 		right_ring="Metamor. Ring +1",
-		back="Solemnity Cape",
+		back={ name="Lugh's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','"Fast Cast"+10','Damage taken-5%',}}, 
 --[[ 		main={ name="Musa", augments={'Path: C',}},
 		sub="Enki Strap",
 		ammo="Psilomene",
@@ -355,6 +358,7 @@ function get_sets()
 
 	sets.Midcast.Regen = set_combine(sets.Midcast.Enhancing, {
 		head=EMPY.Head,
+		body=Telchine.Body,
 		--body={ name="Telchine Chas.", augments={'"Regen"+2','Enh. Mag. eff. dur. +10',}},
 		--back={ name="Bookworm's Cape", augments={'INT+1','MND+2','Helix eff. dur. +10','"Regen" potency+10',}},
 		--head="Arbatel Bonnet +3",
@@ -367,6 +371,7 @@ function get_sets()
 		head=EMPY.Head,
 		hands=EMPY.Hands,
 		legs=EMPY.Legs,
+		back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
 		--[[ ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
 		head="Acad. Mortar. +3",
 		body="Acad. Gown +3",
@@ -407,8 +412,18 @@ function get_sets()
 	}
 
 	sets.Midcast.Nuke = {
+		main={ name="Bunzi's Rod", augments={'Path: A',}},
+		sub="Ammurapi Shield",
 		head=EMPY.Head,
+		body="Jhakri Robe +2",
 		hands=EMPY.Hands,
+		legs=EMPY.Legs,
+		feet="Jhakri Pigaches +2",
+		left_ear="Malignance Earring",
+		right_ear="Arbatel Earring +2",
+		left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+		right_ring="Freke Ring",
+		back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
 		--[[ main={ name="Bunzi's Rod", augments={'Path: A',}},
 		sub="Ammurapi Shield",
 		ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
@@ -431,6 +446,19 @@ function get_sets()
 	sets.Midcast.Burst = set_combine(sets.Midcast.Nuke, {})
 
 	sets.Helix = set_combine(sets.Midcast.Nuke, {
+		ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
+		head={ name="Agwu's Cap", augments={'Path: A',}},
+		body={ name="Agwu's Robe", augments={'Path: A',}},
+		hands={ name="Agwu's Gages", augments={'Path: A',}},
+		legs={ name="Agwu's Slops", augments={'Path: A',}},
+		feet={ name="Agwu's Pigaches", augments={'Path: A',}},
+		neck={ name="Argute Stole +2", augments={'Path: A',}},
+		waist="Skrymir Cord",
+		left_ear="Malignance Earring",
+		right_ear="Arbatel Earring +2",
+		left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+		right_ring="Freke Ring",
+		back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
 		--[[ ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
 		head={ name="Agwu's Cap", augments={'Path: A',}},
 		body={ name="Agwu's Robe", augments={'Path: A',}},
@@ -448,7 +476,7 @@ function get_sets()
 
 	sets.Helix.Dark = set_combine(sets.Helix, {
         --head="Pixie Hairpin +1",
-        --left_ring="Archon Ring",
+        right_ring="Archon Ring",
     })
 
     sets.Helix.Light = set_combine(sets.Helix, {

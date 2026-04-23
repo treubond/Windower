@@ -1,0 +1,16 @@
+sets.exported = {
+    main={ name="Queller Rod", augments={'Healing magic skill +15','"Cure" potency +10%','"Cure" spellcasting time -7%',}},
+    sub="Ammurapi Shield",
+    ammo="Ghastly Tathlum",
+    head="Inyanga Tiara +1",
+    body="Ebers Bliaut +2",
+    hands={ name="Telchine Gloves", augments={'"Cure" potency +7%','Enh. Mag. eff. dur. +8',}},
+    legs="Ebers Pant. +2",
+    feet="Theo. Duckbills +2",
+    waist="Embla Sash",
+    left_ear="Ethereal Earring",
+    right_ear={ name="Ebers Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Damage taken-3%',}},
+    left_ring="Shneddick Ring",
+    right_ring="Defending Ring",
+    back="Fi Follet Cape +1",
+}

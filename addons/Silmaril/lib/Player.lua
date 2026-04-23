@@ -104,7 +104,12 @@ do
 
         if not player_data then return player_string end
 
-        local jp_spent = player_data.job_points[player_data.main_job:lower()].jp_spent
+        local main_job = player_data.main_job:lower()
+	    if player_data.job_points and main_job and player_data.job_points[main_job] then 
+		    jp_spent = player_data.job_points[main_job].jp_spent or 0
+	    else
+		    jp_spent = 0
+	    end
 
         local locked_on = false
 

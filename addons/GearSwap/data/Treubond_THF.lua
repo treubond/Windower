@@ -116,7 +116,7 @@ function get_sets()
         head={ name="Adhemar Bonnet +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
         body={ name="Adhemar Jacket +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
         hands="Asn. Armlets +2",
-        legs={ name="Samnuha Tights", augments={'STR+7','"Dbl.Atk."+2','"Triple Atk."+1',}},
+        legs="Samnuha Tights",
         feet={ name="Herculean Boots", augments={'Weapon Skill Acc.+8','"Store TP"+2','"Treasure Hunter"+2',}},
         neck="Asperity Necklace",
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
@@ -275,6 +275,7 @@ function get_sets()
 	sets.WS.MAB = set_combine( sets.WS, {
 		ammo="Ghastly Tathlum +1",
 		waist="Orpheus's Sash",
+		right_ring="Epaminondas's Ring",
 		back="Izdubar Mantle",
 --[[ 		ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
 		neck="Sanctity Necklace",
@@ -306,7 +307,7 @@ function get_sets()
 	sets.TreasureHunter = {
 		ammo="Per. Lucky Egg",
 		hands="Asn. Armlets +2",
-		feet="Skulk. Poulaines +3",
+		--feet="Skulk. Poulaines +3",
 	}
 end
 

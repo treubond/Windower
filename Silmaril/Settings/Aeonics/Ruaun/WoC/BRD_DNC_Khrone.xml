@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>3.9.5 Beta</Version>
+  <Version>4.0 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
@@ -1222,6 +1222,8 @@
         <Stymie>false</Stymie>
         <Stymie_Spell />
         <Stymie_Name />
+        <Saboteur_Spell />
+        <Saboteur_Name />
       </Red_Mage>
       <Thief>
         <Perfect_Dodge>false</Perfect_Dodge>
@@ -1353,13 +1355,13 @@
         </Ready_3>
       </Beastmaster>
       <Bard>
-        <Soul_Voice>false</Soul_Voice>
+        <Soul_Voice>true</Soul_Voice>
         <Pianissimo>false</Pianissimo>
         <Nightingale>true</Nightingale>
         <Troubadour>true</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>true</Marcato>
-        <Clarion_Call>false</Clarion_Call>
+        <Tenuto>false</Tenuto>
+        <Clarion_Call>true</Clarion_Call>
       </Bard>
       <Ranger>
         <Eagle_Eye_Shot>false</Eagle_Eye_Shot>
@@ -1510,6 +1512,7 @@
         <Winning_Streak>false</Winning_Streak>
         <Snake_Eye_Aggressive>false</Snake_Eye_Aggressive>
         <Pause_Dead>false</Pause_Dead>
+        <Coward>false</Coward>
         <Phantom_Roll_TP_Enable>false</Phantom_Roll_TP_Enable>
         <Roll_1>
           <Name />
@@ -1720,6 +1723,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -1811,6 +1815,8 @@
         <Stymie>false</Stymie>
         <Stymie_Spell />
         <Stymie_Name />
+        <Saboteur_Spell />
+        <Saboteur_Name />
       </Red_Mage>
       <Thief>
         <Perfect_Dodge>false</Perfect_Dodge>
@@ -1946,8 +1952,8 @@
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -2099,6 +2105,7 @@
         <Winning_Streak>false</Winning_Streak>
         <Snake_Eye_Aggressive>false</Snake_Eye_Aggressive>
         <Pause_Dead>false</Pause_Dead>
+        <Coward>false</Coward>
         <Phantom_Roll_TP_Enable>false</Phantom_Roll_TP_Enable>
         <Roll_1>
           <Name />
@@ -2309,6 +2316,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -2430,7 +2438,7 @@
     <Enabled>true</Enabled>
     <Dummy_Count>2</Dummy_Count>
     <Base_Count>4</Base_Count>
-    <Total_Song_Count>4</Total_Song_Count>
+    <Total_Song_Count>5</Total_Song_Count>
     <Pianissmo_Dummy>false</Pianissmo_Dummy>
     <Dummy_First>false</Dummy_First>
     <Song_1>
@@ -2462,11 +2470,11 @@
       <ID>420</ID>
     </Song_4>
     <Song_5>
-      <Name />
+      <Name>Blade Madrigal</Name>
       <Target />
-      <Buff />
+      <Buff>Madrigal</Buff>
       <Buff2 />
-      <ID>0</ID>
+      <ID>400</ID>
     </Song_5>
     <Dummy_1>
       <Name>Army's Paeon IV</Name>
@@ -2582,6 +2590,7 @@
     <NiTro_Warning_Time>15</NiTro_Warning_Time>
     <NiTro_Range>21</NiTro_Range>
     <NiTro_Players>0</NiTro_Players>
+    <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
     <On_Load />

@@ -2138,11 +2138,13 @@ do
 			if command == 'phalanx' then
 				state.PhalanxMode:cycle()
 				info('Phalanx Mode is ['..state.PhalanxMode.value..']')
+				if self_command_custom then self_command_custom(command) end
 			else
 				local mode = {}
 				mode = string.split(cmd," ",2)
 				state.PhalanxMode:set(mode[2])
 				info('Phalanx Mode is ['..state.PhalanxMode.value..']')
+				if self_command_custom then self_command_custom(command) end
 			end
 			display_box_update()
 			equip_set_command()

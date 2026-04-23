@@ -385,9 +385,9 @@ function init_gear_sets()
 
     sets.precast.WS = {
         ammo="Oshasha's Treatise",
-        head="Hashishin Kavuk +2",
+        head={ name="Nyame Helm", augments={'Path: B',}},
         body={ name="Nyame Mail", augments={'Path: B',}},
-        hands="Jhakri Cuffs +2",
+        hands={ name="Nyame Gauntlets", augments={'Path: B',}},
         legs={ name="Nyame Flanchard", augments={'Path: B',}},
         feet={ name="Nyame Sollerets", augments={'Path: B',}},
         neck={ name="Mirage Stole +1", augments={'Path: A',}},
@@ -540,10 +540,11 @@ function init_gear_sets()
     sets.midcast.Stoneskin = set_combine(sets.midcast.EnhancingDuration, {})
 
     sets.midcast.Phalanx = set_combine(sets.midcast.EnhancingDuration, {
-        hands={ name="Taeon Gloves", augments={'Phalanx +3',}},
-        legs={ name="Taeon Tights", augments={'Phalanx +3',}},
-        feet={ name="Taeon Boots", augments={'Phalanx +3',}},
-    })
+    	body={ name="Herculean Vest", augments={'Blood Pact Dmg.+7','Pet: DEX+3','Phalanx +4','Accuracy+4 Attack+4','Mag. Acc.+5 "Mag.Atk.Bns."+5',}},
+		hands={ name="Taeon Gloves", augments={'Phalanx +3',}},
+		legs={ name="Taeon Tights", augments={'Phalanx +3',}},
+		feet={ name="Taeon Boots", augments={'Phalanx +3',}},
+	})
 
     sets.midcast.Aquaveil = set_combine(sets.midcast.EnhancingDuration, {
         hands=Telchine_ENH_hands,
@@ -618,7 +619,7 @@ function init_gear_sets()
         body={ name="Adhemar Jacket +1", augments={'DEX+12','AGI+12','Accuracy+20',}}, -- 6
         hands="Malignance Gloves",
         --hands={ name="Herculean Gloves", augments={'Mag. Acc.+3 "Mag.Atk.Bns."+3','"Dual Wield"+2',}}, -- 2
-        legs="Jhakri Slops +2",
+        legs="Malignance Tights",
         feet="Malignance Boots",
         --feet={ name="Herculean Boots", augments={'Pet: "Mag.Atk.Bns."+29','"Dual Wield"+2','Magic Damage +8','Mag. Acc.+10 "Mag.Atk.Bns."+10',}}, --2
         neck={ name="Mirage Stole +1", augments={'Path: A',}},
@@ -640,7 +641,7 @@ function init_gear_sets()
 
     sets.engaged.MidAcc = set_combine(sets.engaged.LowAcc, {})
 
-    sets.engaged.HighAcc = set_combine(sets.engaged.MidAcc, {head="Aya. Zucchetto +2", })
+    sets.engaged.HighAcc = set_combine(sets.engaged.MidAcc, {--[[ head="Aya. Zucchetto +2", ]] })
 
     sets.engaged.STP = set_combine(sets.engaged, {})
 
@@ -660,7 +661,7 @@ function init_gear_sets()
         body={ name="Adhemar Jacket +1", augments={'DEX+12','AGI+12','Accuracy+20',}}, -- 6
         hands="Malignance Gloves",
         --hands={ name="Herculean Gloves", augments={'Mag. Acc.+3 "Mag.Atk.Bns."+3','"Dual Wield"+2',}}, -- 2
-        legs="Jhakri Slops +2",
+        legs="Malignance Tights",
         feet="Malignance Boots",
         --feet={ name="Herculean Boots", augments={'Pet: "Mag.Atk.Bns."+29','"Dual Wield"+2','Magic Damage +8','Mag. Acc.+10 "Mag.Atk.Bns."+10',}}, --2
         neck={ name="Mirage Stole +1", augments={'Path: A',}},
@@ -719,7 +720,7 @@ function init_gear_sets()
         head="Hashishin Kavuk +2",
         body={ name="Adhemar Jacket +1", augments={'DEX+12','AGI+12','Accuracy+20',}}, -- 6
         hands={ name="Herculean Gloves", augments={'Mag. Acc.+3 "Mag.Atk.Bns."+3','"Dual Wield"+2',}}, -- 2
-        legs="Jhakri Slops +2",
+        legs="Malignance Tights",
         feet="Hashi. Basmak +2",
         neck={ name="Mirage Stole +1", augments={'Path: A',}},
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
@@ -820,7 +821,7 @@ function init_gear_sets()
 
     sets.Almace = {--[[ main="Almace", sub="Sequence" ]]}
     sets.Naegling = {main="Naegling", sub="Thibron"}
-    sets.Maxentius = {[[ main="Maxentius", sub="Thibron" ]]}
+    sets.Maxentius = {main="Maxentius", sub="Thibron"}
     sets.Nuking = {main="Maxentius", sub="Bunzi's Rod"}
     sets.Tizona = {main={ name="Tizona", augments={'Path: A',}}, sub="Thibron"}
 

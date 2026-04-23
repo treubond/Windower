@@ -6,7 +6,7 @@ include('Mirdain-Include')
 include('Global-Binds.lua')
 
 --Set to ingame lockstyle and Macro Book/Set
-LockStylePallet = "1"
+LockStylePallet = "2"
 MacroBook = "1"
 MacroSet = "1"
 
@@ -32,7 +32,7 @@ state.OffenseMode:set('DT')
 Organizer = false
 
 --Weapons options
-state.WeaponMode:options('Idris','Black Halo','Unlocked')
+state.WeaponMode:options('Idris','Black Halo','Judgment','Unlocked')
 state.WeaponMode:set('Unlocked')
 
 --Command to Lock Style and Set the correct macros
@@ -49,21 +49,21 @@ function get_sets()
 	
 	AF.Head = "Geomancy Galero"
 	AF.Body = "Geomancy Tunic"
-	AF.Hands = "Geo. Mitaines +3"
+	AF.Hands = "Geo. Mitaines +4"
 	AF.Legs = "Geomancy Pants"
 	AF.Feet = "Geomancy Sandals"
 	
-	RELIC.Head = "Bagua Galero"
-	RELIC.Body = "Bagua Tunic"
-	RELIC.Hands = "Bagua Mitaines"
+	--RELIC.Head = "Bagua Galero"
+	--RELIC.Body = "Bagua Tunic"
+	--RELIC.Hands = "Bagua Mitaines"
 	RELIC.Legs = "Bagua Pants"
-	RELIC.Feet = "Bagua Sandals"
+	RELIC.Feet = "Bagua Sandals +4"
 	
-	EMPY.Head = "Azimuth Hood +2"
+	EMPY.Head = "Azimuth Hood +3"
 	EMPY.Body = "Azimuth Coat +2"
 	EMPY.Hands = "Azimuth Gloves +2"
-	EMPY.Legs = "Azimuth Tights +2"
-	EMPY.Feet = "Azimuth Gaiters +2"
+	EMPY.Legs = "Azimuth Tights +3"
+	EMPY.Feet = "Azimuth Gaiters +3"
 
 	Telchine = {}
 
@@ -86,6 +86,11 @@ function get_sets()
 		sub="Genmei Shield",
 	}
 
+	sets.Weapons['Judgment'] = {
+		main="Tishtrya",
+		sub="Genmei Shield",
+	}
+
 	sets.Weapons['Unlocked'] = {
 		main="Daybreak",
 		sub="Genmei Shield",
@@ -102,19 +107,19 @@ function get_sets()
 
 	-- Standard Idle set with -DT,Refresh,Regen and movement gear
 	sets.Idle = {
-		main="Maxentius",
-		sub="Ammurapi Shield",
-		range="Dunna",
-		head=EMPY.Head,
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+		head=EMPY.Head, -- 11
 		body="Jhakri Robe +2",
-		hands=EMPY.Hands,
-		legs="Jhakri Slops +1",
-		feet=EMPY.Feet,
+		hands=EMPY.Hands, -- 11
+		legs={ name="Nyame Flanchard", augments={'Path: B',}}, -- 8/8
+		feet=EMPY.Feet, -- 10
 		neck="Bagua Charm +2",
-		waist="Olympus Sash",
-		left_ring="Metamor. Ring +1",
-		right_ring="Murky Ring",
-		back="Solemnity Cape",
+		waist="Plat. Mog. Belt", -- 3
+		left_ear="Lugalbanda Earring",
+		right_ear="Alabaster Earring", -- 5
+		left_ring="Gurebu's Ring",
+		right_ring="Murky Ring", -- 10
+		back={ name="Nantosuelta's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Pet: "Regen"+10','Damage taken-5%',}}, -- 5
 --[[ 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 		head="Azimuth Hood +3", -- 11/11
 		body="Azimuth Coat +3",
@@ -140,8 +145,12 @@ function get_sets()
 	-- Sets for Idle when player has a pet
 	sets.Idle.Pet = set_combine( sets.Idle, { --2278/1482
 		head=EMPY.Head, -- 11/11
+		hands=AF.Hands,
+		feet=RELIC.Feet,
 		neck="Bagua Charm +2",
-		left_ring="Murky Ring",
+		right_ring="Murky Ring",
+		waist="Isa Belt",
+		back={ name="Nantosuelta's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Pet: "Regen"+10','Damage taken-5%',}},
 		--left_ring="Defending Ring",
 		--right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
 		--hands="Geo. Mitaines +3",
@@ -164,11 +173,19 @@ function get_sets()
 
 	sets.OffenseMode = {
 		head=EMPY.Head,
+		body={ name="Nyame Mail", augments={'Path: B',}},
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs=EMPY.Legs,
+		feet=EMPY.Feet,
+		left_ear="Brutal Earring",
+		right_ear="Alabaster Earring",
+		left_ring="Jhakri Ring",
+		right_ring="Murky Ring",
+		back={ name="Nantosuelta's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Pet: "Regen"+10','Damage taken-5%',}},
 		--[[ body={ name="Nyame Mail", augments={'Path: B',}},
 		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
-		legs={ name="Nyame Flanchard", augments={'Path: B',}}, ]]
-		feet=EMPY.Feet,
-		--[[ neck="Warder's Charm +1",
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},		
+		neck="Warder's Charm +1",
 		waist="Carrier's Sash",
 		left_ear="Crep. Earring",
 		right_ear="Telos Earring",
@@ -202,15 +219,20 @@ function get_sets()
 	sets.Precast = {}
 
 	-- Used for Magic Spells
-	sets.Precast.FastCast = {
+	sets.Precast.FastCast = { --65
 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}}, -- 3
-		head="Jhakri Coronal +2",
-		body="Jhakri Robe +2",
-		feet="Jhakri Pigaches +2",
+		head="Welkin Crown", -- 7
+		body={ name="Agwu's Robe", augments={'Path: A',}}, -- 8
+		hands={ name="Agwu's Gages", augments={'Path: A',}}, -- 6
+		legs="Geomancy Pants", -- 10
+		feet={ name="Agwu's Pigaches", augments={'Path: A',}}, -- 4
 		neck="Voltsurge Torque", -- 4
+		waist="Embla Sash", -- 5
 		right_ring="Kishar Ring", -- 4
+		left_ear="Loquac. Earring", -- 2
 		right_ear="Malignance Earring", -- 4
---[[ 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}}, -- 3
+		back="Fi Follet Cape +1", --10
+		--[[ 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}}, -- 3
 		head={ name="Merlinic Hood", augments={'"Mag.Atk.Bns."+22','"Fast Cast"+7','STR+6',}}, -- 15
 		body="Zendik Robe", -- 13
 		hands={ name="Agwu's Gages", augments={'Path: A',}}, -- 6
@@ -243,10 +265,13 @@ function get_sets()
 
 	-- Cure Set
 	sets.Midcast.Cure = {
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 		main="Daybreak", -- 30
 		sub="Sors Shield", -- 3
 		hands=Telchine.Hands, -- 10
 		feet=EMPY.Feet,
+		neck={ name="Loricate Torque +1", augments={'Path: A',}},
+		right_ring="Murky Ring",
 		back="Solemnity Cape", -- 7
 		--[[ main="Daybreak", -- 30
 		sub="Genmei Shield",
@@ -277,9 +302,10 @@ function get_sets()
 		hands=Telchine.Hands,
 		legs=Telchine.Legs,
 		feet=Telchine.Feet,
-		--neck="Loricate Torque +1",
+		neck="Loricate Torque +1",
 		waist="Embla Sash",
-		left_ring="Murky Ring",
+		right_ring="Murky Ring",
+		back={ name="Nantosuelta's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Pet: "Regen"+10','Damage taken-5%',}},
 		--[[ left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
 		right_ear="Etiolation Earring",
 		left_ring="Defending Ring",
@@ -300,10 +326,15 @@ function get_sets()
 
 	-- High MACC for landing spells
 	sets.Midcast.Enfeebling = {
+		main="Idris",
+		sub="Ammurapi Shield",
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 		sub="Ammurapi Shield",
 		hands=EMPY.Hands,
+		left_ring="Stikini Ring +1",
 		right_ring="Kishar Ring",
 		right_ear="Malignance Earring",
+		back={ name="Nantosuelta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Phys. dmg. taken-10%',}},
 		--[[ main={ name="Idris", augments={'Path: A',}},
 		sub="Ammurapi Shield",
 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
@@ -323,7 +354,7 @@ function get_sets()
 
 	-- Free Nuke
 	sets.Midcast.Nuke = {
-		main="Daybreak",
+		main="Idris",
 		sub="Ammurapi Shield",
 		ammo="Hydrocera",
 		head=EMPY.Head,
@@ -333,11 +364,11 @@ function get_sets()
 		feet=EMPY.Feet,
 		neck="Sanctity Necklace",
 		waist="Refoccilation Stone",
-		left_ear="Lugalbanda Earring",
+		left_ear="Hermetic Earring",
 		right_ear="Malignance Earring",
 		left_ring="Metamor. Ring +1",
-		right_ring="Jhakri Ring",
-		back="Solemnity Cape",
+		right_ring="Freke Ring",
+		back={ name="Nantosuelta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Phys. dmg. taken-10%',}},
 --[[ 		main={ name="Idris", augments={'Path: A',}},
 		sub="Ammurapi Shield",
 		ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
@@ -357,17 +388,19 @@ function get_sets()
 
 	-- Used for Burst Mode
 	sets.Midcast.Burst = set_combine( sets.Midcast.Nuke, {
-		head="Ea Hat",
+		head="Ea Hat", -- 6/6
+		body="Ea Houppe. +1", -- 9/9
 	})
 
 	-- Cursna Set
 	sets.Midcast.Cursna = set_combine( sets.Midcast.Cure, {
-	    left_ring="Menelaus's Ring",
-		right_ring="Haoma's Ring",
+	    --left_ring="Menelaus's Ring",
+		--right_ring="Haoma's Ring",
 	})
 
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, {
+		waist="Siegel Sash",
 		--[[ left_ring={ name="Stikini Ring +1",  bag="wardrobe1"},
 		right_ring={ name="Stikini Ring +1",  bag="wardrobe3"},
 		waist="Siegel Sash", ]]
@@ -387,8 +420,8 @@ function get_sets()
 	sets.Midcast["Erase"] = sets.Precast.FastCast
 
 	sets.Midcast.Refresh = {}
-	sets.Midcast.Aspir = {}
-	sets.Midcast.Drain = {}
+	sets.Midcast.Aspir = {left_ear="Hirudinea Earring",}
+	sets.Midcast.Drain = {left_ear="Hirudinea Earring",}
 	sets.Midcast.Regen = {}
 	sets.Midcast.Dark = set_combine(sets.Midcast.Enfeebling, {})
 	sets.Midcast.Dark.MACC = set_combine(sets.Midcast.Enfeebling.MACC, {})
@@ -398,11 +431,14 @@ function get_sets()
 
 	-- Indi Duration
 	sets.Geomancy.Indi = {
+		main="Idris",
+		sub="Genmei Shield",
 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+		hands=AF.Hands,
 		neck="Bagua Charm +2",
 		legs=RELIC.Legs, -- 21
 		feet=EMPY.Feet, -- 30
-		left_ring="Murky Ring",
+		right_ring="Murky Ring",
 		--[[ main={ name="Idris", augments={'Path: A',}},
 		sub="Genmei Shield",
 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
@@ -426,7 +462,7 @@ function get_sets()
 
 	-- Geo Potency
 	sets.Geomancy.Geo = set_combine( sets.Geomancy.Indi, {
-		--legs={ name="Nyame Flanchard", augments={'Path: B',}}, -- 8/8
+		legs={ name="Nyame Flanchard", augments={'Path: B',}}, -- 8/8
 		feet=EMPY.Feet, -- 11/11
 	})
 
@@ -434,7 +470,7 @@ function get_sets()
 
 	-- Will be used to keep max HP of Luopan when casting spells but switches when below 70% to the Idle.Pet set.
 	sets.Luopan = {
-		head=RELIC.Head,
+		--head=RELIC.Head,
 		--head={ name="Bagua Galero +3", augments={'Enhances "Primeval Zeal" effect',}},
 	}
 
@@ -443,12 +479,12 @@ function get_sets()
 	sets.JA["Collimated Fervor"] = {}
 	sets.JA["Convert"] = {}
 	sets.JA["Bolster"] = {
-	    body=RELIC.Body,
+	    --body=RELIC.Body,
 		--body={ name="Bagua Tunic +3", augments={'Enhances "Bolster" effect',}}, 
 	}
 	sets.JA["Full Circle"] = {
-		head=EMPY.Head, -- 3
-		hands=RELIC.Hands,
+		head=EMPY.Head, -- 4
+		--hands=RELIC.Hands,
 		--hands={ name="Bagua Mitaines +3", augments={'Enhances "Curative Recantation" effect',}},
 	}
 	sets.JA["Lasting Emanation"] = {}
@@ -456,7 +492,7 @@ function get_sets()
 	sets.JA["Life Cycle"] = {
 		body=AF.Body,
 		--body="Geomancy Tunic +3",
-		--back={ name="Nantosuelta's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Pet: "Regen"+10','Damage taken-5%',}},
+		back={ name="Nantosuelta's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Pet: "Regen"+10','Damage taken-5%',}},
 	}
 	sets.JA["Blaze of Glory"] = {}
 	sets.JA["Dematerialzie"] = {}
@@ -474,6 +510,12 @@ function get_sets()
 
 	-- Base WS set
 	sets.WS = {
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+		head={ name="Nyame Helm", augments={'Path: B',}},
+		body={ name="Nyame Mail", augments={'Path: B',}},
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
 	    --[[ range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},

@@ -31,8 +31,8 @@ state.OffenseMode:options('TP','PDL','ACC','DT','PDT','MEVA','CRIT')
 state.OffenseMode:set('DT')
 
 --Weapons options
-state.WeaponMode:options('Savage Blade','Lycurgos','Unlocked')--'Chango','Shining One','Savage Blade','Decimation', 'Aeolian Edge', 'Ukonvasara','Unlocked')
-state.WeaponMode:set('Unlocked')
+state.WeaponMode:options('Savage Blade','Lycurgos','Club','Unlocked')--'Chango','Shining One','Savage Blade','Decimation', 'Aeolian Edge', 'Ukonvasara','Unlocked')
+state.WeaponMode:set('Savage Blade')
 
 -- Initialize Player
 jobsetup (LockStylePallet,MacroBook,MacroSet)
@@ -42,13 +42,16 @@ function get_sets()
 	-- Weapon setup
 	sets.Weapons = {}
 
-	sets.Weapons['Chango'] = {
+	--[[ sets.Weapons['Chango'] = {
 		main={ name="Chango", augments={'Path: A',}},
 		sub="Utu Grip",
-	}
+	} ]]
 	sets.Weapons['Lycurgos'] = {
 		main="Lycurgos",
 		sub="Utu Grip",
+	}
+	sets.Weapons['Club'] = {
+		main="Loxotic Mace +1",
 	}
 	sets.Weapons['Shining One'] = {
 		main="Shining One",
@@ -58,7 +61,7 @@ function get_sets()
 		main="Naegling",
 		sub="Zantetsuken",
 	}
-	sets.Weapons['Decimation'] = {
+	--[[ sets.Weapons['Decimation'] = {
 		main="Dolichenus",
 		sub={ name="Digirbalag", augments={'"Dbl.Atk."+4','Accuracy+11','Attack+8',}},
 	}
@@ -69,7 +72,7 @@ function get_sets()
 	sets.Weapons['Ukonvasara'] = {
 		main={ name="Chango", augments={'Path: A',}},
 		sub="Utu Grip",
-	}
+	} ]]
 	-- This stops GS from chaning weapons (Abyssea Proc etc)
 	sets.Weapons['Unlocked'] ={
 
@@ -82,17 +85,20 @@ function get_sets()
 	-- Base set for when the player is not engaged or casting.  Other sets build off this set
 	sets.Idle = {
 		--ammo="Staunch Tathlum +1",
+		ammo="Crepuscular Pebble",
 		head="Sakpata's Helm",
 		body="Sakpata's Plate",
 		hands="Sakpata's Gauntlets",
 		legs="Sakpata's Cuisses",
 		feet="Sakpata's Leggings",
-		neck="Sanctity Necklace",
+		neck="Bathy Choker +1",
+		waist="Plat. Mog. Belt",
 		--neck={ name="Loricate Torque +1", augments={'Path: A',}},
 		--waist="Carrier's Sash",
 		left_ear="Eabani Earring",
 		--right_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
-		left_ring="Flamma Ring",
+		left_ring="Murky Ring",
+		right_ring="Chirich Ring +1",
 		--left_ring={ name="Moonlight Ring", bag="wardrobe1", priority=2},
 		--right_ring={ name="Moonlight Ring", bag="wardrobe2", priority=3},
 		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Damage taken-5%',}},
@@ -167,7 +173,7 @@ function get_sets()
 	})
 
 	sets.OffenseMode.PDL = set_combine( sets.OffenseMode, {
-		--ammo="Crepuscular Pebble",
+		ammo="Crepuscular Pebble",
 		right_ring="Sroda Ring",
 	})
 
@@ -184,13 +190,14 @@ function get_sets()
 		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
 		legs={ name="Sakpata's Cuisses", augments={'Path: A',}},
 		feet={ name="Sakpata's Leggings", augments={'Path: A',}},
-		neck={ name="Warder's Charm +1", augments={'Path: A',}},
+		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Damage taken-5%',}},
+		--[[ neck={ name="Warder's Charm +1", augments={'Path: A',}},
 		waist="Carrier's Sash",
 		left_ear={ name="Schere Earring", augments={'Path: A',}},
 		right_ear="Boii Earring +1",
 		left_ring="Moonlight Ring",
-		right_ring="Lehko's Ring",
-		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Damage taken-5%',}},
+		right_ring="Lehko's Ring", 
+		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Damage taken-5%',}}, ]]
 	}
 
 	--These base set are used when an aftermath is active and player is enaged and correct weapon type set (Augments the current OffenseMode)
@@ -225,7 +232,7 @@ function get_sets()
 
 	-- Used for Magic Spells
 	sets.Precast.FastCast = {
-		ammo="Sapience Orb", --2
+		--[[ ammo="Sapience Orb", --2
 		head="Sakpata's Helm", --8
 		body="Sacro Breastplate", --10
 		hands={ name="Leyline Gloves", augments={'Accuracy+15','Mag. Acc.+15','"Mag.Atk.Bns."+15','"Fast Cast"+3',}}, --8
@@ -233,14 +240,14 @@ function get_sets()
 		left_ear="Etiolation Earring", --1
 		right_ear="Loquac. Earring", -- 3
 		left_ring="Prolix Ring", -- 2
-		right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}, priority=1},
+		right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}, priority=1}, ]]
 	} --44%
 
 	-- For instant casts (Like Raises/Reraise)
 	sets.Precast.QuickMagic = {}
 
 	sets.Precast.Enmity = {
-		ammo="Sapience Orb", -- 2
+		--[[ ammo="Sapience Orb", -- 2
 		head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
 		body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --20
 		hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
@@ -250,7 +257,7 @@ function get_sets()
 		left_ear="Cryptic Earring", --4
 		right_ear="Trux Earring", --5
 		left_ring="Petrov Ring", --4
-		right_ring="Eihwaz Ring", --5
+		right_ring="Eihwaz Ring", --5 ]]
 	} --91
 
 	sets.Precast['Utsusemi: Ichi'] = {}
@@ -267,11 +274,11 @@ function get_sets()
 
 	--This set is used as base as is overwrote by specific gear changes (Spell Interruption Rate Down)
 	sets.Midcast.SIRD = {
-	    ammo="Staunch Tathlum +1", --11
+	    --[[ ammo="Staunch Tathlum +1", --11
 		--feet={ name="Odyssean Greaves", augments={'Attack+1','"Fast Cast"+6',}}, --20
 		neck="Moonlight Necklace", --15
 		left_ear="Magnetic Earring", --8
-		waist="Audumbla Sash", --10
+		waist="Audumbla Sash", --10 ]]
 	}
 
 	-- Enhancing
@@ -329,18 +336,18 @@ function get_sets()
 	--Default WS set base
 	sets.WS = {
 		ammo="Knobkierrie",
-		head={ name="Sakpata's Helm", augments={'Path: A',}},
-		body={ name="Sakpata's Plate", augments={'Path: A',}},
-		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
-		legs={ name="Sakpata's Cuisses", augments={'Path: A',}},
-		feet={ name="Sakpata's Leggings", augments={'Path: A',}},
+		head={ name="Nyame Helm", augments={'Path: B',}},
+		body={ name="Nyame Mail", augments={'Path: B',}},
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
 		neck="Rep. Plat. Medal",
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
-		left_ear="Ishvara Earring",
-		right_ear={ name="Boii Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+8','Mag. Acc.+8',}},
+		left_ear="Thrud Earring",
+		right_ear="Ishvara Earring",
 		left_ring="Cornelia's Ring",
 		right_ring="Sroda Ring",
-		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +1%','Damage taken-5%',}},
+		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},
 		--[[ ammo="Knobkierrie",
 		head={ name="Agoge Mask +3", augments={'Enhances "Savagery" effect',}},
 		body="Pumm. Lorica +3",

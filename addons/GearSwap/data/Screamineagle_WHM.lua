@@ -6,7 +6,7 @@ include('Mirdain-Include')
 include('Global-Binds.lua')
 
 --Set to ingame lockstyle and Macro Book/Set
-LockStylePallet = "2"
+LockStylePallet = "19"
 MacroBook = "1"
 MacroSet = "2"
 
@@ -50,7 +50,8 @@ function get_sets()
 	--INYANGA.Legs = ""
 	INYANGA.Feet = "Inyan. Crackows +2"
 
-	AF.Body = "Theo. Bliaut +3"
+	AF.Body = "Theo. Bliaut +4"
+	AF.Legs = "Theo. Pantaloons"
 
 	EMPY.Head = "Ebers Cap +2"
 	--EMPY.Body = ""
@@ -88,7 +89,7 @@ function get_sets()
 	}
 
 	sets.Weapons.Shield = {
-		--sub="Genmei Shield",
+		sub="Genmei Shield",
 	}
 
 	sets.Weapons.Sleep ={
@@ -99,19 +100,19 @@ function get_sets()
 	sets.Idle = {
 		main="Daybreak",
 		sub="Ammurapi Shield",
-		ammo="Hydrocera",
-		head=EMPY.Head,
+		ammo="Staunch Tathlum +1", --  3/3
+		head={ name="Nyame Helm", augments={'Path: B',}}, -- 7/7
 		body=AF.Body,
-		hands=INYANGA.Hands,
-		legs=EMPY.Legs,
-		feet="Regal Pumps +1",
+		hands="Bunzi's Gloves", -- 8/8
+		legs=EMPY.Legs, -- 12/12
+		feet={ name="Nyame Sollerets", augments={'Path: B',}}, -- 7/7
 		neck="Sanctity Necklace",
-		waist="Acuity Belt +1",
+		waist="Null Belt",
 		left_ear="Malignance Earring",
-		right_ear="Ebers Earring +1",
+		right_ear="Ebers Earring +1", -- 3/3
 		left_ring={name="Stikini Ring +1", bag="wardrobe1"},
-		right_ring="Shneddick Ring",
-		back="Fi Follet Cape +1",
+		right_ring={ name="Stikini Ring +1", bag="wardrobe3"},
+		back="Solemnity Cape", -- 4/4
 		--[[ main="Daybreak",
 		ammo="Staunch Tathlum +1", --  3/3
 		head="Bunzi's Hat", -- 7/7
@@ -306,10 +307,10 @@ function get_sets()
 		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Haste+10','Damage taken-5%',}}, ]]
     }
 	-- For AoE cure
-	sets.Midcast.Curaga = set_combine(sets.Midcast.Cure, {--[[ body="Theo. Bliaut +3", ]]})
+	sets.Midcast.Curaga = set_combine(sets.Midcast.Cure, {body=AF.Body,})
 
 	-- For Cura - foucs on DT
-	sets.Midcast.Cura = set_combine(sets.Midcast.Cure, {--[[ body="Theo. Bliaut +3", ]]})
+	sets.Midcast.Cura = set_combine(sets.Midcast.Cure, {body=AF.Body,})
 
 	-- Enhancing Skill
 
@@ -385,7 +386,7 @@ function get_sets()
 		sub="Ammurapi Shield",
 		ammo="Hydrocera",
 		head=EMPY.Head,
-		body=INYANGA.Body,
+		body=AF.Body,
 		hands=INYANGA.Hands,
 		legs=EMPY.Legs,
 		feet=INYANGA.Feet,
@@ -415,6 +416,7 @@ function get_sets()
 
 	sets.Midcast["Cursna"] = {
 		main="Yagrush",
+		legs=AF.Legs,
 		feet="Vanya Clogs",
 		right_ear="Ebers Earring +1",
 		--[[ main="Yagrush",
@@ -436,6 +438,7 @@ function get_sets()
 
 	sets.Midcast["Erase"] = set_combine(sets.Midcast, {
 		main="Yagrush",
+		neck="Clr. Torque +1",
 		-- neck={ name="Clr. Torque +2", augments={'Path: A',}}, 
 	})
 

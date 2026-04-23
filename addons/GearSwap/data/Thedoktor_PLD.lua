@@ -3,6 +3,7 @@
 
 -- Load and initialize the include file.
 include('Mirdain-Include')
+include('Global-Binds.lua')
 
 -- Use "gs c food" to use the specified food item 
 Food = "Miso Ramen"
@@ -18,7 +19,7 @@ Buff_Delay = 2 -- Used this to slow down auto buffing
 Tank_Delay = 1 -- delays between tanking actions (only used when auto-buffing enabled and target locked on)
 
 --Modes for specific to Paladin.  These are defined below in "Weapons".
-state.WeaponMode:options('Burtgang','Naegling','Club','Shining One')
+state.WeaponMode:options('Burtgang','Savage Blade','Club','Shining One')
 state.WeaponMode:set('Burtgang')
 
 -- Function used to change pallets based off sub job and modes
@@ -97,10 +98,10 @@ function get_sets()
 	sets.Weapons = {}
 
 	sets.Weapons['Burtgang'] = {
-		main={ name="Burtgang", augments={'Path: A',}},
+		main="Burtgang",
 	}
 
-	sets.Weapons['Naegling'] = {
+	sets.Weapons['Savage Blade'] = {
 		main="Naegling",
 	}
 
@@ -114,10 +115,23 @@ function get_sets()
 	}
 
 	--Default Shield
-	sets.Weapons.Shield = {}
+	sets.Weapons.Shield = {--[[ sub="Aegis", ]]}
 
 	-- Standard Idle set
 	sets.Idle = {
+		ammo="Staunch Tathlum +1", -- 3
+		head="Chev. Armet +2", -- 10
+		body={ name="Sakpata's Plate", augments={'Path: A',}}, -- 10
+		hands="Chev. Gauntlets +2", -- 10
+		legs="Chev. Cuisses +2", -- 12
+		feet="Chev. Sabatons +2",
+		neck="Loricate Torque +1", -- 6
+		waist="Null Belt",
+		left_ear="Alabaster Earring", -- 5
+		right_ear={ name="Chev. Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+7','Mag. Acc.+7',}},
+		left_ring={ name="Moonlight Ring", bag="wardrobe1", priority=2}, -- 5
+		right_ring={ name="Moonlight Ring", bag="wardrobe2", priority=3}, -- 5
+		back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Enmity+10','Mag. Evasion+15',}},
 		--[[ ammo="Homiliary",
 		head="Sakpata's Helm", -- 7
 		body={ name="Sakpata's Plate", augments={'Path: A',}}, -- 10
@@ -134,21 +148,25 @@ function get_sets()
 	}
 
 	sets.Idle.TP = set_combine( sets.Idle, {
+		sub="Blurred Shield +1",
 		--sub="Duban",
 	})
 
 	sets.Idle.DT = set_combine( sets.Idle, {
+		sub="Aegis",
 		--[[ sub="Aegis",
 		ammo="Staunch Tathlum +1", ]]
 	})
 
 	sets.Idle.PDT = set_combine( sets.Idle, {
+		sub="Duban",
 		--[[ sub="Ochain",
 	    waist="Flume Belt +1",
 		right_ear="Ethereal Earring", ]]
 	})
 
 	sets.Idle.MEVA = set_combine( sets.Idle, {
+		sub="Aegis",
 		--[[ sub="Aegis",
 		ammo="Staunch Tathlum +1",
 		neck="Warder's Charm +1",
@@ -157,6 +175,7 @@ function get_sets()
 	})
 
 	sets.MEVA = set_combine( sets.Idle.MEVA, {
+		sub="Aegis",
 		--[[ sub="Aegis",
 		ammo="Staunch Tathlum +1",
 		neck="Warder's Charm +1",
@@ -169,6 +188,7 @@ function get_sets()
 	})
 
 	sets.Movement = {
+		left_ring="Shneddick Ring",
 		--[[ ammo="Staunch Tathlum +1",
 		legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}, priority=1},
 		right_ear="Chev. Earring +1", ]]
@@ -176,6 +196,7 @@ function get_sets()
 
 	-- Set to be used if you get cursna casted on you
 	sets.Cursna_Received = {
+		neck="Nicander's Necklace",
 	    --[[ neck="Nicander's Necklace",
 	    left_ring={ name="Eshmun's Ring", bag="wardrobe1", priority=2},
 		right_ring={ name="Eshmun's Ring", bag="wardrobe2", priority=1},
@@ -183,6 +204,19 @@ function get_sets()
 	}
 
 	sets.OffenseMode = set_combine( sets.Idle, {
+		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
+		head="Hjarrandi Helm",
+		body="Sakpata's Plate",
+		hands="Sakpata's Gauntlets",
+		legs="Sakpata's Cuisses",
+		feet="Sakpata's Leggings",
+		neck={ name="Vim Torque +1", augments={'Path: A',}},
+		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+		left_ear="Alabaster Earring",
+		right_ear={ name="Chev. Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+7','Mag. Acc.+7',}},
+		left_ring={ name="Moonlight Ring", bag="wardrobe1", priority=2},
+		right_ring={ name="Moonlight Ring", bag="wardrobe2", priority=3},
+		back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Enmity+10','Mag. Evasion+15',}},
 		--[[ ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head="Hjarrandi Helm",
 		body="Dagon Breast.",
@@ -200,7 +234,9 @@ function get_sets()
 
 	--Base TP set to build off
 	sets.OffenseMode.TP = set_combine( sets.OffenseMode, {
-
+		sub="Blurred Shield +1",
+		--sub="Duban",
+		back="Null Shawl",
 	})
 
 	--This set is used when OffenseMode is ACC and Enaged (Augments the TP base set)
@@ -210,6 +246,7 @@ function get_sets()
 
 	--This set is used when OffenseMode is DT and Enaged (Augments the TP base set)
 	sets.OffenseMode.DT = set_combine( sets.OffenseMode, {
+		head="Chev. Armet +2",
 		--[[ body={ name="Sakpata's Plate", augments={'Path: A',}},
 		neck={ name="Unmoving Collar +1", augments={'Path: A',}},
 		right_ear={ name="Odnowa Earring +1", augments={'Path: A',}}, ]]
@@ -217,12 +254,14 @@ function get_sets()
 
 	--This set is used when OffenseMode is PDT and Enaged (Augments the TP base set)
 	sets.OffenseMode.PDT = set_combine( sets.Idle.PDT, {
+		sub="Duban",
 		--[[ waist="Flume Belt +1",
 		left_ear="Ethereal Earring", ]]
 	})
 
 	--This set is used when OffenseMode is MEVA and Enaged (Augments the TP base set)
 	sets.OffenseMode.MEVA = set_combine( sets.Idle.MEVA, {
+		back="Null Shawl",
 		--[[ left_ear="Telos Earring",
 		right_ear="Chev. Earring +1",
 		left_ring="Lehko's Ring",
@@ -235,19 +274,20 @@ function get_sets()
 	})
 
 	sets.Enmity = { -- Goal is 200 total -Crusade is 30 and Burtang is 23
-		ammo="Staunch Tathlum +1",
-		head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-		body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-		hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-		legs={ name="Souv. Diechlings +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-		feet={ name="Souveran Schuhs +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
-		neck="Moonlight Necklace",
-		waist="Plat. Mog. Belt",
-		left_ear="Friomisi Earring",
+		ammo="Sapience Orb", -- 2
+		head={ name="Loess Barbuta +1", augments={'Path: A',}}, -- 24
+		body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, -- 20
+		hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, -- 9
+		legs={ name="Souv. Diechlings +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, -- 9
+		feet="Chev. Sabatons +2", -- 13
+		neck="Moonlight Necklace", -- 15
+		waist="Creed Baudrier", -- 5
+		left_ear="Friomisi Earring", -- 2
 		right_ear="Eabani Earring",
-		left_ring="Eihwaz Ring",
-		right_ring="Murky Ring",
-		back="Null Shawl",
+		left_ring="Apeile Ring +1", -- 9
+		right_ring="Apeile Ring", -- 9
+		back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Enmity+10','Mag. Evasion+15',}}, -- 10
+		-- 127 in gear, with Burt 150, with Crusade 180
 		--[[ ammo="Sapience Orb", -- 2
 		head={ name="Loess Barbuta +1", augments={'Path: A',}}, -- 24
 		body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}, priority=1}, -- 20
@@ -267,6 +307,10 @@ function get_sets()
 
 	-- Used for Magic Spells
 	sets.Precast.FastCast = { -- 61 FC with 3029/890
+		ammo="Sapience Orb", -- 2
+		hands={ name="Leyline Gloves", augments={'Accuracy+12','Mag. Acc.+14','"Mag.Atk.Bns."+15','"Fast Cast"+2',}}, -- 7
+		neck="Voltsurge Torque", -- 4
+		right_ring="Kishar Ring", -- 4
 		--[[ ammo="Sapience Orb", -- 2
 		head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}}, -- 14
 		body="Rev. Surcoat +3", -- 10
@@ -288,6 +332,8 @@ function get_sets()
 	}
 	-- Augments the base Fast Cast set when a cure or raise is used.
 	sets.Precast.QuickMagic = {}
+	-- Augments the base Fast Cast set when a cure or raise is used.
+	sets.Precast.BlueMagic = set_combine( sets.Precast.FastCast,{})
 
 	--Base set for midcast - if not defined will notify and use your idle set for surviability
 	sets.Midcast = set_combine( sets.Idle, {
@@ -296,6 +342,12 @@ function get_sets()
 
 	--This set is used in conjuction with set_combine
 	sets.Midcast.SIRD = {
+		ammo="Staunch Tathlum +1", -- 11
+		head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, -- 20
+		legs="Founder's Hose", -- 30
+		neck="Moonlight Necklace", -- 15
+		waist="Audumbla Sash", -- 10
+		back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Cure" potency +10%','Spell interruption rate down-10%',}}, -- 10
 		--[[ ammo="Staunch Tathlum +1", -- 11
 		head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, -- 20
 		legs={ name="Founder's Hose", augments={'MND+8','Mag. Acc.+14','Attack+13','Breath dmg. taken -3%',}}, -- 30
@@ -306,6 +358,14 @@ function get_sets()
 
 	-- Cure Set (special SIRD set)
 	sets.Midcast.Cure = {
+		ammo="Staunch Tathlum +1", -- 11 SIRD / 3 DT
+		body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}, priority=1}, -- 11 Cure
+		legs="Founder's Hose", -- 30 SIRD
+		neck="Moonlight Necklace", -- 15 SIRD
+		right_ear="Chev. Earring", -- 10 Cure
+		left_ring={ name="Moonlight Ring", bag="wardrobe1", priority=1}, -- 5 DT
+		right_ring="Murky Ring", -- 3 SIRD / 10 DT
+		back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Cure" potency +10%','Spell interruption rate down-10%',}}, -- 10 SIRD / 10 Cure
 		--[[ ammo="Staunch Tathlum +1", -- 11 SIRD / 3 DT
 		head={ name="Sakpata's Helm", augments={'Path: A',}}, -- 7 DT / 5 Cure
 		body={ name="Sakpata's Plate", augments={'Path: A',}},
@@ -345,17 +405,25 @@ function get_sets()
 	-- High MACC for landing spells
 	sets.Midcast.Enfeebling = {}
 
+	-- Blue Magic
+	sets.Midcast.BlueMagic = set_combine( sets.SIRD, sets.Enmity )
+
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = {
 		waist="Siegel Sash",
 	}
 
 	sets.Midcast["Phalanx"] = set_combine( sets.Idle, sets.Midcast.SIRD, {
+		head="Odyssean Helm", -- 2
+		hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, -- 5
+		legs="Sakpata's Cuisses", -- 5
+		feet={ name="Souveran Schuhs +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}, priority=4}, -- 5
 		--[[ hands="Regal Gauntlets",
 		legs="Sakpata's Cuisses",
 		feet={ name="Souveran Schuhs +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}, priority=4}, -- 5 ]]
 	})
 
+	sets.Phalanx = sets.Midcast["Phalanx"]
 
 	sets.Midcast["Reprisal"] = { -- Block rate is based off HP
 		--[[ ammo="Staunch Tathlum +1",
@@ -383,7 +451,7 @@ function get_sets()
 
 	sets.JA = {}
 	sets.JA["Invincible"] = set_combine( sets.Enmity, { --[[ legs={ name="Cab. Breeches +3", augments={'Enhances "Invincible" effect',}} ]] })
-	sets.JA["Shield Bash"] = set_combine( sets.Enmity, { --[[ hands={ name="Cab. Gauntlets +3", augments={'Enhances "Chivalry" effect',}} ]] })
+	sets.JA["Shield Bash"] = set_combine( sets.Enmity, { hands={ name="Cab. Gauntlets +4", augments={'Enhances "Chivalry" effect',}} })
 	sets.JA["Holy Circle"] = set_combine( sets.Enmity, { })
 	sets.JA["Sentinel"] = set_combine( sets.Enmity, { --[[ feet={ name="Cab. Leggings +3", augments={'Enhances "Guardian" effect',}} ]] })
 	sets.JA["Cover"] = set_combine( sets.Enmity, { }) -- Need AF head
@@ -395,7 +463,7 @@ function get_sets()
 	sets.JA["Intervene"] = set_combine( sets.Enmity, { })
 	sets.JA["Iron Will"] = set_combine( sets.Enmity, { --[[ head={ name="Cab. Coronet +3", augments={'Enhances "Iron Will" effect',}} ]] })
 	sets.JA["Fealty"] = set_combine( sets.Enmity, { --[[ body={ name="Cab. Surcoat +3", augments={'Enhances "Fealty" effect',}} ]] })
-	sets.JA["Chivalry"] = set_combine( sets.Enmity, { --[[ hands={ name="Cab. Gauntlets +3", augments={'Enhances "Chivalry" effect',}} ]] })
+	sets.JA["Chivalry"] = set_combine( sets.Enmity, { hands={ name="Cab. Gauntlets +4", augments={'Enhances "Chivalry" effect',}} })
 	sets.JA["Majesty"] = set_combine( sets.Enmity, { })
 	sets.JA["Berserk"] = set_combine( sets.Enmity, { })
 	sets.JA["Defender"] = set_combine( sets.Enmity, { })
@@ -403,6 +471,17 @@ function get_sets()
 
 	--Default WS set base
 	sets.WS = {
+		head={ name="Nyame Helm", augments={'Path: B',}},
+		body={ name="Nyame Mail", augments={'Path: B',}},
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
+		neck="Fotia Gorget",
+		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+		left_ear="Ishvara Earring",
+		left_ring="Epaminondas's Ring",
+		right_ring="Cornelia's Ring",
+		back={ name="Rudianos's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},
 		--[[ ammo="Oshasha's Treatise",
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},
@@ -442,9 +521,9 @@ function get_sets()
 	sets.Custom = {}
 
 	sets.TreasureHunter = {
-		ammo="Per. Lucky Egg",
+		--[[ ammo="Per. Lucky Egg",
 		body="Volte Jupon",
-		waist="Chaac Belt",
+		waist="Chaac Belt", ]]
 	}
 
 end

@@ -120,6 +120,7 @@ alias off send @all sm off
 alias ringwarp exec ringwarp
 alias reisenwarp exec reisenwarp
 alias gswarp send @all gs c warp
+alias gsholla send @all gs c holla
 alias seal send @all /item "abdhaljs seal" <me>
 alias kitty send @all byakko
 alias lizard send @all raptor

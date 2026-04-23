@@ -27,7 +27,7 @@ state.OffenseMode:set('TP')
 
 --Modes for specific to Corsair
 state.WeaponMode:options('Fomalhaut','Death Penalty', 'Savage Blade', 'Aeolian Edge', 'Evisceration')
-state.WeaponMode:set('Death Penalty')
+state.WeaponMode:set('Savage Blade')
 
 --Enable JobMode for UI.
 UI_Name = 'TP Mode'
@@ -180,7 +180,7 @@ function get_sets()
         right_ear="Crep. Earring",
         left_ring="Lehko's Ring",
         right_ring="Chirich Ring +1",
-        back="Solemnity Cape",
+        back="Null Shawl",
 		--[[ ammo = Ammo.Bullet.RA,
 		head="Malignance Chapeau",
 		body="Malignance Tabard",
@@ -473,7 +473,7 @@ function get_sets()
 
 	-- Melee Base set
 	sets.WS = {
-		ammo=gear.WSbullet,
+		ammo=Ammo.Bullet.WS,
         head={ name="Nyame Helm", augments={'Path: B',}},
         body={ name="Nyame Mail", augments={'Path: B',}},
         hands="Nyame Gauntlets",
@@ -485,7 +485,7 @@ function get_sets()
         right_ear="Cessance Earring",
         left_ring="Regal Ring",
         right_ring="Sroda Ring",
-        back="Solemnity Cape",
+        back="Null Shawl",
 		--[[ ammo=Ammo.Bullet.WS,
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},
