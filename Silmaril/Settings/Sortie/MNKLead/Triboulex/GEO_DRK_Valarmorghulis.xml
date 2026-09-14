@@ -19,7 +19,7 @@
         <Name>Treubond</Name>
         <Enabled>true</Enabled>
         <Auto_Distance>false</Auto_Distance>
-        <Engage>false</Engage>
+        <Engage>true</Engage>
         <Disengage>false</Disengage>
         <Run>true</Run>
         <Allow_Interruptions>false</Allow_Interruptions>
