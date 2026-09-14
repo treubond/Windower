@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.3 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Fighting</string>
@@ -16,7 +16,6 @@
       <string>Enhancing (Low Priority)</string>
       <string>Enfeebling (Low Priority)</string>
       <string>Enhancing (High Priority)</string>
-      <string>Divine Waltz</string>
       <string>Food Use</string>
     </Priority_Rank>
   </Priority>
@@ -590,7 +589,7 @@
         <Over_Cure>0</Over_Cure>
       </Curing_Waltz>
       <Divine_Waltz>
-        <Enabled>true</Enabled>
+        <Enabled>false</Enabled>
         <Divine_Waltz_I>60</Divine_Waltz_I>
         <Divine_Waltz_I_Enabled>true</Divine_Waltz_I_Enabled>
         <Divine_Waltz_II>256</Divine_Waltz_II>
@@ -1155,8 +1154,8 @@
       <Blink>false</Blink>
       <Klimaform>false</Klimaform>
       <Aquaveil>true</Aquaveil>
-      <Temper>false</Temper>
-      <Stoneskin>true</Stoneskin>
+      <Temper>true</Temper>
+      <Stoneskin>false</Stoneskin>
       <Auspice>false</Auspice>
       <Reprisal>false</Reprisal>
       <STR>false</STR>
@@ -1164,7 +1163,7 @@
       <VIT>false</VIT>
       <AGI>false</AGI>
       <INT>false</INT>
-      <MND>false</MND>
+      <MND>true</MND>
       <CHR>false</CHR>
       <Spike_Blaze>false</Spike_Blaze>
       <Spike_Ice>false</Spike_Ice>
@@ -1186,7 +1185,7 @@
       <Bar_Baramnesia>false</Bar_Baramnesia>
       <Bar_Petrify>false</Bar_Petrify>
       <Bar_Virus>false</Bar_Virus>
-      <En_Fire>false</En_Fire>
+      <En_Fire>true</En_Fire>
       <En_Blizzard>false</En_Blizzard>
       <En_Aero>false</En_Aero>
       <En_Stone>false</En_Stone>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.3 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Trigger #1</string>
@@ -1662,7 +1662,7 @@
         <Warding_Circle>false</Warding_Circle>
         <Third_Eye>true</Third_Eye>
         <Third_Eye_HPP>47</Third_Eye_HPP>
-        <Hasso>true</Hasso>
+        <Hasso>false</Hasso>
         <Meditate>true</Meditate>
         <Meditate_Engaged_Only>false</Meditate_Engaged_Only>
         <Meditate_TP>600</Meditate_TP>
@@ -2267,7 +2267,7 @@ gs c OffenseMode DT;</On_Load>
       <Enabled>true</Enabled>
       <Actor_Type>Enemy</Actor_Type>
       <Actor>Botulus</Actor>
-      <Actor_All>false</Actor_All>
+      <Actor_All>true</Actor_All>
       <Category>Abilities</Category>
       <Type>Enemy TP</Type>
       <Action>Any TP Move</Action>
@@ -2291,12 +2291,12 @@ gs c OffenseMode DT;</On_Load>
       <Response_Category>Weaponskill</Response_Category>
       <Response_Type>Sword</Response_Type>
       <Response_Action>Flat Blade</Response_Action>
-      <Response_Target_Type>Enemy</Response_Target_Type>
-      <Response_Target>Botulus</Response_Target>
+      <Response_Target_Type>Actor</Response_Target_Type>
+      <Response_Target>*</Response_Target>
       <Delay>0</Delay>
       <Time_Out>5</Time_Out>
       <Reset_Enable>true</Reset_Enable>
-      <Reset>10</Reset>
+      <Reset>5</Reset>
       <Enable_Lock_On>false</Enable_Lock_On>
       <Enable_Engaged>false</Enable_Engaged>
       <Enable_HP>false</Enable_HP>
@@ -2348,9 +2348,9 @@ gs c OffenseMode DT;</On_Load>
         </Position>
       </Combat>
       <Start_Type>Default</Start_Type>
-      <Warning_Enable_Start>false</Warning_Enable_Start>
-      <Warning_Message_Start />
-      <Warning_Type_Start />
+      <Warning_Enable_Start>true</Warning_Enable_Start>
+      <Warning_Message_Start>Flat Blade</Warning_Message_Start>
+      <Warning_Type_Start>Party</Warning_Type_Start>
       <Warning_Name_Start />
       <Warning_Enable_End>false</Warning_Enable_End>
       <Warning_Message_End />

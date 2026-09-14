@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Follow</string>
@@ -2448,7 +2448,8 @@
     <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
-    <On_Load />
+    <On_Load>gs c WeaponMode Unlocked;
+gs c OffenseMode DT;</On_Load>
     <On_Unload />
     <On_Start />
     <On_Stop />

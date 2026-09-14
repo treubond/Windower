@@ -78,7 +78,7 @@ function get_sets()
 	-- Base set for when the player is not engaged or casting.  Other sets build off this set
 	sets.Idle = {
 		ammo="Staunch Tathlum +1",
-		head="Sakpata's Helm",
+		head="Null Masque",
 		body="Sakpata's Plate",
 		hands="Sakpata's Gauntlets",
 		legs="Sakpata's Cuisses",
@@ -316,7 +316,8 @@ function get_sets()
 		neck={ name="War. Beads +2", augments={'Path: A',}},
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		left_ear="Thrud Earring",
-		right_ear="Boii Earring +1",
+		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
+		--right_ear="Boii Earring +1",
 		left_ring="Karieyh Ring +1",
 		right_ring="Regal Ring",
 		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}
@@ -337,7 +338,8 @@ function get_sets()
 		neck={ name="War. Beads +2", augments={'Path: A',}},
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		left_ear={ name="Schere Earring", augments={'Path: A',}},
-		right_ear="Boii Earring +1",
+		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
+		--right_ear="Boii Earring +1",
 		left_ring="Niqmaddu Ring",
 		right_ring="Lehko's Ring",
 		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},

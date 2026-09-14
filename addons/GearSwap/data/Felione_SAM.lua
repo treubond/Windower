@@ -73,7 +73,7 @@ function get_sets()
 	-- Standard Idle set with -DT, Refresh and Regen gear
 	sets.Idle = {
         ammo={ name="Coiste Bodhar", augments={'Path: A',}},
-        head={ name="Nyame Helm", augments={'Path: B',}},
+        head="Null Masque",
         body={ name="Nyame Mail", augments={'Path: B',}},
         hands={ name="Nyame Gauntlets", augments={'Path: B',}},
         legs={ name="Nyame Flanchard", augments={'Path: B',}},
@@ -152,7 +152,7 @@ function get_sets()
         feet="Ryuo Sune-Ate +1",
         neck="Moonlight Nodowa",
         waist="Ioskeha Belt +1",
-        left_ear="Brutal Earring",
+        left_ear="Dedition Earring",
         right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+8','Mag. Acc.+8',}},
         left_ring="Niqmaddu Ring",
         right_ring="Chirich Ring +1",
@@ -345,7 +345,7 @@ function get_sets()
         neck={ name="Sam. Nodowa +2", augments={'Path: A',}},
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         left_ear="Thrud Earring",
-        right_ear="Ishvara Earring",
+        right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
         left_ring="Cornelia's Ring",
         right_ring="Niqmaddu Ring",
         back={ name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
@@ -371,7 +371,12 @@ function get_sets()
 
 	sets.WS.SB = sets.Subtle_Blow
 
-	sets.WS.MAB = set_combine(sets.WS, {	
+	sets.WS.MAB = set_combine(sets.WS, {
+		head={ name="Nyame Helm", augments={'Path: B',}},
+        body="Nyame Mail",
+        hands="Kasuga Kote +3",
+        legs={ name="Nyame Flanchard", augments={'Path: B',}},
+        feet={ name="Nyame Sollerets", augments={'Path: B',}},	
 		neck="Fotia Gorget",
 		waist="Fotia Belt",	
 		--[[ waist="Orpheus's Sash",
@@ -390,8 +395,8 @@ function get_sets()
 	sets.WS["Tachi: Enpi"] = set_combine (sets.WS, {})
 	sets.WS["Tachi: Hobaku"] = set_combine (sets.WS, {})
 	sets.WS["Tachi: Jinpu"] = set_combine (sets.WS.MAB, {})
-	sets.WS["Tachi: Goten"] = set_combine (sets.WS, {})
-	sets.WS["Tachi: Kagero"] = set_combine (sets.WS, {})
+	sets.WS["Tachi: Goten"] = set_combine (sets.WS.MAB, {})
+	sets.WS["Tachi: Kagero"] = set_combine (sets.WS.MAB, {})
 	sets.WS["Tachi: Koki"] = set_combine (sets.WS, {})
 	sets.WS["Tachi: Yukikaze"] = set_combine (sets.WS, {})
 	sets.WS["Tachi: Gekko"] = set_combine (sets.WS, {})

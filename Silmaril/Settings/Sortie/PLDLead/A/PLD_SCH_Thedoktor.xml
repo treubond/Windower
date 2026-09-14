@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.3 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Fighting</string>
@@ -8,8 +8,8 @@
       <string>Weaponskills</string>
       <string>Follow</string>
       <string>Job Abilities</string>
-      <string>Enhancing (High Priority)</string>
       <string>Cure</string>
+      <string>Enhancing (High Priority)</string>
       <string>Enhancing (Normal Priority)</string>
       <string>Enhancing (Low Priority)</string>
       <string>Debuff (High Priority)</string>

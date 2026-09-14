@@ -9,6 +9,6 @@ return {
 	"Kasuga Haidate +2",
 	"Myochin Sune-Ate",
 	"Saotome Kabuto",
-	"Sakonji Kote +3",
+	"Sakonji Kote +4",
 	"Sakonji Domaru +4",
 }

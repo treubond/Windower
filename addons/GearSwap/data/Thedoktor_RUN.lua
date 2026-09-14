@@ -137,7 +137,7 @@ function get_sets()
 	-- Standard Idle set
 	sets.Idle = {
 	    ammo="Staunch Tathlum +1", -- 3
-		head={ name="Nyame Helm", augments={'Path: B',}}, -- 7/7
+		head="Null Masque", -- 10/10
 		body=EMPY.Body,
 		hands="Erilaz Gauntlets +2", -- 10
 		legs="Eri. Leg Guards +2", -- 12
@@ -145,7 +145,7 @@ function get_sets()
 		neck={ name="Loricate Torque +1", augments={'Path: A',}}, -- 6
 		waist="Plat. Mog. Belt", -- 3
 		left_ear="Eabani Earring",
-		right_ear={ name="Erilaz Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Damage taken-4%',}}, -- 4
+		right_ear="Alabaster Earring", -- 5
 		left_ring="Murky Ring", -- 10
 		right_ring="Moonlight Ring", -- 5
 		back={ name="Ogma's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Damage taken-5%',}},
@@ -291,6 +291,7 @@ function get_sets()
 
 	-- Standard Tanking TP set
 	sets.OffenseMode.DT = set_combine(sets.Idle.DT, {	
+		back={ name="Ogma's Cape", augments={'HP+60','Accuracy+20 Attack+20','Accuracy+10','"Store TP"+10','Damage taken-5%',}},
 		--[[ body="Ashera Harness",
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		left_ear="Sherida Earring",
@@ -309,7 +310,7 @@ function get_sets()
 		neck="Moonlight Necklace",
 		waist="Plat. Mog. Belt",
 		left_ear="Friomisi Earring", -- 2
-		right_ear={ name="Erilaz Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Damage taken-4%',}},
+		right_ear="Trux Earring", -- 5
 		left_ring="Supershear Ring",
 		right_ring="Eihwaz Ring",
 		back={ name="Ogma's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Damage taken-5%',}},
@@ -493,12 +494,14 @@ function get_sets()
     sets.JA["One For All"] = sets.Idle
     sets.JA["Valiance"] = set_combine(sets.Enmity, {
 		body=AF.Body,
+		back={ name="Ogma's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Damage taken-5%',}}, -- 5/5
         --[[ body="Runeist Coat +3",
 		back={ name="Ogma's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Damage taken-5%',}}, -- 5/5
         legs="Futhark Trousers +3" ]]
     })
     sets.JA["Vallation"] = set_combine(sets.Enmity, {
 		body=AF.Body,
+		back={ name="Ogma's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Damage taken-5%',}}, -- 5/5
         --[[ body="Runeist Coat +3",
 		back={ name="Ogma's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Enmity+10','Damage taken-5%',}}, -- 5/5
         legs="Futhark Trousers +3" ]]
@@ -513,6 +516,7 @@ function get_sets()
 
 	--Default WS set base
 	sets.WS = {
+		ammo="Knobkierrie",
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},
 		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
@@ -520,6 +524,10 @@ function get_sets()
 		feet={ name="Nyame Sollerets", augments={'Path: B',}},
 		neck="Fotia Gorget",
 		waist="Fotia Belt",
+		right_ear="Odr Earring",
+		left_ring="Niqmaddu Ring",
+		right_ring="Epaminondas's Ring",
+		back={ name="Ogma's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','Weapon skill damage +10%','Damage taken-5%',}},fF
 		--[[ ammo="Knobkierrie",
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},

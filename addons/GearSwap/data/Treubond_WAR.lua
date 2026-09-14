@@ -115,13 +115,13 @@ function get_sets()
 	-- Base set for when the player is not engaged or casting.  Other sets build off this set
 	sets.Idle = {
 		ammo="Staunch Tathlum +1", -- 3
-		head="Boii Mask +3", -- 11
+		head="Null Masque", -- 10
         body="Adamantite Armor", --20
         hands="Boii Mufflers +3",
         legs="Sakpata's Cuisses", -- 9
-        feet="Boii Calligae +2", -- 9
+        feet="Sakpata's Leggings", -- 6
         neck="Bathy Choker +1",
-        waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+        waist="Null Belt",
         left_ear="Odnowa Earring +1", -- 3
         right_ear="Tuisto Earring",
         left_ring="Chirich Ring +1",

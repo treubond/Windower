@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.3 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Fighting</string>
@@ -486,7 +486,7 @@
       <Target_Lockon>false</Target_Lockon>
       <Pause_Weakened>false</Pause_Weakened>
       <Fighting_Mode>Aggressive</Fighting_Mode>
-      <Targeting_Mode>Any</Targeting_Mode>
+      <Targeting_Mode>Priority</Targeting_Mode>
       <Player />
       <Movement>Self</Movement>
       <Enemy_Count>1</Enemy_Count>
@@ -494,7 +494,9 @@
       <Enemy_Elevation>10</Enemy_Elevation>
       <Claim_Timeout>15</Claim_Timeout>
       <Claim_Delay>1</Claim_Delay>
-      <Priority_List />
+      <Priority_List>
+        <string>*Delet</string>
+      </Priority_List>
       <Black_List />
       <White_List />
     </Offense>

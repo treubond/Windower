@@ -249,8 +249,8 @@
       <Enabled>true</Enabled>
       <Enable_Enemy_HP>false</Enable_Enemy_HP>
       <MP_Limit>false</MP_Limit>
-      <WeaponType>Dagger</WeaponType>
-      <WeaponSkill>Mordant Rime</WeaponSkill>
+      <WeaponType>Sword</WeaponType>
+      <WeaponSkill>Savage Blade</WeaponSkill>
       <Enable_Target>false</Enable_Target>
       <Engaged_Check>false</Engaged_Check>
       <Disable_Face>false</Disable_Face>

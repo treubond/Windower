@@ -65,7 +65,7 @@ function get_sets()
 	-- Standard Idle set with -DT, Refresh, Regen and movement gear
 	sets.Idle = {
 		ammo="Staunch Tathlum +1",
-		head="Malignance Chapeau",
+		head="Null Masque",
 		body="Malignance Tabard",
 		hands="Malignance Gloves",
 		legs="Malignance Tights",
@@ -73,7 +73,7 @@ function get_sets()
 		neck="Sanctity Necklace",
 		waist="Plat. Mog. Belt",
 		left_ear="Eabani Earring",
-		right_ear="Sherida Earring",
+		right_ear="Alabaster Earring",
 		left_ring="Murky Ring",
 		right_ring="Moonlight Ring",
 		back="Null Shawl",
@@ -166,8 +166,8 @@ function get_sets()
 
 	--Dual Wield need only 6 if not getting haste samba
 	sets.DualWield = { 
-	    left_ear="Eabani Earring",
-	    --waist="Reiki Yotai",
+	    --left_ear="Eabani Earring",
+	    waist="Reiki Yotai",
 	}
 
 	sets.Precast = {}
@@ -278,7 +278,7 @@ function get_sets()
 		neck="Fotia Gorget",
 		waist="Fotia Belt",
 		left_ear="Sherida Earring",
-		right_ear="Ishvara Earring",
+		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		left_ring="Cornelia's Ring",
 		right_ring="Gere Ring",
 		--[[ ammo="Yetshila +1",
@@ -299,6 +299,8 @@ function get_sets()
 	sets.WS.ACC = {}
 
 	sets.WS.MAB = set_combine( sets.WS, {
+		neck="Sanctity Necklace",
+		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		--[[ ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
 		neck="Sanctity Necklace",
 		waist="Orpheus's Sash",

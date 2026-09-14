@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
       <string>Follow</string>
+      <string>Medicine</string>
       <string>Curaga</string>
       <string>Cure</string>
       <string>Debuff (High Priority)</string>
@@ -2525,7 +2526,7 @@
     <Geo_Position />
   </Geomancy>
   <Items>
-    <Enable_Medicine>false</Enable_Medicine>
+    <Enable_Medicine>true</Enable_Medicine>
     <Enable_Tools>false</Enable_Tools>
     <Enable_Ammo>false</Enable_Ammo>
     <Enable_Food>false</Enable_Food>
@@ -2543,7 +2544,7 @@
     <Eye_Drop_Warning>0</Eye_Drop_Warning>
     <Antidote>false</Antidote>
     <Antidote_Warning>0</Antidote_Warning>
-    <Remedy>false</Remedy>
+    <Remedy>true</Remedy>
     <Remedy_Warning>0</Remedy_Warning>
     <Holy_Water>false</Holy_Water>
     <Holy_Water_Warning>0</Holy_Water_Warning>
@@ -2554,7 +2555,7 @@
     <Poison>false</Poison>
     <Paralysis>false</Paralysis>
     <Blindness>false</Blindness>
-    <Silence>false</Silence>
+    <Silence>true</Silence>
     <Disease>false</Disease>
     <Plague>false</Plague>
     <Bind>false</Bind>

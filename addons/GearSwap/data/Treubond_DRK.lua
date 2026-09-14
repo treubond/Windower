@@ -108,7 +108,7 @@ function get_sets()
 
 	sets.Idle = {
 		ammo="Staunch Tathlum +1", -- 3
-		head="Sakpata's Helm", -- 7
+		head="Null Masque", -- 10
 		body="Adamantite Armor", --20
 		hands="Sakpata's Gauntlets", -- 8
 		legs="Sakpata's Cuisses", -- 9
@@ -171,7 +171,7 @@ function get_sets()
 		--neck="Abyssal Beads +2",
 		neck={ name="Vim Torque +1", augments={'Path: A',}},
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
-		left_ear="Cessance Earring",
+		left_ear="Dedition Earring",
 		right_ear="Telos Earring",
 		left_ring="Niqmaddu Ring",
 		right_ring="Lehko's Ring",
@@ -209,7 +209,7 @@ function get_sets()
 	})
 	
 	sets.OffenseMode.ACC = set_combine(sets.OffenseMode.TP, {
-
+		left_ear="Alabaster Earring",
 	})
 
 	sets.DualWield = {}

@@ -210,15 +210,15 @@ function get_sets()
 	-- Standard Idle set
 	sets.Idle = {
 		range={ name="Linos", augments={'Accuracy+15','"Dbl.Atk."+1','Quadruple Attack +3',}},
-		head=EMP.HED,
+		head="Null Masque",
 		body=EMP.BOD,
 		hands=EMP.HND,
 		legs=INY.LEG,
-		feet={ name="Nyame Sollerets", augments={'Path: B',}},
+		feet="Revelation Sab.",
 		neck="Loricate Torque +1",
-		waist="Plat. Mog. Belt",
+		waist="Null Belt",
 		left_ear="Odnowa Earring +1",
-		right_ear="Ethereal Earring",
+		right_ear="Alabaster Earring",
 		left_ring="Murky Ring",
 		right_ring="Chirich Ring +1",
 		back=JSE.DBL,
@@ -260,11 +260,11 @@ function get_sets()
 	--Base TP set to build off
 	sets.OffenseMode.TP = {
 		range={ name="Linos", augments={'Accuracy+15','"Dbl.Atk."+1','Quadruple Attack +3',}},
-		head=AYA.HED,
+		head="Revelation Masque",
 		body=AYA.BOD,
 		hands={ name="Bunzi's Gloves", augments={'Path: A',}},
 		legs="Revelation Brais",
-		feet="Nyame Sollerets",
+		feet="Revelation Sab.",
 		neck={ name="Bard's Charm +2", augments={'Path: A',}},
 		waist="Sailfi Belt +1",
 		left_ear="Telos Earring",
@@ -289,7 +289,8 @@ function get_sets()
 
 	--This set is used when OffenseMode is DT and Enaged (Augments the TP base set)
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode.TP, {
-		head={ name="Bunzi's Hat", augments={'Path: A',}},
+		--head={ name="Bunzi's Hat", augments={'Path: A',}},
+		right_ear="Alabaster earring",
 		left_ring="Moonlight Ring",
 		--left_ring={ name="Moonlight ring", bag="wardrobe1", priority=2},
 		--right_ring={ name="Moonlight Ring", bag="wardrobe2", priority=1},
@@ -307,7 +308,7 @@ function get_sets()
 
 	--The following sets augment the base TP set
 	sets.DualWield = {
-		--waist="Reiki Yotai",
+		waist="Reiki Yotai",
 		--left_ear="Eabani Earring",
 		right_ear="Eabani Earring",
 	}
@@ -366,8 +367,8 @@ function get_sets()
 		feet=ART.FEE,
 		neck="Mnbw. Whistle +1", -- +3
 		waist="Embla Sash",
-		left_ear="Odnowa Earring",
-		right_ear="Odnowa Earring +1",
+		left_ear="Odnowa Earring +1",
+		right_ear="Alabaster Earring",
 		left_ring="Murky Ring",
 		right_ring="Stikini Ring +1",
 		back=JSE.DBL,
@@ -486,7 +487,7 @@ function get_sets()
     sets.Midcast.Ballad = {legs=EMP.LEG}
     sets.Midcast.Scherzo = {feet=EMP.FEE}
     sets.Midcast.Mazurka = {}
-    sets.Midcast.Paeon = {head="Brioso Roundlet +3"}
+    sets.Midcast.Paeon = {--[[ head="Brioso Roundlet +3" ]]}
     sets.Midcast.Threnody = {body=EMP.BOD--[[ body="Mou. Manteel +1" ]]}
     sets.Midcast.Minne = {--[[ legs="Mou. Seraweels +1" ]]}
     sets.Midcast.Mambo = {}
@@ -537,8 +538,8 @@ function get_sets()
 		range={ name="Linos", augments={'Accuracy+15','"Dbl.Atk."+1','Quadruple Attack +3',}},
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body=REL.BOD,
-		hands={ name="Chironic Gloves", augments={'Rng.Acc.+3','STR+8','Weapon skill damage +8%',}},
-		legs={ name="Chironic Hose", augments={'"Dbl.Atk."+1','Attack+26','Weapon skill damage +9%','Accuracy+20 Attack+20',}},
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
 		feet={ name="Nyame Sollerets", augments={'Path: B',}},
 		neck={ name="Bard's Charm +2", augments={'Path: A',}},
 		waist="Sailfi Belt +1",

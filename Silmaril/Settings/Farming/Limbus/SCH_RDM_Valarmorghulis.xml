@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
       <string>Job Abilities</string>
       <string>Cure</string>
+      <string>Enfeebling (High Priority)</string>
       <string>Follow</string>
       <string>Debuff (High Priority)</string>
       <string>Debuff (Normal Priority)</string>
@@ -26,7 +27,7 @@
         <Run>true</Run>
         <Allow_Interruptions>false</Allow_Interruptions>
         <Face_Toward>false</Face_Toward>
-        <Face_Away>false</Face_Away>
+        <Face_Away>true</Face_Away>
         <Lockon>false</Lockon>
         <Lockoff>false</Lockoff>
         <Max_Distance>8</Max_Distance>
@@ -534,7 +535,7 @@
         <Cure_V_Enabled>false</Cure_V_Enabled>
         <Cure_VI>1400</Cure_VI>
         <Cure_VI_Enabled>false</Cure_VI_Enabled>
-        <Threshold>81</Threshold>
+        <Threshold>78</Threshold>
         <Priority_Threshold>85</Priority_Threshold>
         <Priority_Promote_Rate>2</Priority_Promote_Rate>
         <Over_Cure>20</Over_Cure>
@@ -706,10 +707,10 @@
   </Debuff>
   <Enfeebling>
     <Dispelling_Enable>false</Dispelling_Enable>
-    <Mode />
+    <Mode>Party Assist</Mode>
     <Assist />
-    <Targeting_Mode />
-    <Priority_Mode />
+    <Targeting_Mode>Priority</Targeting_Mode>
+    <Priority_Mode>Free</Priority_Mode>
     <Enemy_Count>1</Enemy_Count>
     <Claim_Delay>1</Claim_Delay>
     <Distance>21</Distance>
@@ -724,7 +725,7 @@
     <Break_AoE>false</Break_AoE>
     <Sleep_AoE>false</Sleep_AoE>
     <Poison_AoE>false</Poison_AoE>
-    <High_Enable>false</High_Enable>
+    <High_Enable>true</High_Enable>
     <Normal_Enable>false</Normal_Enable>
     <Low_Enable>false</Low_Enable>
     <Default_List>
@@ -733,6 +734,70 @@
         <Addle>false</Addle>
         <Bind>false</Bind>
         <Blind>false</Blind>
+        <Break>false</Break>
+        <Dia>true</Dia>
+        <Distract>false</Distract>
+        <Frazzle>false</Frazzle>
+        <Gravity>false</Gravity>
+        <Paralyze>false</Paralyze>
+        <Poison>false</Poison>
+        <Sleep>false</Sleep>
+        <Silence>false</Silence>
+        <Slow>false</Slow>
+        <Bio>false</Bio>
+        <Flash>false</Flash>
+        <Inundation>false</Inundation>
+        <Shock>false</Shock>
+        <Rasp>false</Rasp>
+        <Choke>false</Choke>
+        <Frost>false</Frost>
+        <Burn>false</Burn>
+        <Drown>false</Drown>
+        <Elegy>false</Elegy>
+        <Nocturne>false</Nocturne>
+        <Requiem>false</Requiem>
+        <Threnody>false</Threnody>
+        <Attack_Down>false</Attack_Down>
+        <Inhibit_TP>false</Inhibit_TP>
+        <Fire_Threnody>false</Fire_Threnody>
+        <Ice_Threnody>false</Ice_Threnody>
+        <Wind_Threnody>false</Wind_Threnody>
+        <Earth_Threnody>false</Earth_Threnody>
+        <Ltng_Threnody>false</Ltng_Threnody>
+        <Water_Threnody>false</Water_Threnody>
+        <Light_Threnody>false</Light_Threnody>
+        <Dark_Threnody>false</Dark_Threnody>
+        <Protect>false</Protect>
+        <Shell>false</Shell>
+        <Haste>false</Haste>
+        <Spikes>false</Spikes>
+        <Warcry>false</Warcry>
+        <Enspell>false</Enspell>
+        <Phalanx>false</Phalanx>
+        <Stoneskin>false</Stoneskin>
+        <Aquaveil>false</Aquaveil>
+        <Regen>false</Regen>
+        <Accuracy_Boost>false</Accuracy_Boost>
+        <Attack_Boost>false</Attack_Boost>
+        <Evasion_Boost>false</Evasion_Boost>
+        <Defense_Boost>false</Defense_Boost>
+        <Magic_Atk_Boost>false</Magic_Atk_Boost>
+        <Magic_Def_Boost>false</Magic_Def_Boost>
+        <Magic_Acc_Boost>false</Magic_Acc_Boost>
+        <Magic_Evasion_Boost>false</Magic_Evasion_Boost>
+        <Paeon>false</Paeon>
+        <Minne>false</Minne>
+        <Minuet>false</Minuet>
+        <Madrigal>false</Madrigal>
+        <March>false</March>
+      </Enemy_Enfeebling>
+    </Default_List>
+    <Priority_List>
+      <Enemy_Enfeebling>
+        <Name>*Peiste</Name>
+        <Addle>false</Addle>
+        <Bind>false</Bind>
+        <Blind>true</Blind>
         <Break>false</Break>
         <Dia>false</Dia>
         <Distract>false</Distract>
@@ -790,11 +855,76 @@
         <Madrigal>false</Madrigal>
         <March>false</March>
       </Enemy_Enfeebling>
-    </Default_List>
-    <Priority_List />
+      <Enemy_Enfeebling>
+        <Name>*Shadow Dragon</Name>
+        <Addle>false</Addle>
+        <Bind>false</Bind>
+        <Blind>false</Blind>
+        <Break>false</Break>
+        <Dia>false</Dia>
+        <Distract>false</Distract>
+        <Frazzle>false</Frazzle>
+        <Gravity>false</Gravity>
+        <Paralyze>false</Paralyze>
+        <Poison>false</Poison>
+        <Sleep>false</Sleep>
+        <Silence>true</Silence>
+        <Slow>false</Slow>
+        <Bio>false</Bio>
+        <Flash>false</Flash>
+        <Inundation>false</Inundation>
+        <Shock>false</Shock>
+        <Rasp>false</Rasp>
+        <Choke>false</Choke>
+        <Frost>false</Frost>
+        <Burn>false</Burn>
+        <Drown>false</Drown>
+        <Elegy>false</Elegy>
+        <Nocturne>false</Nocturne>
+        <Requiem>false</Requiem>
+        <Threnody>false</Threnody>
+        <Attack_Down>false</Attack_Down>
+        <Inhibit_TP>false</Inhibit_TP>
+        <Fire_Threnody>false</Fire_Threnody>
+        <Ice_Threnody>false</Ice_Threnody>
+        <Wind_Threnody>false</Wind_Threnody>
+        <Earth_Threnody>false</Earth_Threnody>
+        <Ltng_Threnody>false</Ltng_Threnody>
+        <Water_Threnody>false</Water_Threnody>
+        <Light_Threnody>false</Light_Threnody>
+        <Dark_Threnody>false</Dark_Threnody>
+        <Protect>false</Protect>
+        <Shell>false</Shell>
+        <Haste>false</Haste>
+        <Spikes>false</Spikes>
+        <Warcry>false</Warcry>
+        <Enspell>false</Enspell>
+        <Phalanx>false</Phalanx>
+        <Stoneskin>false</Stoneskin>
+        <Aquaveil>false</Aquaveil>
+        <Regen>false</Regen>
+        <Accuracy_Boost>false</Accuracy_Boost>
+        <Attack_Boost>false</Attack_Boost>
+        <Evasion_Boost>false</Evasion_Boost>
+        <Defense_Boost>false</Defense_Boost>
+        <Magic_Atk_Boost>false</Magic_Atk_Boost>
+        <Magic_Def_Boost>false</Magic_Def_Boost>
+        <Magic_Acc_Boost>false</Magic_Acc_Boost>
+        <Magic_Evasion_Boost>false</Magic_Evasion_Boost>
+        <Paeon>false</Paeon>
+        <Minne>false</Minne>
+        <Minuet>false</Minuet>
+        <Madrigal>false</Madrigal>
+        <March>false</March>
+      </Enemy_Enfeebling>
+    </Priority_List>
     <Black_List />
     <White_List />
-    <High_Priority />
+    <High_Priority>
+      <string>Dia</string>
+      <string>Blind</string>
+      <string>Silence</string>
+    </High_Priority>
     <Normal_Priority />
     <Low_Priority />
   </Enfeebling>
@@ -862,7 +992,7 @@
         <Animus_Minuo>false</Animus_Minuo>
         <Refresh>false</Refresh>
         <Regen>false</Regen>
-        <Phalanx>false</Phalanx>
+        <Phalanx>true</Phalanx>
         <Adloquium>false</Adloquium>
         <Storm_Sand>false</Storm_Sand>
         <Storm_Rain>false</Storm_Rain>
@@ -981,6 +1111,8 @@
     </Enhancing_List>
     <High_Priority>
       <string>Reraise</string>
+      <string>Phalanx</string>
+      <string>Regen</string>
     </High_Priority>
     <Normal_Priority>
       <string>Haste</string>
@@ -991,8 +1123,6 @@
       <string>Reprisal</string>
     </Normal_Priority>
     <Low_Priority>
-      <string>Regen</string>
-      <string>Phalanx</string>
       <string>Adloquium</string>
       <string>Flurry</string>
       <string>Animus Augeo</string>
@@ -1499,7 +1629,7 @@
         <Addendum_Black>false</Addendum_Black>
         <Manifestation>false</Manifestation>
         <Immanence>false</Immanence>
-        <Sublimation>false</Sublimation>
+        <Sublimation>true</Sublimation>
         <Sublimation_Charging>25</Sublimation_Charging>
         <Sublimation_Completed>50</Sublimation_Completed>
         <Modus_Veritas>false</Modus_Veritas>
@@ -1516,13 +1646,13 @@
         <Regen_Accession>true</Regen_Accession>
         <Regen_Perpetuance>true</Regen_Perpetuance>
         <Regen_Force>true</Regen_Force>
-        <Phalanx_Accession>false</Phalanx_Accession>
-        <Phalanx_Perpetuance>false</Phalanx_Perpetuance>
-        <Phalanx_Force>false</Phalanx_Force>
+        <Phalanx_Accession>true</Phalanx_Accession>
+        <Phalanx_Perpetuance>true</Phalanx_Perpetuance>
+        <Phalanx_Force>true</Phalanx_Force>
         <Adloquium_Accession>true</Adloquium_Accession>
         <Adloquium_Perpetuance>true</Adloquium_Perpetuance>
         <Adloquium_Force>true</Adloquium_Force>
-        <Storms_Accession>false</Storms_Accession>
+        <Storms_Accession>true</Storms_Accession>
         <Storms_Perpetuance>false</Storms_Perpetuance>
         <Storms_Force>false</Storms_Force>
         <Stoneskin_Accession>false</Stoneskin_Accession>

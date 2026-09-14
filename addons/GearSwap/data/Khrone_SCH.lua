@@ -239,12 +239,12 @@ function get_sets()
     sets.buff = {} 				-- leave this empty
     sets.me.idle = {}			-- leave this empty
 
-    --Telchine_ENH_head = { name="Telchine Cap", augments={'Enh. Mag. eff. dur. +9',}}
+    Telchine_ENH_head = { name="Telchine Cap", augments={'Spell interruption rate down -8%','Enh. Mag. eff. dur. +10',}}
     --Telchine_ENH_body = { name="Telchine Chas.", augments={'Enh. Mag. eff. dur. +10',}}
     Telchine_ENH_hands = { name="Telchine Gloves", augments={'"Cure" potency +7%','Enh. Mag. eff. dur. +8',}}
     Telchine_ENH_legs = { name="Telchine Braconi", augments={'Enh. Mag. eff. dur. +8',}}
     Telchine_ENH_feet = { name="Telchine Pigaches", augments={'Enh. Mag. eff. dur. +9',}}
-
+    
     EMPY ={}
 
 	EMPY.Head = "Arbatel Bonnet +2"
@@ -259,7 +259,7 @@ function get_sets()
         main="Bolelabunga",
         sub="Culminus",
         ammo="Ghastly Tathlum",
-        head={ name="Chironic Hat", augments={'Pet: Attack+11 Pet: Rng.Atk.+11','STR+9','"Refresh"+2','Accuracy+6 Attack+6','Mag. Acc.+9 "Mag.Atk.Bns."+9',}},
+        head="Null Masque",
         body="Jhakri Robe +2",
         hands="Nyame Gauntlets",
         legs=EMPY.Legs,
@@ -269,7 +269,7 @@ function get_sets()
         left_ear="Ethereal Earring",
         right_ear="Crep. Earring",
         left_ring="Shneddick Ring",
-        right_ring="Defending Ring",
+        right_ring="Murky Ring",
         back="Solemnity Cape",
     }
 
@@ -289,7 +289,7 @@ function get_sets()
         feet="Nyame Sollerets", --7
         --neck={ name="Loricate Torque +1", augments={'Path: A',}}, --6
         left_ring="Shneddick Ring",
-        right_ring="Defending Ring", --10
+        right_ring="Murky Ring", --10
         back="Solemnity Cape", --4
     })  
     sets.me.idle.mdt = set_combine(sets.me.idle[refreshType],{
@@ -705,8 +705,7 @@ function get_sets()
     sets.midcast.enhancing = set_combine(sets.midcast.casting,{
         main="Daybreak",
         sub="Ammurapi Shield",
-        head=EMPY.Head,
-        --head=Telchine_ENH_head,
+        head=Telchine_ENH_head,
         --body=Telchine_ENH_body,
         hands=Telchine_ENH_hands,
         legs=Telchine_ENH_legs,
@@ -794,8 +793,8 @@ function get_sets()
     sets.midcast.regen.hybrid = {
         main="Bolelabunga",
         sub="Ammurapi Shield",
-        head=EMPY.Head,
-        body=Telchine_ENH_body,
+        head=Telchine_ENH_head,
+        --body=Telchine_ENH_body,
         hands=Telchine_ENH_hands,
         legs=Telchine_ENH_legs,
         feet=Telchine_ENH_feet,

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.3 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat Script #1</string>
@@ -15,6 +15,8 @@
       <string>Enhancing (Normal Priority)</string>
       <string>Enhancing (Low Priority)</string>
       <string>Food Use</string>
+      <string>Fighting</string>
+      <string>Combat Script #3</string>
     </Priority_Rank>
   </Priority>
   <Fighting>
@@ -22,7 +24,7 @@
       <Combat>
         <Name />
         <Enabled>true</Enabled>
-        <Auto_Distance>true</Auto_Distance>
+        <Auto_Distance>false</Auto_Distance>
         <Engage>true</Engage>
         <Disengage>false</Disengage>
         <Run>true</Run>
@@ -31,8 +33,8 @@
         <Face_Away>false</Face_Away>
         <Lockon>false</Lockon>
         <Lockoff>false</Lockoff>
-        <Max_Distance>3</Max_Distance>
-        <Min_Distance>0</Min_Distance>
+        <Max_Distance>4</Max_Distance>
+        <Min_Distance>3</Min_Distance>
         <Position>
           <Enabled>false</Enabled>
           <All_Enemies>true</All_Enemies>
@@ -116,7 +118,7 @@
         <Enable_Lock_On>false</Enable_Lock_On>
       </Combat_Script_2>
       <Combat_Script_3>
-        <Enabled>false</Enabled>
+        <Enabled>true</Enabled>
         <Reset>false</Reset>
         <Enable_Script_Target>false</Enable_Script_Target>
         <Script_Target_Engaged>false</Script_Target_Engaged>
@@ -126,9 +128,9 @@
         <Name />
         <Command />
         <Command_Pause>2</Command_Pause>
-        <Category />
-        <Type />
-        <Action />
+        <Category>Abilities</Category>
+        <Type>Job Ability</Type>
+        <Action>Fealty</Action>
         <Delay>0</Delay>
         <Repeat>0</Repeat>
         <Enable_HP>false</Enable_HP>
@@ -488,7 +490,7 @@
       <Impact_Burst>false</Impact_Burst>
     </Burst>
     <Offense>
-      <Enabled>false</Enabled>
+      <Enabled>true</Enabled>
       <Validate_IDs>true</Validate_IDs>
       <Smart_Target>false</Smart_Target>
       <Target_Lockon>false</Target_Lockon>
@@ -498,7 +500,7 @@
       <Player />
       <Movement>Self</Movement>
       <Enemy_Count>1</Enemy_Count>
-      <Enemy_Distance>20</Enemy_Distance>
+      <Enemy_Distance>10.5</Enemy_Distance>
       <Enemy_Elevation>10</Enemy_Elevation>
       <Claim_Timeout>15</Claim_Timeout>
       <Claim_Delay>1</Claim_Delay>
@@ -977,7 +979,6 @@
     <Normal_Priority>
       <string>Sleep</string>
       <string>Lullaby</string>
-      <string>Paralysis</string>
       <string>Silence</string>
       <string>Slow</string>
       <string>Elegy</string>
@@ -2556,7 +2557,7 @@
     <Eye_Drop_Warning>0</Eye_Drop_Warning>
     <Antidote>false</Antidote>
     <Antidote_Warning>0</Antidote_Warning>
-    <Remedy>false</Remedy>
+    <Remedy>true</Remedy>
     <Remedy_Warning>0</Remedy_Warning>
     <Holy_Water>false</Holy_Water>
     <Holy_Water_Warning>0</Holy_Water_Warning>
@@ -2565,7 +2566,7 @@
     <Doom>false</Doom>
     <Curse>false</Curse>
     <Poison>false</Poison>
-    <Paralysis>false</Paralysis>
+    <Paralysis>true</Paralysis>
     <Blindness>false</Blindness>
     <Silence>false</Silence>
     <Disease>false</Disease>

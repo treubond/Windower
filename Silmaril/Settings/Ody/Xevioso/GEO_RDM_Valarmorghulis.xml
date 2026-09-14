@@ -2,23 +2,29 @@
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Version>4.0.2 Main</Version>
   <Priority>
-    <Priority_Rank />
+    <Priority_Rank>
+      <string>Combat</string>
+      <string>Job Abilities</string>
+      <string>Geomancy (Luopan)</string>
+      <string>Geomancy (Indi)</string>
+      <string>Geomancy (Entrust)</string>
+    </Priority_Rank>
   </Priority>
   <Fighting>
     <Combat_Action>
       <Combat>
         <Name />
-        <Enabled>false</Enabled>
+        <Enabled>true</Enabled>
         <Auto_Distance>false</Auto_Distance>
         <Engage>false</Engage>
         <Disengage>false</Disengage>
-        <Run>false</Run>
+        <Run>true</Run>
         <Allow_Interruptions>false</Allow_Interruptions>
         <Face_Toward>false</Face_Toward>
         <Face_Away>false</Face_Away>
         <Lockon>false</Lockon>
         <Lockoff>false</Lockoff>
-        <Max_Distance>3</Max_Distance>
+        <Max_Distance>3.75</Max_Distance>
         <Min_Distance>0</Min_Distance>
         <Position>
           <Enabled>false</Enabled>
@@ -788,9 +794,9 @@
     <Low_Priority />
   </Enhancing>
   <Abilities>
-    <Enabled>false</Enabled>
+    <Enabled>true</Enabled>
     <Main_Job>
-      <Name />
+      <Name>Geomancer</Name>
       <Warrior>
         <Mighty_Strikes>false</Mighty_Strikes>
         <Provoke>false</Provoke>
@@ -1977,20 +1983,20 @@
     </Sub_Job>
   </Abilities>
   <Geomancy>
-    <Enable_Luopan>false</Enable_Luopan>
-    <Enable_Indi>false</Enable_Indi>
-    <Enable_Entrust>false</Enable_Entrust>
-    <Geo />
-    <Indi />
-    <Entrust />
-    <Geo_Target />
-    <Geo_Assist />
-    <Geo_Check_Enabled>false</Geo_Check_Enabled>
-    <Entrust_Target />
-    <Entrust_Assist />
-    <Entrust_Check_Enabled>false</Entrust_Check_Enabled>
-    <Geo_Offset>0</Geo_Offset>
-    <Geo_Position />
+    <Enable_Luopan>true</Enable_Luopan>
+    <Enable_Indi>true</Enable_Indi>
+    <Enable_Entrust>true</Enable_Entrust>
+    <Geo>Geo-Fury</Geo>
+    <Indi>Indi-Fend</Indi>
+    <Entrust>Indi-Attunement</Entrust>
+    <Geo_Target>Treubond</Geo_Target>
+    <Geo_Assist>Treubond</Geo_Assist>
+    <Geo_Check_Enabled>true</Geo_Check_Enabled>
+    <Entrust_Target>Thedoktor</Entrust_Target>
+    <Entrust_Assist>Thedoktor</Entrust_Assist>
+    <Entrust_Check_Enabled>true</Entrust_Check_Enabled>
+    <Geo_Offset>1</Geo_Offset>
+    <Geo_Position>Right</Geo_Position>
   </Geomancy>
   <Items>
     <Enable_Medicine>false</Enable_Medicine>

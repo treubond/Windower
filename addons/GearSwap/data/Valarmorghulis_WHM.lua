@@ -29,7 +29,7 @@ state.OffenseMode:set('DT')
 Organizer = false
 
 --Weapons options
-state.WeaponMode:options('Seraph Strike','Black Halo','Asclepius','Unlocked')
+state.WeaponMode:options('Seraph Strike','Black Halo','Asclepius','Yagrush','Unlocked')
 state.WeaponMode:set('Unlocked')
 
 --Command to Lock Style and Set the correct macros
@@ -60,6 +60,10 @@ function get_sets()
 		main="Asclepius",
 	}
 
+	sets.Weapons['Yagrush'] = {
+		main="Yagrush",
+	}
+
 	-- Will swap weapons based off sets below
 	sets.Weapons['Unlocked'] = {
 		
@@ -76,8 +80,8 @@ function get_sets()
 	-- Standard Idle set with -DT,Refresh,Regen and movement gear
 	sets.Idle = {
 		main="Daybreak",
-		ammo="Staunch Tathlum", --  2/2
-		head="Befouled Crown",
+		ammo="Staunch Tathlum +1", --  2/2
+		head="Null Masque", -- 10
 		body={ name="Nyame Mail", augments={'Path: B',}}, -- 9
 		hands={ name="Nyame Gauntlets", augments={'Path: B',}}, -- 7
 		legs={ name="Nyame Flanchard", augments={'Path: B',}}, -- 8
@@ -222,7 +226,7 @@ function get_sets()
 	sets.Midcast.Cure = {
 		main="Daybreak", -- 30
 		sub="Ammurapi Shield",
-		ammo="Staunch Tathlum",
+		ammo="Staunch Tathlum +1",
 		head="Vanya Hood", -- 10
 		body={ name="Nyame Mail", augments={'Path: B',}},
 		hands=Telchine.Hands, -- 10
@@ -339,6 +343,8 @@ function get_sets()
 	}
 
 	sets.Midcast["Cursna"] = {
+		main="Yagrush",
+		sub="Ammurapi Shield",
 		--[[ main="Yagrush",
 		sub="Ammurapi Shield",
 		ammo="Hasty Pinion +1",
@@ -357,6 +363,7 @@ function get_sets()
 	}
 
 	sets.Midcast["Erase"] = set_combine(sets.Midcast, {
+		main="Yagrush",
 		--[[ main="Yagrush",
 		neck={ name="Clr. Torque +2", augments={'Path: A',}}, ]]
 	})
@@ -366,31 +373,37 @@ function get_sets()
 	})
 
 	sets.Midcast["Silena"] = set_combine(sets.Midcast, {
+		main="Yagrush",
 		--[[ hands="Ebers Mitts +3",
 		main="Yagrush" ]]
 	})
 
 	sets.Midcast["Poisona"] = set_combine(sets.Midcast, {
+		main="Yagrush",
 		--[[ hands="Ebers Mitts +3",
 		main="Yagrush" ]]
 	})
 
 	sets.Midcast["Paralyna"] = set_combine(sets.Midcast, {
+		main="Yagrush",
 		--[[ hands="Ebers Mitts +3",
 		main="Yagrush" ]]
 	})
 
 	sets.Midcast["Stona"] = set_combine(sets.Midcast, {
+		main="Yagrush",
 		--[[ hands="Ebers Mitts +3",
 		main="Yagrush" ]]
 	})
 
 	sets.Midcast["Blindna"] = set_combine(sets.Midcast, {
+		main="Yagrush",
 		--[[ hands="Ebers Mitts +3",
 		main="Yagrush" ]]
 	})
 
 	sets.Midcast["Viruna"] = set_combine(sets.Midcast, {
+		main="Yagrush",
 		--[[ hands="Ebers Mitts +3",
 		main="Yagrush" ]]
 	})
@@ -453,6 +466,7 @@ function get_sets()
 		feet={ name="Nyame Sollerets", augments={'Path: B',}},
 		neck="Fotia Gorget",
 		waist="Fotia Belt",
+		left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 	    --[[ ammo="Oshasha's Treatise",
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},

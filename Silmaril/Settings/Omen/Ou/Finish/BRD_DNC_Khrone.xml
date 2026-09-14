@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
       <string>Weaponskills</string>
-      <string>Curing Waltz</string>
-      <string>Divine Waltz</string>
-      <string>Debuff (High Priority)</string>
-      <string>Debuff (Normal Priority)</string>
       <string>Job Abilities</string>
       <string>Songs</string>
     </Priority_Rank>
@@ -504,9 +500,9 @@
     </Offense>
   </Fighting>
   <Healing>
-    <Party>true</Party>
+    <Party>false</Party>
     <Alliance>false</Alliance>
-    <Manual_Cure>false</Manual_Cure>
+    <Manual_Cure>true</Manual_Cure>
     <Priority_Enable>false</Priority_Enable>
     <Priority_Count>0</Priority_Count>
     <Cure_List />
@@ -564,7 +560,7 @@
     </Spells>
     <Jigs>
       <Curing_Waltz>
-        <Enabled>true</Enabled>
+        <Enabled>false</Enabled>
         <Curing_Waltz_I>60</Curing_Waltz_I>
         <Curing_Waltz_I_Enabled>false</Curing_Waltz_I_Enabled>
         <Curing_Waltz_II>130</Curing_Waltz_II>
@@ -581,7 +577,7 @@
         <Over_Cure>30</Over_Cure>
       </Curing_Waltz>
       <Divine_Waltz>
-        <Enabled>true</Enabled>
+        <Enabled>false</Enabled>
         <Divine_Waltz_I>60</Divine_Waltz_I>
         <Divine_Waltz_I_Enabled>true</Divine_Waltz_I_Enabled>
         <Divine_Waltz_II>280</Divine_Waltz_II>
@@ -634,8 +630,8 @@
     </Blue_Healing_AoE>
   </Healing>
   <Debuff>
-    <High_Enable>true</High_Enable>
-    <Normal_Enable>true</Normal_Enable>
+    <High_Enable>false</High_Enable>
+    <Normal_Enable>false</Normal_Enable>
     <Low_Enable>false</Low_Enable>
     <Party>false</Party>
     <Alliance>false</Alliance>
@@ -2455,11 +2451,11 @@
       <ID>398</ID>
     </Song_2>
     <Song_3>
-      <Name>Valor Minuet IV</Name>
+      <Name>Blade Madrigal</Name>
       <Target />
-      <Buff>Minuet</Buff>
+      <Buff>Madrigal</Buff>
       <Buff2 />
-      <ID>397</ID>
+      <ID>400</ID>
     </Song_3>
     <Song_4>
       <Name>Victory March</Name>

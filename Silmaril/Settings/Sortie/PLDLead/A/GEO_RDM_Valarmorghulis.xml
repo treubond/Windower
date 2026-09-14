@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.3 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Job Abilities</string>
       <string>Geomancy (Luopan)</string>
       <string>Geomancy (Indi)</string>
-      <string>Cure</string>
-      <string>Magic Bursts</string>
       <string>Weaponskills</string>
+      <string>Cure</string>
       <string>Enfeebling (High Priority)</string>
       <string>Enfeebling (Normal Priority)</string>
       <string>Enfeebling (Low Priority)</string>

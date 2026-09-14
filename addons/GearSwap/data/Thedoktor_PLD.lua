@@ -120,7 +120,7 @@ function get_sets()
 	-- Standard Idle set
 	sets.Idle = {
 		ammo="Staunch Tathlum +1", -- 3
-		head="Chev. Armet +2", -- 10
+		head="Null Masque", -- 10
 		body={ name="Sakpata's Plate", augments={'Path: A',}}, -- 10
 		hands="Chev. Gauntlets +2", -- 10
 		legs="Chev. Cuisses +2", -- 12
@@ -128,7 +128,7 @@ function get_sets()
 		neck="Loricate Torque +1", -- 6
 		waist="Null Belt",
 		left_ear="Alabaster Earring", -- 5
-		right_ear={ name="Chev. Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+7','Mag. Acc.+7',}},
+		right_ear="Chev. Earring",
 		left_ring={ name="Moonlight Ring", bag="wardrobe1", priority=2}, -- 5
 		right_ring={ name="Moonlight Ring", bag="wardrobe2", priority=3}, -- 5
 		back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Enmity+10','Mag. Evasion+15',}},
@@ -154,12 +154,14 @@ function get_sets()
 
 	sets.Idle.DT = set_combine( sets.Idle, {
 		sub="Aegis",
+		head="Chev. Armet +2",
 		--[[ sub="Aegis",
 		ammo="Staunch Tathlum +1", ]]
 	})
 
 	sets.Idle.PDT = set_combine( sets.Idle, {
 		sub="Duban",
+		head="Chev. Armet +2",
 		--[[ sub="Ochain",
 	    waist="Flume Belt +1",
 		right_ear="Ethereal Earring", ]]
@@ -213,7 +215,7 @@ function get_sets()
 		neck={ name="Vim Torque +1", augments={'Path: A',}},
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		left_ear="Alabaster Earring",
-		right_ear={ name="Chev. Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+7','Mag. Acc.+7',}},
+		right_ear={ name="Chev. Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+10','Mag. Acc.+10',}},
 		left_ring={ name="Moonlight Ring", bag="wardrobe1", priority=2},
 		right_ring={ name="Moonlight Ring", bag="wardrobe2", priority=3},
 		back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Enmity+10','Mag. Evasion+15',}},
@@ -253,7 +255,8 @@ function get_sets()
 	})
 
 	--This set is used when OffenseMode is PDT and Enaged (Augments the TP base set)
-	sets.OffenseMode.PDT = set_combine( sets.Idle.PDT, {
+	--sets.OffenseMode.PDT = set_combine( sets.Idle.PDT, {
+	sets.OffenseMode.PDT = set_combine( sets.OffenseMode, {
 		sub="Duban",
 		--[[ waist="Flume Belt +1",
 		left_ear="Ethereal Earring", ]]
@@ -283,11 +286,11 @@ function get_sets()
 		neck="Moonlight Necklace", -- 15
 		waist="Creed Baudrier", -- 5
 		left_ear="Friomisi Earring", -- 2
-		right_ear="Eabani Earring",
+		right_ear="Trux Earring", -- 5
 		left_ring="Apeile Ring +1", -- 9
 		right_ring="Apeile Ring", -- 9
 		back={ name="Rudianos's Mantle", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Enmity+10','Mag. Evasion+15',}}, -- 10
-		-- 127 in gear, with Burt 150, with Crusade 180
+		-- 132 in gear, with Burt 155, with Crusade 185
 		--[[ ammo="Sapience Orb", -- 2
 		head={ name="Loess Barbuta +1", augments={'Path: A',}}, -- 24
 		body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}, priority=1}, -- 20
@@ -308,6 +311,7 @@ function get_sets()
 	-- Used for Magic Spells
 	sets.Precast.FastCast = { -- 61 FC with 3029/890
 		ammo="Sapience Orb", -- 2
+		head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}}, -- 14
 		hands={ name="Leyline Gloves", augments={'Accuracy+12','Mag. Acc.+14','"Mag.Atk.Bns."+15','"Fast Cast"+2',}}, -- 7
 		neck="Voltsurge Torque", -- 4
 		right_ring="Kishar Ring", -- 4
@@ -479,6 +483,7 @@ function get_sets()
 		neck="Fotia Gorget",
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		left_ear="Ishvara Earring",
+		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		left_ring="Epaminondas's Ring",
 		right_ring="Cornelia's Ring",
 		back={ name="Rudianos's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},

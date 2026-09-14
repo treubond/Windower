@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.3 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Follow</string>
@@ -534,7 +534,7 @@
         <Cure_V_Enabled>false</Cure_V_Enabled>
         <Cure_VI>600</Cure_VI>
         <Cure_VI_Enabled>false</Cure_VI_Enabled>
-        <Threshold>80</Threshold>
+        <Threshold>70</Threshold>
         <Priority_Threshold>85</Priority_Threshold>
         <Priority_Promote_Rate>0</Priority_Promote_Rate>
         <Over_Cure>30</Over_Cure>

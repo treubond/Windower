@@ -340,7 +340,7 @@ function init_gear_sets()
 -------------------------------------------------------------------------------------------------------------------
 
     sets.idle.Town = {
-        head=EMPY.Head,
+        head="Null Masque",
         body=EMPY.Body,
         hands=EMPY.Hands,
         legs="Sulev. Cuisses +2",

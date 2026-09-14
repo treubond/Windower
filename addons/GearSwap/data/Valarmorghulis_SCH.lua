@@ -97,8 +97,8 @@ function get_sets()
 	sets.Idle = { -- HP:2151 MP:1493
 	    main="Daybreak",
 		sub="Ammurapi Shield",
-		ammo="Staunch Tathlum",
-		head=EMPY.Head,
+		ammo="Staunch Tathlum +1",
+		head="Null Masque",
 		body="Agwu's Robe",
 		hands={ name="Nyame Gauntlets", priority=2}, -- 7/7
 		legs=EMPY.Legs,
@@ -161,7 +161,7 @@ function get_sets()
 
 	-- Sets are used for when player is engaged
 	sets.OffenseMode = {
-		ammo="Staunch Tathlum",
+		ammo="Staunch Tathlum +1",
 		head=EMPY.Head,
 		hands=EMPY.Hands,
 		legs=EMPY.Legs,

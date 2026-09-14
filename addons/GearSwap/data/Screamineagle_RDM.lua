@@ -182,7 +182,10 @@ function get_sets()
     }
 	sets.Idle.TP = sets.Idle
 	sets.Idle.ACC = sets.Idle
-	sets.Idle.DT = sets.Idle
+	sets.Idle.DT = set_combine(sets.Idle, {
+		head="Null Masque",
+		left_ear="Alabaster Earring",
+	})
 	sets.Idle.PDL = sets.Idle
 	sets.Idle.SB = sets.Idle
 	sets.Idle.MEVA = sets.Idle
@@ -220,7 +223,7 @@ function get_sets()
 		neck="Anu Torque",
 		waist="Sailfi Belt +1",
 		left_ear="Sherida Earring",
-		right_ear="Brutal Earring",
+		right_ear="Leth. Earring +1",
 		left_ring="Ilabrat Ring",
 		right_ring="Chirich Ring",
 		back={ name="Sucellos's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Store TP"+10','Phys. dmg. taken-10%',}},

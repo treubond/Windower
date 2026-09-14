@@ -1,26 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.3 Main</Version>
   <Priority>
     <Priority_Rank>
+      <string>Fighting</string>
+      <string>Combat</string>
       <string>Job Abilities</string>
       <string>Geomancy (Luopan)</string>
       <string>Geomancy (Indi)</string>
       <string>Cure</string>
-      <string>Magic Bursts</string>
       <string>Weaponskills</string>
-      <string>Magic Burst #1</string>
-      <string>Magic Burst #2</string>
       <string>Enfeebling (High Priority)</string>
       <string>Enfeebling (Normal Priority)</string>
       <string>Enfeebling (Low Priority)</string>
       <string>Enhancing (High Priority)</string>
       <string>Enhancing (Normal Priority)</string>
       <string>Enhancing (Low Priority)</string>
-      <string>Combat</string>
       <string>Follow</string>
       <string>Geomancy (Entrust)</string>
-      <string>Fighting</string>
     </Priority_Rank>
   </Priority>
   <Fighting>
@@ -372,7 +369,7 @@
     </Skillchains>
     <Burst>
       <Burst_I>
-        <Enabled>true</Enabled>
+        <Enabled>false</Enabled>
         <MP>20</MP>
         <Time_Out>8</Time_Out>
         <Promote>false</Promote>
@@ -390,7 +387,7 @@
         <Tier>4</Tier>
       </Burst_I>
       <Burst_II>
-        <Enabled>true</Enabled>
+        <Enabled>false</Enabled>
         <MP>20</MP>
         <Time_Out>8</Time_Out>
         <Promote>false</Promote>
@@ -504,7 +501,7 @@
       <Player />
       <Movement>Self</Movement>
       <Enemy_Count>1</Enemy_Count>
-      <Enemy_Distance>17.5</Enemy_Distance>
+      <Enemy_Distance>20</Enemy_Distance>
       <Enemy_Elevation>10</Enemy_Elevation>
       <Claim_Timeout>10</Claim_Timeout>
       <Claim_Delay>1</Claim_Delay>

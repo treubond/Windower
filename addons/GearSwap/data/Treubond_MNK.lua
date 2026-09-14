@@ -29,7 +29,7 @@ state.OffenseMode:options('TP','ACC','DT','PDL','SB','MEVA') -- ACC effects WS a
 state.OffenseMode:set('TP')
 
 --Modes for specific to Ninja
-state.WeaponMode:options('Verethragna','Karambit','Pole','Club','Godhands')
+state.WeaponMode:options('Verethragna','Vere-Hoxne','Karambit','Pole','Club','Godhands','God-Hoxne')
 state.WeaponMode:set('Verethragna')
 
 elemental_ws = S{'Cataclysm', 'Rock Crusher', 'Earth Crusher', 'Starburst','Sunburst'}
@@ -74,31 +74,47 @@ function get_sets()
 	send_command('bind ^numpad9 input /ws "Shijin Spiral" <t>')
 	send_command('bind ^numpad4 input /ws "Howling Fist" <t>')
 	send_command('bind ^numpad5 input /ws "Spinning Attack" <t>')
-	send_command('bind ^numpad6 input /ws "" <t>')
-	send_command('bind ^numpad1 input /ws "" <t>')
+	send_command('bind ^numpad6 input /ws "Tornado Kick" <t>')
+	send_command('bind ^numpad1 input /ws "Dragon Kick" <t>')
+	send_command('bind ^numpad3 input /ws "Raging Fists" <t>')
 
 	-- Weapon setup
 	sets.Weapons = {}
 
 	sets.Weapons['Verethragna'] = {
 		main={ name="Verethragna", augments={'Path: A',}},
+		ammo="Coiste Bodhar",
+	}
+
+	sets.Weapons['Vere-Hoxne'] = {
+		main={ name="Verethragna", augments={'Path: A',}},
+		ammo="Hoxne Ampulla",
 	}
 
 	sets.Weapons['Karambit'] = {
 		main="Karambit",
+		ammo="Coiste Bodhar",
 	}
 
 	sets.Weapons['Pole'] = {
 		main="Malignance Pole",
 		sub="Alber Strap",
+		ammo="Coiste Bodhar",
 	}
 
 	sets.Weapons['Club'] = {
 		main="Warp Cudgel",
+		ammo="Coiste Bodhar",
 	}
 
 	sets.Weapons['Godhands'] = {
 		main={ name="Godhands", augments={'Path: A',}},
+		ammo="Coiste Bodhar",
+	}
+
+	sets.Weapons['God-Hoxne'] = {
+		main={ name="Godhands", augments={'Path: A',}},
+		ammo="Hoxne Ampulla",
 	}
 
 	sets.Weapons.Sleep = {
@@ -107,8 +123,8 @@ function get_sets()
 
 	-- Standard Idle set with -DT, Refresh, Regen and movement gear
 	sets.Idle = { --70
-		ammo="Staunch Tathlum +1", --3
-		head={ name="Nyame Helm", augments={'Path: B',}}, --7
+		--ammo="Staunch Tathlum +1", --3
+		head="Null Masque", --10
 		body="Adamantite Armor", --20
 		hands={ name="Nyame Gauntlets", augments={'Path: B',}}, --7
 		legs=EMPY.Legs, --14
@@ -119,7 +135,7 @@ function get_sets()
 		right_ear={ name="Odnowa Earring +1", augments={'Path: A',}}, --3
 		left_ring="Chirich Ring +1",
 		right_ring="Archon Ring",
-		back={ name="Segomo's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},  --10/0
+		back="Null Shawl",
 	    --[[ ammo="Staunch Tathlum +1",
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},
@@ -169,12 +185,12 @@ function get_sets()
 
 	--Base TP set to build off
 	sets.OffenseMode.TP = {
-		ammo="Coiste Bodhar",
+		--ammo="Coiste Bodhar",
 		head="Adhemar Bonnet +1",
 		body="Ken. Samue +1",
 		hands="Adhemar Wrist. +1",
 		legs=EMPY.Legs,
-		feet=AF.Feet,
+		feet="Tatena. Sune. +1",
 		neck={ name="Mnk. Nodowa +2", augments={'Path: A',}},
 		waist="Moonbow Belt +1",
 		left_ear="Sherida Earring",
@@ -202,6 +218,7 @@ function get_sets()
 		body="Malignance Tabard",
 		hands="Malignance Gloves",
 		feet="Malignance Boots",
+		right_ear="Alabaster Earring",
 	})
 	--This set is used when OffenseMode is ACC and Enaged (Augments the TP base set)
 	sets.OffenseMode.ACC = set_combine(sets.OffenseMode.TP,{
@@ -213,7 +230,7 @@ function get_sets()
 	})
 
 	sets.OffenseMode.PDL = set_combine(sets.OffenseMode.DT,{
-	    ammo="Crepuscular Pebble",
+	    --ammo="Crepuscular Pebble",
 	})
 
 	sets.OffenseMode.MEVA = set_combine(sets.OffenseMode.DT,{
@@ -247,6 +264,10 @@ function get_sets()
 	sets.Precast = {}
 	-- Used for Magic Spells
 	sets.Precast.FastCast = {
+		ammo="Sapience Orb", -- 2
+		head="Herculean Helm", -- 7
+		hands={ name="Leyline Gloves", augments={'Accuracy+12','Mag. Acc.+14','"Mag.Atk.Bns."+15','"Fast Cast"+2',}}, -- 7
+		neck="Baetyl Pendant", --4
 		--[[ ammo="Sapience Orb", -- 2
 		head={ name="Herculean Helm", augments={'"Mag.Atk.Bns."+21','"Fast Cast"+6',}}, --13
 		body={ name="Taeon Tabard", augments={'"Fast Cast"+5','HP+47',}}, --9
@@ -267,6 +288,8 @@ function get_sets()
 		neck="Moonlight Necklace", --15
 		body="Emet Harness +1", -- 10
 		left_ear="Cryptic Earring", -- 4
+		right_ear="Trux Earring", -- 5
+		left_ring="Begrudging Ring", -- 5
 		right_ring="Petrov Ring", -- 4
 	    --[[ ammo="Sapience Orb", -- 2
 		neck="Moonlight Necklace", -- 15
@@ -295,19 +318,19 @@ function get_sets()
 	sets.JA["Focus"] = {}
 	sets.JA["Dodge"] = {}
 	sets.JA["Chakra"] = {
-		ammo="Crepuscular Pebble",
+		--ammo="Crepuscular Pebble",
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},
 		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
 		legs={ name="Nyame Flanchard", augments={'Path: B',}},
 		feet={ name="Nyame Sollerets", augments={'Path: B',}},
-		--neck={ name="Unmoving Collar +1", augments={'Path: A',}},
-		waist="Moonbow Belt +1",
+		neck={ name="Unmoving Collar +1", augments={'Path: A',}},
+		waist="Plat. Mog. Belt",
 		left_ear="Tuisto Earring",
 		right_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
 		left_ring="Regal Ring",
+		right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
 		back={ name="Segomo's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
-		--right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
 		--back={ name="Segomo's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Damage taken-5%',}}, 
 	}
 	sets.JA["Boost"] = {}
@@ -323,19 +346,19 @@ function get_sets()
 
 	--Default WS set base
 	sets.WS = { -- VS Base with Impetus Down
-		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
-		head="Adhemar Bonnet +1",
-		body="Adhemar Jacket +1",
-		hands="Mpaca's Gloves",
-		legs={ name="Nyame Flanchard", augments={'Path: B',}},
+		--ammo={ name="Coiste Bodhar", augments={'Path: A',}},
+		head="Mpaca's Cap",
+		body="Ken. Samue +1",
+		hands="Bhikku Gloves +3",
+		legs="Mpaca's Hose",
 		feet="Mpaca's Boots",
 		neck="Fotia Gorget",
 		waist="Moonbow Belt +1",
-		left_ear="Sherida Earring",
-		right_ear="Schere Earring",
+		left_ear="Alabaster Earring",
+		right_ear="Moonshade Earring",
 		left_ring="Regal Ring",
 		right_ring="Niqmaddu Ring",
-		back={ name="Segomo's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
+		back={ name="Segomo's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
 		--[[ ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head="Mpaca's Cap",
 		body="Mpaca's Doublet",
@@ -357,10 +380,16 @@ function get_sets()
 		-- Mpaca Legs -- SB II 5%
 		-- Earring / Ring SB II 10%
 		-- Need 10% SB
+		waist="Moonbow Belt +1", -- SB II 15
+		left_ear="Sherida Earring", -- SB II 5
+		right_ring="Niqmaddu Ring", -- SB II 5
+		legs="Mpaca's Hose", -- SB II 5
 		--neck={ name="Warder's Charm +1", augments={'Path: A',}},
 	})
 
 	sets.WS.MEVA = set_combine( sets.WS, { -- This maximize SB
+		neck="Warder's Charm +1",
+		left_ring="Murky Ring",
 		--[[ neck={ name="Warder's Charm +1", augments={'Path: A',}},
 		left_ring="Defending Ring", ]]
 	})
@@ -371,12 +400,13 @@ function get_sets()
 	sets.WS.PDL = set_combine(sets.WS,{})
 
 	sets.WS.Kicks = set_combine(sets.WS,{
+		hands="Bhikku Gloves +3",
 		feet=AF.Feet,
 		neck={ name="Mnk. Nodowa +2", augments={'Path: A',}},
 		left_ring="Gere Ring",
 		right_ring="Niqmaddu Ring",
 		waist="Moonbow Belt +1",
-		back={ name="Segomo's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
+		back={ name="Segomo's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
 		--[[ ammo="Crepuscular Pebble",
 		head="Mpaca's Cap",
 		body="Ken. Samue +1",
@@ -398,22 +428,30 @@ function get_sets()
 	sets.WS["One Inch Punch"] = set_combine(sets.WS,{})
 	sets.WS["Backhand Blow"] = set_combine(sets.WS,{})
 	sets.WS["Raging Fists"] = set_combine(sets.WS,{
+		hands="Bhikku Gloves +3",
 		neck={ name="Mnk. Nodowa +2", augments={'Path: A',}},
+		back={ name="Segomo's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
 		--[[ neck="Mnk. Nodowa +2",
 		feet="Ken. Sune-Ate +1", ]]
 	})
 	sets.WS["Spinning Attack"] = set_combine(sets.WS,{})
 	sets.WS["Howling Fist"] = set_combine(sets.WS,{
+		hands="Bhikku Gloves +3",
 		neck={ name="Mnk. Nodowa +2", augments={'Path: A',}},
+		back={ name="Segomo's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
 		--[[ neck="Mnk. Nodowa +2",
 		feet="Ken. Sune-Ate +1", ]]
 	})
 	sets.WS["Dragon Kick"] = sets.WS.Kicks
 	sets.WS["Asuran Fists"] = set_combine(sets.WS,{left_ring="Sroda Ring",})
 	sets.WS["Tornado Kick"] = sets.WS.Kicks
-	sets.WS["Victory Smite"] = set_combine(sets.WS,{})
+	sets.WS["Victory Smite"] = set_combine(sets.WS,{
+		head="Blistering Sallet +1",
+		hands="Bhikku Gloves +3",
+	})
 	sets.WS["Shijin Spiral"] = set_combine(sets.WS,{
-		back={ name="Segomo's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
+		hands="Bhikku Gloves +3",
+		back={ name="Segomo's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
 	})
 
 	--Impetus set has priority over any other modes
@@ -596,4 +634,5 @@ function user_file_unload()
     send_command('unbind ^numpad5')
     send_command('unbind ^numpad6')
     send_command('unbind ^numpad1')
+	send_command('unbind ^numpad3')
 end

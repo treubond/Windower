@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.3 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Fighting</string>
       <string>Combat</string>
+      <string>Debuff (High Priority)</string>
       <string>Weaponskills</string>
       <string>Curing Waltz</string>
-      <string>Debuff (High Priority)</string>
       <string>Debuff (Normal Priority)</string>
       <string>Debuff (Low Priority)</string>
       <string>Songs</string>
@@ -698,7 +698,7 @@
         <Charm>false</Charm>
       </Character_Debuff>
       <Character_Debuff>
-        <Name>Felione</Name>
+        <Name>Thedoktor</Name>
         <Sleep>false</Sleep>
         <Poison>false</Poison>
         <Paralysis>true</Paralysis>
@@ -750,7 +750,7 @@
         <Charm>false</Charm>
       </Character_Debuff>
       <Character_Debuff>
-        <Name>Thedoktor</Name>
+        <Name>Felione</Name>
         <Sleep>false</Sleep>
         <Poison>false</Poison>
         <Paralysis>true</Paralysis>
@@ -968,7 +968,6 @@
     <Normal_Priority>
       <string>Sleep</string>
       <string>Lullaby</string>
-      <string>Paralysis</string>
       <string>Silence</string>
       <string>Slow</string>
       <string>Elegy</string>
@@ -2501,11 +2500,11 @@
       <ID>400</ID>
     </Song_4>
     <Song_5>
-      <Name>Herculean Etude</Name>
+      <Name>Aria of Passion</Name>
       <Target />
-      <Buff>Etude</Buff>
+      <Buff>Aria</Buff>
       <Buff2 />
-      <ID>431</ID>
+      <ID>418</ID>
     </Song_5>
     <Dummy_1>
       <Name>Army's Paeon III</Name>

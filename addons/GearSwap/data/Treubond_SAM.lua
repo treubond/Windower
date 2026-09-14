@@ -73,7 +73,7 @@ function get_sets()
 	-- Standard Idle set with -DT, Refresh and Regen gear
 	sets.Idle = {
 		ammo="Staunch Tathlum +1",
-		head={ name="Nyame Helm", augments={'Path: B',}},
+		head="Null Masque",
 		body="Adamantite Armor",
 		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
 		legs={ name="Nyame Flanchard", augments={'Path: B',}},
@@ -150,7 +150,7 @@ function get_sets()
 		feet={ name="Nyame Sollerets", augments={'Path: B',}},
 		neck="Vim Torque +1",
 		waist="Sailfi Belt +1",
-		left_ear={ name="Schere Earring", augments={'Path: A',}},
+		left_ear="Dedition Earring",
 		right_ear="Kasuga Earring +2",
 		left_ring="Niqmaddu Ring",
 		right_ring="Lehko's Ring",

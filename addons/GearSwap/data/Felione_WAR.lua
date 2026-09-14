@@ -86,7 +86,7 @@ function get_sets()
 	sets.Idle = {
 		--ammo="Staunch Tathlum +1",
 		ammo="Crepuscular Pebble",
-		head="Sakpata's Helm",
+		head="Null Masque",
 		body="Sakpata's Plate",
 		hands="Sakpata's Gauntlets",
 		legs="Sakpata's Cuisses",
@@ -344,7 +344,7 @@ function get_sets()
 		neck="Rep. Plat. Medal",
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		left_ear="Thrud Earring",
-		right_ear="Ishvara Earring",
+		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		left_ring="Cornelia's Ring",
 		right_ring="Sroda Ring",
 		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},

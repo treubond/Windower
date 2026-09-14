@@ -139,7 +139,7 @@ function get_sets()
 
 	-- Standard Idle set with -DT,Refresh,Regen with NO movement gear
 	sets.Idle = {
-		head={ name="Nyame Helm", augments={'Path: B',}}, -- 7
+		head="Null Masque", -- 10
 		body={ name="Nyame Mail", augments={'Path: B',}}, -- 9
 		hands={ name="Nyame Gauntlets", augments={'Path: B',}}, -- 7
 		legs=EMP.Legs, -- 12
@@ -429,6 +429,7 @@ function get_sets()
 		legs={ name="Nyame Flanchard", augments={'Path: B',}},
 		feet={ name="Nyame Flanchard", augments={'Path: B',}},
 		neck={ name="Comm. Charm +2", augments={'Path: A',}},
+		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		left_ring="Dingir Ring",
 		right_ring="Ilabrat Ring",
 		back="Null Shawl",
@@ -572,7 +573,9 @@ function get_sets()
 		hands=EMP.Hands,
 		legs={ name="Nyame Flanchard", augments={'Path: B',}},
 		feet=REL.Feet,
+		neck={ name="Comm. Charm +2", augments={'Path: A',}},
 		left_ear="Ishvara Earring",
+		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		left_ring="Sroda Ring",
 		right_ring="Cornelia's Ring",
 		back={ name="Camulus's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},
@@ -597,6 +600,7 @@ function get_sets()
 		hands=EMP.Hands,
 		neck="Fotia Gorget",
 		waist="Fotia Belt",
+		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		right_ring="Dingir Ring",
 		back={ name="Camulus's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},
 		--[[ head={ name="Lanun Tricorne +3", augments={'Enhances "Winning Streak" effect',}},
@@ -648,8 +652,8 @@ function get_sets()
 		body=REL.Body,
 		feet=REL.Feet,
 		waist="Eschan Stone",
-		--left_ear="Friomisi Earring",
-		--right_ear="Crematio Earring",
+		left_ear="Friomisi Earring",
+		right_ear="Crematio Earring",
 		--back={ name="Camulus's Mantle", augments={'AGI+20','Mag. Acc+20 /Mag. Dmg.+20','AGI+10','Weapon skill damage +10%','Damage taken-5%',}},
 	})
 
@@ -674,7 +678,7 @@ function get_sets()
 	sets.WS.AM3.RA['Armageddon'] = {}
 
 	sets.WS['Aeolian Edge'] = set_combine(sets.WS.MAB, {
-		--right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
+		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 	})
 
 	sets.WS["Savage Blade"] = set_combine(sets.WS, {
@@ -709,8 +713,9 @@ function get_sets()
 
 	sets.WS["Leaden Salute"] = set_combine(sets.WS.MAB, {
 		head="Pixie Hairpin +1",
+		left_ring="Dingir Ring",
 		right_ring="Archon Ring",
-		--right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
+		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		--waist="Svelt. Gouriz +1",   -- Changes based off elemental function
 	})
 

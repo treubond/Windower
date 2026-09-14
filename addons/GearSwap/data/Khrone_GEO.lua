@@ -75,7 +75,7 @@ function get_sets()
 	-- Standard Idle set with -DT,Refresh,Regen and movement gear
 	sets.Idle = {
 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
-		head="Azimuth Hood +2",
+		head="Null Masque",
 		body="Jhakri Robe +2",
 		hands="Nyame Gauntlets",
 		legs="Nyame Flanchard",

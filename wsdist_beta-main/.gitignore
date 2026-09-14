@@ -1,0 +1,13 @@
+build/*
+defaults.txt
+*.toc
+*.manifest
+*.pkg
+*.pyc
+*.pyz
+*.html
+*.jpg
+*.jpeg
+*.spec
+venv10/*
+venv/*

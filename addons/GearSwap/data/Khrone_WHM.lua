@@ -72,7 +72,7 @@ function get_sets()
 		--main={ name="Queller Rod", augments={'Healing magic skill +15','"Cure" potency +10%','"Cure" spellcasting time -7%',}},
         main="Daybreak",
 		ammo="Crepuscular Pebble",
-		head={ name="Chironic Hat", augments={'Pet: Attack+11 Pet: Rng.Atk.+11','STR+9','"Refresh"+2','Accuracy+6 Attack+6','Mag. Acc.+9 "Mag.Atk.Bns."+9',}},
+		head="Null Masque",
         body="Ebers Bliaut +2",
         hands="Ebers Mitts +2",
         ring1="Stikini Ring +1",

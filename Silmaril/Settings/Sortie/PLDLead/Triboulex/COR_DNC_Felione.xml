@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.3 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Fighting</string>
       <string>Combat</string>
+      <string>Debuff (High Priority)</string>
       <string>Weaponskills</string>
       <string>Follow</string>
       <string>Job Abilities</string>
       <string>Curing Waltz</string>
       <string>Divine Waltz</string>
-      <string>Debuff (High Priority)</string>
       <string>Debuff (Normal Priority)</string>
       <string>Debuff (Low Priority)</string>
       <string>Food Use</string>
@@ -698,6 +698,58 @@
         <Charm>false</Charm>
       </Character_Debuff>
       <Character_Debuff>
+        <Name>Thedoktor</Name>
+        <Sleep>false</Sleep>
+        <Poison>false</Poison>
+        <Paralysis>true</Paralysis>
+        <Blindness>false</Blindness>
+        <Silence>false</Silence>
+        <Petrification>false</Petrification>
+        <Disease>false</Disease>
+        <Curse>false</Curse>
+        <Bind>false</Bind>
+        <Weight>false</Weight>
+        <Slow>false</Slow>
+        <Doom>false</Doom>
+        <Addle>false</Addle>
+        <Plague>false</Plague>
+        <Dia>false</Dia>
+        <Bio>false</Bio>
+        <Flash>false</Flash>
+        <Amnesia>false</Amnesia>
+        <STR_Down>false</STR_Down>
+        <DEX_Down>false</DEX_Down>
+        <VIT_Down>false</VIT_Down>
+        <AGI_Down>false</AGI_Down>
+        <INT_Down>false</INT_Down>
+        <MND_Down>false</MND_Down>
+        <CHR_Down>false</CHR_Down>
+        <Max_HP_Down>false</Max_HP_Down>
+        <Max_MP_Down>false</Max_MP_Down>
+        <Accuracy_Down>false</Accuracy_Down>
+        <Attack_Down>false</Attack_Down>
+        <Evasion_Down>false</Evasion_Down>
+        <Defense_Down>false</Defense_Down>
+        <Magic_Evasion_Down>false</Magic_Evasion_Down>
+        <Magic_Def_Down>false</Magic_Def_Down>
+        <Magic_Acc_Down>false</Magic_Acc_Down>
+        <Magic_Atk_Down>false</Magic_Atk_Down>
+        <Max_TP_Down>false</Max_TP_Down>
+        <Inhibit_TP>false</Inhibit_TP>
+        <Burn>false</Burn>
+        <Frost>false</Frost>
+        <Choke>false</Choke>
+        <Rasp>false</Rasp>
+        <Shock>false</Shock>
+        <Drown>false</Drown>
+        <Requiem>false</Requiem>
+        <Elegy>false</Elegy>
+        <Lullaby>false</Lullaby>
+        <Nocturne>false</Nocturne>
+        <Helix>false</Helix>
+        <Charm>false</Charm>
+      </Character_Debuff>
+      <Character_Debuff>
         <Name>Treubond</Name>
         <Sleep>false</Sleep>
         <Poison>false</Poison>
@@ -905,58 +957,6 @@
         <Helix>false</Helix>
         <Charm>false</Charm>
       </Character_Debuff>
-      <Character_Debuff>
-        <Name>Thedoktor</Name>
-        <Sleep>false</Sleep>
-        <Poison>false</Poison>
-        <Paralysis>true</Paralysis>
-        <Blindness>false</Blindness>
-        <Silence>false</Silence>
-        <Petrification>false</Petrification>
-        <Disease>false</Disease>
-        <Curse>false</Curse>
-        <Bind>false</Bind>
-        <Weight>false</Weight>
-        <Slow>false</Slow>
-        <Doom>false</Doom>
-        <Addle>false</Addle>
-        <Plague>false</Plague>
-        <Dia>false</Dia>
-        <Bio>false</Bio>
-        <Flash>false</Flash>
-        <Amnesia>false</Amnesia>
-        <STR_Down>false</STR_Down>
-        <DEX_Down>false</DEX_Down>
-        <VIT_Down>false</VIT_Down>
-        <AGI_Down>false</AGI_Down>
-        <INT_Down>false</INT_Down>
-        <MND_Down>false</MND_Down>
-        <CHR_Down>false</CHR_Down>
-        <Max_HP_Down>false</Max_HP_Down>
-        <Max_MP_Down>false</Max_MP_Down>
-        <Accuracy_Down>false</Accuracy_Down>
-        <Attack_Down>false</Attack_Down>
-        <Evasion_Down>false</Evasion_Down>
-        <Defense_Down>false</Defense_Down>
-        <Magic_Evasion_Down>false</Magic_Evasion_Down>
-        <Magic_Def_Down>false</Magic_Def_Down>
-        <Magic_Acc_Down>false</Magic_Acc_Down>
-        <Magic_Atk_Down>false</Magic_Atk_Down>
-        <Max_TP_Down>false</Max_TP_Down>
-        <Inhibit_TP>false</Inhibit_TP>
-        <Burn>false</Burn>
-        <Frost>false</Frost>
-        <Choke>false</Choke>
-        <Rasp>false</Rasp>
-        <Shock>false</Shock>
-        <Drown>false</Drown>
-        <Requiem>false</Requiem>
-        <Elegy>false</Elegy>
-        <Lullaby>false</Lullaby>
-        <Nocturne>false</Nocturne>
-        <Helix>false</Helix>
-        <Charm>false</Charm>
-      </Character_Debuff>
     </Debuff_List>
     <High_Priority>
       <string>Doom</string>
@@ -968,7 +968,6 @@
     <Normal_Priority>
       <string>Sleep</string>
       <string>Lullaby</string>
-      <string>Paralysis</string>
       <string>Silence</string>
       <string>Slow</string>
       <string>Elegy</string>

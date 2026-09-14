@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.3 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
       <string>Job Abilities</string>
       <string>Weaponskills</string>
-      <string>Curing Waltz</string>
-      <string>Divine Waltz</string>
       <string>Debuff (High Priority)</string>
       <string>Debuff (Normal Priority)</string>
       <string>Debuff (Low Priority)</string>
@@ -31,10 +29,10 @@
         <Max_Distance>20</Max_Distance>
         <Min_Distance>0</Min_Distance>
         <Position>
-          <Enabled>false</Enabled>
+          <Enabled>true</Enabled>
           <All_Enemies>true</All_Enemies>
           <Player_Type>false</Player_Type>
-          <Enemy_Type>false</Enemy_Type>
+          <Enemy_Type>true</Enemy_Type>
           <Static_Type>false</Static_Type>
           <Player_Name />
           <White_List />
@@ -43,8 +41,8 @@
           <Position_X>0</Position_X>
           <Position_Y>0</Position_Y>
           <Position_Z>0</Position_Z>
-          <Direction />
-          <Face_Angle>30</Face_Angle>
+          <Direction>Back</Direction>
+          <Face_Angle>20</Face_Angle>
           <Delay_Time>1</Delay_Time>
           <Enabled_Reposition>true</Enabled_Reposition>
           <Dwell_Time>1</Dwell_Time>
@@ -565,7 +563,7 @@
     </Spells>
     <Jigs>
       <Curing_Waltz>
-        <Enabled>true</Enabled>
+        <Enabled>false</Enabled>
         <Curing_Waltz_I>60</Curing_Waltz_I>
         <Curing_Waltz_I_Enabled>false</Curing_Waltz_I_Enabled>
         <Curing_Waltz_II>130</Curing_Waltz_II>
@@ -582,7 +580,7 @@
         <Over_Cure>0</Over_Cure>
       </Curing_Waltz>
       <Divine_Waltz>
-        <Enabled>true</Enabled>
+        <Enabled>false</Enabled>
         <Divine_Waltz_I>69</Divine_Waltz_I>
         <Divine_Waltz_I_Enabled>true</Divine_Waltz_I_Enabled>
         <Divine_Waltz_II>280</Divine_Waltz_II>

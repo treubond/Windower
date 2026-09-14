@@ -2,19 +2,26 @@
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Version>4.0.2 Main</Version>
   <Priority>
-    <Priority_Rank />
+    <Priority_Rank>
+      <string>Fighting</string>
+      <string>Combat</string>
+      <string>Trigger #1</string>
+      <string>Medicine</string>
+      <string>Weaponskills</string>
+      <string>Job Abilities</string>
+    </Priority_Rank>
   </Priority>
   <Fighting>
     <Combat_Action>
       <Combat>
         <Name />
-        <Enabled>false</Enabled>
-        <Auto_Distance>false</Auto_Distance>
-        <Engage>false</Engage>
+        <Enabled>true</Enabled>
+        <Auto_Distance>true</Auto_Distance>
+        <Engage>true</Engage>
         <Disengage>false</Disengage>
-        <Run>false</Run>
+        <Run>true</Run>
         <Allow_Interruptions>false</Allow_Interruptions>
-        <Face_Toward>false</Face_Toward>
+        <Face_Toward>true</Face_Toward>
         <Face_Away>false</Face_Away>
         <Lockon>false</Lockon>
         <Lockoff>false</Lockoff>
@@ -230,11 +237,11 @@
       </Shooting>
     </Combat_Action>
     <Weaponskills>
-      <Enabled>false</Enabled>
+      <Enabled>true</Enabled>
       <Enable_Enemy_HP>false</Enable_Enemy_HP>
       <MP_Limit>false</MP_Limit>
-      <WeaponType />
-      <WeaponSkill />
+      <WeaponType>Dagger</WeaponType>
+      <WeaponSkill>Rudra's Storm</WeaponSkill>
       <Enable_Target>false</Enable_Target>
       <Engaged_Check>false</Engaged_Check>
       <Disable_Face>false</Disable_Face>
@@ -475,13 +482,13 @@
       <Impact_Burst>false</Impact_Burst>
     </Burst>
     <Offense>
-      <Enabled>false</Enabled>
+      <Enabled>true</Enabled>
       <Validate_IDs>true</Validate_IDs>
       <Smart_Target>false</Smart_Target>
       <Target_Lockon>false</Target_Lockon>
       <Pause_Weakened>false</Pause_Weakened>
-      <Fighting_Mode>Aggressive</Fighting_Mode>
-      <Targeting_Mode>Any</Targeting_Mode>
+      <Fighting_Mode>Passive</Fighting_Mode>
+      <Targeting_Mode>Priority</Targeting_Mode>
       <Player />
       <Movement>Self</Movement>
       <Enemy_Count>1</Enemy_Count>
@@ -489,7 +496,9 @@
       <Enemy_Elevation>10</Enemy_Elevation>
       <Claim_Timeout>15</Claim_Timeout>
       <Claim_Delay>1</Claim_Delay>
-      <Priority_List />
+      <Priority_List>
+        <string>Xevioso</string>
+      </Priority_List>
       <Black_List />
       <White_List />
     </Offense>
@@ -500,7 +509,14 @@
     <Manual_Cure>true</Manual_Cure>
     <Priority_Enable>false</Priority_Enable>
     <Priority_Count>0</Priority_Count>
-    <Cure_List />
+    <Cure_List>
+      <string>Thedoktor</string>
+      <string>Treubond</string>
+      <string>Screamineagle</string>
+      <string>Khrone</string>
+      <string>Valarmorghulis</string>
+      <string>Felione</string>
+    </Cure_List>
     <Spells>
       <Cure>
         <Enabled>false</Enabled>
@@ -558,15 +574,15 @@
         <Enabled>false</Enabled>
         <Curing_Waltz_I>60</Curing_Waltz_I>
         <Curing_Waltz_I_Enabled>false</Curing_Waltz_I_Enabled>
-        <Curing_Waltz_II>130</Curing_Waltz_II>
-        <Curing_Waltz_II_Enabled>false</Curing_Waltz_II_Enabled>
-        <Curing_Waltz_III>270</Curing_Waltz_III>
-        <Curing_Waltz_III_Enabled>false</Curing_Waltz_III_Enabled>
+        <Curing_Waltz_II>154</Curing_Waltz_II>
+        <Curing_Waltz_II_Enabled>true</Curing_Waltz_II_Enabled>
+        <Curing_Waltz_III>350</Curing_Waltz_III>
+        <Curing_Waltz_III_Enabled>true</Curing_Waltz_III_Enabled>
         <Curing_Waltz_IV>450</Curing_Waltz_IV>
         <Curing_Waltz_IV_Enabled>false</Curing_Waltz_IV_Enabled>
         <Curing_Waltz_V>600</Curing_Waltz_V>
         <Curing_Waltz_V_Enabled>false</Curing_Waltz_V_Enabled>
-        <Threshold>75</Threshold>
+        <Threshold>50</Threshold>
         <Priority_Threshold>85</Priority_Threshold>
         <Priority_Promote_Rate>2</Priority_Promote_Rate>
         <Over_Cure>30</Over_Cure>
@@ -576,8 +592,8 @@
         <Divine_Waltz_I>60</Divine_Waltz_I>
         <Divine_Waltz_I_Enabled>false</Divine_Waltz_I_Enabled>
         <Divine_Waltz_II>280</Divine_Waltz_II>
-        <Divine_Waltz_II_Enabled>false</Divine_Waltz_II_Enabled>
-        <Threshold>80</Threshold>
+        <Divine_Waltz_II_Enabled>true</Divine_Waltz_II_Enabled>
+        <Threshold>60</Threshold>
         <Over_Cure>30</Over_Cure>
         <Targets>3</Targets>
       </Divine_Waltz>
@@ -788,9 +804,9 @@
     <Low_Priority />
   </Enhancing>
   <Abilities>
-    <Enabled>false</Enabled>
+    <Enabled>true</Enabled>
     <Main_Job>
-      <Name />
+      <Name>Dancer</Name>
       <Warrior>
         <Mighty_Strikes>false</Mighty_Strikes>
         <Provoke>false</Provoke>
@@ -1229,21 +1245,21 @@
       </Puppetmaster>
       <Dancer>
         <Trance>false</Trance>
-        <Samba />
+        <Samba>Haste Samba</Samba>
         <Maintain_Step_Time>10</Maintain_Step_Time>
-        <Build_Step_Time>0</Build_Step_Time>
+        <Build_Step_Time>10</Build_Step_Time>
         <Flourish_III_WS_Only>false</Flourish_III_WS_Only>
         <Quickstep>false</Quickstep>
-        <Box_Step>false</Box_Step>
+        <Box_Step>true</Box_Step>
         <Stutter_Step>false</Stutter_Step>
-        <Feather_Step>false</Feather_Step>
+        <Feather_Step>true</Feather_Step>
         <Animated_Flourish>false</Animated_Flourish>
         <Animated_Flourish_Count>0</Animated_Flourish_Count>
         <Desperate_Flourish>false</Desperate_Flourish>
         <Violent_Flourish>false</Violent_Flourish>
-        <Reverse_Flourish>false</Reverse_Flourish>
-        <Reverse_Flourish_Count>0</Reverse_Flourish_Count>
-        <Reverse_Flourish_TP>0</Reverse_Flourish_TP>
+        <Reverse_Flourish>true</Reverse_Flourish>
+        <Reverse_Flourish_Count>3</Reverse_Flourish_Count>
+        <Reverse_Flourish_TP>600</Reverse_Flourish_TP>
         <Building_Flourish>false</Building_Flourish>
         <Building_Flourish_Count>0</Building_Flourish_Count>
         <Building_Flourish_TP>0</Building_Flourish_TP>
@@ -1253,9 +1269,9 @@
         <Striking_Flourish>false</Striking_Flourish>
         <Ternary_Flourish>false</Ternary_Flourish>
         <Contradance>false</Contradance>
-        <Saber_Dance>false</Saber_Dance>
+        <Saber_Dance>true</Saber_Dance>
         <Fan_Dance>false</Fan_Dance>
-        <No_Foot_Rise>false</No_Foot_Rise>
+        <No_Foot_Rise>true</No_Foot_Rise>
         <Presto_Only>false</Presto_Only>
         <Presto_Quickstep>false</Presto_Quickstep>
         <Presto_Stutter_Step>false</Presto_Stutter_Step>
@@ -1993,7 +2009,7 @@
     <Geo_Position />
   </Geomancy>
   <Items>
-    <Enable_Medicine>false</Enable_Medicine>
+    <Enable_Medicine>true</Enable_Medicine>
     <Enable_Tools>false</Enable_Tools>
     <Enable_Ammo>false</Enable_Ammo>
     <Enable_Food>false</Enable_Food>
@@ -2003,7 +2019,7 @@
     <HP_Potion_List />
     <MP_Potion_Threshold>0</MP_Potion_Threshold>
     <HP_Potion_Threshold>0</HP_Potion_Threshold>
-    <Warning_Type />
+    <Warning_Type>Party</Warning_Type>
     <Warning_Name />
     <Echo_Drop>false</Echo_Drop>
     <Echo_Drop_Warning>0</Echo_Drop_Warning>
@@ -2015,8 +2031,8 @@
     <Remedy_Warning>0</Remedy_Warning>
     <Holy_Water>false</Holy_Water>
     <Holy_Water_Warning>0</Holy_Water_Warning>
-    <Panacea>false</Panacea>
-    <Panacea_Warning>0</Panacea_Warning>
+    <Panacea>true</Panacea>
+    <Panacea_Warning>5</Panacea_Warning>
     <Doom>false</Doom>
     <Curse>false</Curse>
     <Poison>false</Poison>
@@ -2040,13 +2056,13 @@
     <Requiem>false</Requiem>
     <Elegy>false</Elegy>
     <Nocturne>false</Nocturne>
-    <STR_Down>false</STR_Down>
-    <DEX_Down>false</DEX_Down>
-    <VIT_Down>false</VIT_Down>
-    <AGI_Down>false</AGI_Down>
-    <INT_Down>false</INT_Down>
-    <MND_Down>false</MND_Down>
-    <CHR_Down>false</CHR_Down>
+    <STR_Down>true</STR_Down>
+    <DEX_Down>true</DEX_Down>
+    <VIT_Down>true</VIT_Down>
+    <AGI_Down>true</AGI_Down>
+    <INT_Down>true</INT_Down>
+    <MND_Down>true</MND_Down>
+    <CHR_Down>true</CHR_Down>
     <Max_HP_Down>false</Max_HP_Down>
     <Max_MP_Down>false</Max_MP_Down>
     <Max_TP_Down>false</Max_TP_Down>
@@ -2244,7 +2260,8 @@
     <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
-    <On_Load />
+    <On_Load>gs c WeaponMode Aeneas;
+gs c OffenseMode DT;</On_Load>
     <On_Unload />
     <On_Start />
     <On_Stop />
@@ -2252,13 +2269,13 @@
   </Scripts>
   <Triggers>
     <Trigger_I>
-      <Enabled>false</Enabled>
-      <Actor_Type />
-      <Actor />
+      <Enabled>true</Enabled>
+      <Actor_Type>Enemy</Actor_Type>
+      <Actor>Xevioso</Actor>
       <Actor_All>false</Actor_All>
-      <Category />
-      <Type />
-      <Action />
+      <Category>Abilities</Category>
+      <Type>Enemy TP</Type>
+      <Action>Droning Whirlwind</Action>
       <Buff_State />
       <Buff_Time>30</Buff_Time>
       <HP_Enabled>false</HP_Enabled>
@@ -2276,10 +2293,10 @@
       <Chat_Message />
       <Response_Command />
       <Command_Pause>2</Command_Pause>
-      <Response_Category />
-      <Response_Type />
-      <Response_Action />
-      <Response_Target_Type />
+      <Response_Category>Abilities</Response_Category>
+      <Response_Type>Flourishes</Response_Type>
+      <Response_Action>Climactic Flourish</Response_Action>
+      <Response_Target_Type>Self</Response_Target_Type>
       <Response_Target />
       <Delay>0</Delay>
       <Time_Out>5</Time_Out>
@@ -2336,9 +2353,9 @@
         </Position>
       </Combat>
       <Start_Type>Default</Start_Type>
-      <Warning_Enable_Start>false</Warning_Enable_Start>
-      <Warning_Message_Start />
-      <Warning_Type_Start />
+      <Warning_Enable_Start>true</Warning_Enable_Start>
+      <Warning_Message_Start>Climactic Flourish</Warning_Message_Start>
+      <Warning_Type_Start>Party</Warning_Type_Start>
       <Warning_Name_Start />
       <Warning_Enable_End>false</Warning_Enable_End>
       <Warning_Message_End />

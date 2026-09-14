@@ -5,5 +5,5 @@ return {
     "Chev. Cuisses +2",
     "Chev. Sabatons +2",
     "Per. Lucky Egg",
-    "Cab. Gauntlets +3",
+    "Cab. Gauntlets +4",
 }

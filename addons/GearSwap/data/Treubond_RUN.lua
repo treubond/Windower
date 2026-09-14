@@ -206,7 +206,7 @@ function get_sets()
 	-- Standard Idle set
 	sets.Idle = {
 		ammo="Yamarang",
-		head={ name="Nyame Helm", augments={'Path: B',}},
+		head="Null Masque",
 		body=EMPY.Body,
 		hands=EMPY.Hands,
 		legs=EMPY.Legs,
@@ -235,7 +235,7 @@ function get_sets()
 
 	sets.Idle.PDT = set_combine( sets.Idle, {
 		ammo="Staunch Tathlum +1",
-		head={ name="Nyame Helm", augments={'Path: B',}},
+		head="Null Masque",
 		body=EMPY.Body,
 		hands=EMPY.Hands,
 		legs=EMPY.Legs,
@@ -278,14 +278,16 @@ function get_sets()
 
 	sets.Idle.DT = set_combine( sets.Idle, {
 		ammo="Staunch Tathlum +1",
-		head={ name="Nyame Helm", augments={'Path: B',}},
+		head="Null Masque",
 		body=EMPY.Body,
 		hands=EMPY.Hands,
 		legs=EMPY.Legs,
 		feet=EMPY.Feet,
-		neck="Warder's Charm +1",
+		--neck="Warder's Charm +1",
+		neck="Loricate Torque +1",
 		waist="Plat. Mog. Belt",
-		left_ear="Eabani Earring",
+		--left_ear="Eabani Earring",
+		left_ear="Tuisto Earring",
 		right_ear="Odnowa Earring +1",
 		left_ring="Moonlight Ring",
 		right_ring="Shadow Ring",
@@ -440,7 +442,7 @@ function get_sets()
         neck="Moonlight Necklace", --15
         waist="Plat. Mog. Belt",
         left_ear="Cryptic Earring", -- 4
-        right_ear="Magnetic Earring",
+        right_ear="Trux Earring", -- 5
         left_ring="Odium Ring", -- 4
         right_ring="Supershear Ring", -- 5
         back=Ogma.SIR, -- 10
@@ -460,11 +462,11 @@ function get_sets()
 	} -- 99 Enmity 2884 HP / 840 MP
 
 	--This set is used as base as is overwrote by specific gear changes (Spell Interruption Rate Down)
-	sets.SIRD = set_combine(sets.Idle.DT, { -- 112
+	sets.SIRD = set_combine(sets.Idle.DT, { -- 107
 		ammo="Staunch Tathlum +1", -- 11
 		head=EMPY.Head, -- 20
 		body="Nyame Mail", -- 0
-		hands="Rawhide Gloves", -- 15
+		hands="Regal Gauntlets", -- 10
 		legs="Carmine Cuisses +1", -- 20
 		feet=EMPY.Feet, -- 0
 		neck="Moonlight Necklace", -- 15
@@ -531,7 +533,8 @@ function get_sets()
 		ammo="Staunch Tathlum +1",
 		head=EMPY.Head,
 		body="Nyame Mail",
-		hands=EMPY.Hands,
+		hands="Regal Gauntlets", -- 10
+		--hands=EMPY.Hands,
 		legs=RELIC.Legs,
 		--legs="Carmine Cuisses +1",
 		feet=EMPY.Feet,

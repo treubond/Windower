@@ -55,7 +55,7 @@ function get_sets()
 	--Standard Idle set with -DT,Refresh,Regen and movement gear
 	sets.Idle = {
 		ammo="Staunch Tathlum +1",
-		head="Befouled Crown",
+		head="Null Masque",
 		body="Jhakri Robe +2",
 		hands="Wicce Gloves +2",
 		legs="Wicce Chausses +2",
@@ -86,7 +86,7 @@ function get_sets()
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
 	sets.Idle.DT = set_combine(sets.Idle, {
-		head="Wicce Petasos +2", -- 10
+		--head="Wicce Petasos +2", -- 10
 	})
 	sets.Idle.PDT = set_combine(sets.Idle, {})
 	sets.Idle.MEVA = set_combine(sets.Idle, {
@@ -114,7 +114,20 @@ function get_sets()
 		waist="Gishdubar Sash", ]]
 	}
 
-	sets.OffenseMode = {}
+	sets.OffenseMode = {
+		head="Wicce Petasos +2",
+		body="Wicce Coat +2",
+		hands="Wicce Gloves +2",
+		legs="Wicce Chausses +2",
+		feet="Wicce Sabots +2",
+		left_ring="Chirich Ring +1",
+		right_ring="Lehko's Ring",
+		neck="Null Loop",
+		left_ear="Crep. Earring",
+		right_ear="Telos Earring",
+		waist="Eschan Stone",
+		back="Null Shawl",
+	}
 	sets.OffenseMode.TP = set_combine(sets.OffenseMode,{ })
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode,{ })
 	sets.OffenseMode.ACC = set_combine(sets.OffenseMode,{ })

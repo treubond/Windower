@@ -19,7 +19,7 @@ Buff_Delay = 2 -- Used this to slow down auto buffing
 Tank_Delay = 1 -- delays between tanking actions (only used when auto-buffing enabled and target locked on)
 
 --Modes for specific to Paladin.  These are defined below in "Weapons".
-state.WeaponMode:options('Burtgang','Naegling','Club','Shining One','Ragnarok')
+state.WeaponMode:options('Burtgang','Savage Blade','Club','Shining One','Ragnarok')
 state.WeaponMode:set('Burtgang')
 
 -- Function used to change pallets based off sub job and modes
@@ -101,7 +101,7 @@ function get_sets()
 		main="Burtgang",
 	}
 
-	sets.Weapons['Naegling'] = {
+	sets.Weapons['Savage Blade'] = {
 		main="Naegling",
 	}
 
@@ -323,7 +323,7 @@ function get_sets()
 		neck="Moonlight Necklace", -- 15
 		--waist="Creed Baudrier", -- 5
 		left_ear="Cryptic Earring", -- 4
-		right_ear="Eabani Earring",
+		right_ear="Trux Earring", -- 5
 		left_ring="Apeile Ring +1", -- 9
 		right_ring="Apeile Ring", -- 9
 		back="Weard Mantle", -- 5
@@ -492,6 +492,7 @@ function get_sets()
 
 
 	sets.Midcast["Reprisal"] = { -- Block rate is based off HP
+		hands="Regal Gauntlets",
 		--[[ ammo="Staunch Tathlum +1",
 		head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
 		body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},

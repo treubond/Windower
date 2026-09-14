@@ -572,8 +572,8 @@ function init_gear_sets()
     -- Idle sets (default idle set not needed since the other three are defined, but leaving for testing purposes)
 
     sets.idle = {
-        head="Hashishin Kavuk +2",
-        body="Hashishin Mintan +2",
+        head="Null Masque",
+        body="Adamantite Armor",
         hands="Hashi. Bazu. +2",
         legs="Hashishin Tayt +2",
         feet="Hashi. Basmak +2",

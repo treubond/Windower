@@ -244,13 +244,13 @@ function get_sets()
 		main="Bolelabunga",
 		sub="Culminus",
 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
-		head="Befouled Crown",
+		head="Null Masque",
 		body="Jhakri Robe +2",
 		hands="Nyame Gauntlets",
 		legs={ name="Nyame Flanchard", augments={'Path: B',}},
 		feet={ name="Nyame Sollerets", augments={'Path: B',}},
 		neck={ name="Loricate Torque +1", augments={'Path: A',}},
-		waist="Hierarch Belt",
+		waist="Null Belt",
 		left_ear="Odnowa Earring +1",
 		right_ear="Eabani Earring",
 		left_ring="Shneddick Ring",
@@ -282,7 +282,7 @@ function get_sets()
 		main="Bolelabunga",
 		sub="Culminus",
 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
-		head=EMPY.Head, --12
+		head="Null Masque", --EMPY.Head, --12
 		body="Jhakri Robe +2",
 		hands="Nyame Gauntlets", --7
 		legs={ name="Nyame Flanchard", augments={'Path: B',}}, --8

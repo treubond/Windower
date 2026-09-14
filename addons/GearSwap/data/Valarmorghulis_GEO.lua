@@ -60,7 +60,7 @@ function get_sets()
 	RELIC.Feet = "Bagua Sandals +4"
 	
 	EMPY.Head = "Azimuth Hood +3"
-	EMPY.Body = "Azimuth Coat +2"
+	EMPY.Body = "Azimuth Coat +3"
 	EMPY.Hands = "Azimuth Gloves +2"
 	EMPY.Legs = "Azimuth Tights +3"
 	EMPY.Feet = "Azimuth Gaiters +3"
@@ -108,8 +108,8 @@ function get_sets()
 	-- Standard Idle set with -DT,Refresh,Regen and movement gear
 	sets.Idle = {
 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
-		head=EMPY.Head, -- 11
-		body="Jhakri Robe +2",
+		head="Null Masque", -- 10
+		body=EMPY.Body,
 		hands=EMPY.Hands, -- 11
 		legs={ name="Nyame Flanchard", augments={'Path: B',}}, -- 8/8
 		feet=EMPY.Feet, -- 10
@@ -434,6 +434,7 @@ function get_sets()
 		main="Idris",
 		sub="Genmei Shield",
 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+		body=EMPY.Body,
 		hands=AF.Hands,
 		neck="Bagua Charm +2",
 		legs=RELIC.Legs, -- 21
@@ -516,6 +517,7 @@ function get_sets()
 		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
 		legs={ name="Nyame Flanchard", augments={'Path: B',}},
 		feet={ name="Nyame Sollerets", augments={'Path: B',}},
+		left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 	    --[[ range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body={ name="Nyame Mail", augments={'Path: B',}},

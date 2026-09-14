@@ -37,7 +37,7 @@ UI_Name = 'TP Mode'
 
 --Melee or Ranged Mode
 state.JobMode:options('Standard','Melee','Ranged','Subtle Blow')
-state.JobMode:set('Melee')
+state.JobMode:set('Standard')
 
 -- Initialize Player
 jobsetup (LockStylePallet,MacroBook,MacroSet)
@@ -197,12 +197,13 @@ function get_sets()
 	-- Standard Idle set with -DT,Refresh,Regen with NO movement gear
 	sets.Idle = {
 		ammo=Ammo.TP,
-		head="Nyame Helm",
+		head="Null Masque",
 		body="Nyame Mail",
 		hands="Nyame Gauntlets",
 		legs="Nyame Flanchard",
 		feet="Nyame Sollerets",
 		neck={ name="Loricate Torque +1", augments={'Path: A',}},
+		waist="Null Belt",
 		left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
 		right_ear="Alabaster Earring",
 		left_ring="Chirich Ring +1",
@@ -563,6 +564,8 @@ function get_sets()
 	sets.WS.WSD = set_combine(sets.WS, {
 		ammo=Ammo.PHY_WS,
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+		left_ear="Ishvara Earring",
+		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		--[[ ammo=Ammo.PHY_WS,
 		neck={ name="Scout's Gorget +2", augments={'Path: A',}},
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
@@ -575,6 +578,10 @@ function get_sets()
 
 	-- Magic Attack Bonus
 	sets.WS.MAB = set_combine(sets.WS, {
+		ammo=Ammo.MAB,
+		waist="Eschan Stone", -- Orpheus/Obi Swap
+		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
+		right_ring="Dingir Ring",
 		--[[ ammo=Ammo.MAB,
 		waist="Eschan Stone", -- Orpheus/Obi Swap
 		left_ear="Friomisi Earring",
@@ -736,6 +743,9 @@ function get_sets()
 
 	-- Crossbow Weaponskills
 	sets.WS["Trueflight"] = set_combine(sets.WS.MAB, {
+		waist="Eschan Stone",
+		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
+		left_ring="Dingir Ring",
 		--[[ neck={ name="Scout's Gorget +2", augments={'Path: A',}},
 		waist="Eschan Stone",
 		left_ear="Friomisi Earring",

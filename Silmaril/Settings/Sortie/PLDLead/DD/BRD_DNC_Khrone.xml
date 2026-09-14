@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.3 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
@@ -2474,25 +2474,25 @@
       <ID>417</ID>
     </Song_1>
     <Song_2>
-      <Name>Victory March</Name>
-      <Target />
-      <Buff>March</Buff>
-      <Buff2 />
-      <ID>420</ID>
-    </Song_2>
-    <Song_3>
       <Name>Valor Minuet V</Name>
       <Target />
       <Buff>Minuet</Buff>
       <Buff2 />
       <ID>398</ID>
-    </Song_3>
-    <Song_4>
+    </Song_2>
+    <Song_3>
       <Name>Valor Minuet IV</Name>
       <Target />
       <Buff>Minuet</Buff>
       <Buff2 />
       <ID>397</ID>
+    </Song_3>
+    <Song_4>
+      <Name>Aria of Passion</Name>
+      <Target />
+      <Buff>Aria</Buff>
+      <Buff2 />
+      <ID>418</ID>
     </Song_4>
     <Song_5>
       <Name />
@@ -2538,17 +2538,17 @@
     </Dummy_5>
     <Pianissimo_1>
       <Name>Mage's Ballad III</Name>
-      <Target>Screamineagle</Target>
+      <Target>Valarmorghulis</Target>
       <Buff>Ballad</Buff>
       <Buff2>Any</Buff2>
       <ID>388</ID>
     </Pianissimo_1>
     <Pianissimo_2>
-      <Name>Mage's Ballad III</Name>
-      <Target>Valarmorghulis</Target>
-      <Buff>Ballad</Buff>
-      <Buff2>Any</Buff2>
-      <ID>388</ID>
+      <Name />
+      <Target />
+      <Buff />
+      <Buff2 />
+      <ID>0</ID>
     </Pianissimo_2>
     <Pianissimo_3>
       <Name />

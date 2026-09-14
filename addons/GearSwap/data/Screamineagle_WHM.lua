@@ -101,7 +101,7 @@ function get_sets()
 		main="Daybreak",
 		sub="Ammurapi Shield",
 		ammo="Staunch Tathlum +1", --  3/3
-		head={ name="Nyame Helm", augments={'Path: B',}}, -- 7/7
+		head="Null Masque", -- 10/10
 		body=AF.Body,
 		hands="Bunzi's Gloves", -- 8/8
 		legs=EMPY.Legs, -- 12/12
@@ -438,7 +438,7 @@ function get_sets()
 
 	sets.Midcast["Erase"] = set_combine(sets.Midcast, {
 		main="Yagrush",
-		neck="Clr. Torque +1",
+		neck="Clr. Torque +2",
 		-- neck={ name="Clr. Torque +2", augments={'Path: A',}}, 
 	})
 

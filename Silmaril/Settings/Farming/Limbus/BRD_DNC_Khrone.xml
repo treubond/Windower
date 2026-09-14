@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Fighting</string>
       <string>Combat</string>
       <string>Weaponskills</string>
+      <string>Dispelling</string>
       <string>Curing Waltz</string>
       <string>Divine Waltz</string>
       <string>Debuff (High Priority)</string>
@@ -278,7 +279,7 @@
       <Fast_Follow>
         <Face>false</Face>
         <Max_Distance>0.5</Max_Distance>
-        <Disengage>false</Disengage>
+        <Disengage>true</Disengage>
         <Pause>false</Pause>
         <Interrupt>false</Interrupt>
       </Fast_Follow>
@@ -488,7 +489,7 @@
     <Offense>
       <Enabled>true</Enabled>
       <Validate_IDs>true</Validate_IDs>
-      <Smart_Target>false</Smart_Target>
+      <Smart_Target>true</Smart_Target>
       <Target_Lockon>false</Target_Lockon>
       <Pause_Weakened>false</Pause_Weakened>
       <Fighting_Mode>Passive</Fighting_Mode>
@@ -580,7 +581,7 @@
         <Curing_Waltz_IV_Enabled>false</Curing_Waltz_IV_Enabled>
         <Curing_Waltz_V>600</Curing_Waltz_V>
         <Curing_Waltz_V_Enabled>false</Curing_Waltz_V_Enabled>
-        <Threshold>75</Threshold>
+        <Threshold>60</Threshold>
         <Priority_Threshold>85</Priority_Threshold>
         <Priority_Promote_Rate>2</Priority_Promote_Rate>
         <Over_Cure>30</Over_Cure>
@@ -591,7 +592,7 @@
         <Divine_Waltz_I_Enabled>true</Divine_Waltz_I_Enabled>
         <Divine_Waltz_II>280</Divine_Waltz_II>
         <Divine_Waltz_II_Enabled>false</Divine_Waltz_II_Enabled>
-        <Threshold>74</Threshold>
+        <Threshold>65</Threshold>
         <Over_Cure>30</Over_Cure>
         <Targets>3</Targets>
       </Divine_Waltz>
@@ -989,11 +990,11 @@
     <Low_Priority />
   </Debuff>
   <Enfeebling>
-    <Dispelling_Enable>false</Dispelling_Enable>
-    <Mode />
+    <Dispelling_Enable>true</Dispelling_Enable>
+    <Mode>Party Assist</Mode>
     <Assist />
-    <Targeting_Mode />
-    <Priority_Mode />
+    <Targeting_Mode>Any</Targeting_Mode>
+    <Priority_Mode>Free</Priority_Mode>
     <Enemy_Count>1</Enemy_Count>
     <Claim_Delay>1</Claim_Delay>
     <Distance>21</Distance>
@@ -1053,7 +1054,7 @@
         <Protect>false</Protect>
         <Shell>false</Shell>
         <Haste>false</Haste>
-        <Spikes>false</Spikes>
+        <Spikes>true</Spikes>
         <Warcry>false</Warcry>
         <Enspell>false</Enspell>
         <Phalanx>false</Phalanx>
@@ -2523,11 +2524,11 @@
       <ID>388</ID>
     </Pianissimo_1>
     <Pianissimo_2>
-      <Name />
-      <Target />
-      <Buff />
-      <Buff2 />
-      <ID>0</ID>
+      <Name>Blade Madrigal</Name>
+      <Target>Screamineagle</Target>
+      <Buff>Madrigal</Buff>
+      <Buff2>Minuet</Buff2>
+      <ID>400</ID>
     </Pianissimo_2>
     <Pianissimo_3>
       <Name />
@@ -2586,14 +2587,14 @@
       <ID>0</ID>
     </Pianissimo_10>
     <Rebuff_Time>65</Rebuff_Time>
-    <Marcato />
+    <Marcato>Honor March</Marcato>
     <NiTro_Recast>8.5</NiTro_Recast>
     <NiTro_Warning_Type>Party</NiTro_Warning_Type>
     <NiTro_Warning_Name />
     <NiTro_Warning_Message>NiTro in 15</NiTro_Warning_Message>
     <NiTro_Warning_Time>15</NiTro_Warning_Time>
     <NiTro_Range>21</NiTro_Range>
-    <NiTro_Players>0</NiTro_Players>
+    <NiTro_Players>5</NiTro_Players>
     <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>

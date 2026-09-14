@@ -2,19 +2,28 @@
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Version>4.0.2 Main</Version>
   <Priority>
-    <Priority_Rank />
+    <Priority_Rank>
+      <string>Fighting</string>
+      <string>Combat</string>
+      <string>Medicine</string>
+      <string>Weaponskills</string>
+      <string>Job Abilities</string>
+      <string>Trigger #1</string>
+      <string>Trigger #2</string>
+      <string>Trigger #3</string>
+    </Priority_Rank>
   </Priority>
   <Fighting>
     <Combat_Action>
       <Combat>
         <Name />
-        <Enabled>false</Enabled>
-        <Auto_Distance>false</Auto_Distance>
-        <Engage>false</Engage>
+        <Enabled>true</Enabled>
+        <Auto_Distance>true</Auto_Distance>
+        <Engage>true</Engage>
         <Disengage>false</Disengage>
-        <Run>false</Run>
+        <Run>true</Run>
         <Allow_Interruptions>false</Allow_Interruptions>
-        <Face_Toward>false</Face_Toward>
+        <Face_Toward>true</Face_Toward>
         <Face_Away>false</Face_Away>
         <Lockon>false</Lockon>
         <Lockoff>false</Lockoff>
@@ -23,7 +32,7 @@
         <Position>
           <Enabled>false</Enabled>
           <All_Enemies>true</All_Enemies>
-          <Player_Type>false</Player_Type>
+          <Player_Type>true</Player_Type>
           <Enemy_Type>false</Enemy_Type>
           <Static_Type>false</Static_Type>
           <Player_Name />
@@ -230,11 +239,11 @@
       </Shooting>
     </Combat_Action>
     <Weaponskills>
-      <Enabled>false</Enabled>
+      <Enabled>true</Enabled>
       <Enable_Enemy_HP>false</Enable_Enemy_HP>
       <MP_Limit>false</MP_Limit>
-      <WeaponType />
-      <WeaponSkill />
+      <WeaponType>Polearm</WeaponType>
+      <WeaponSkill>Impulse Drive</WeaponSkill>
       <Enable_Target>false</Enable_Target>
       <Engaged_Check>false</Engaged_Check>
       <Disable_Face>false</Disable_Face>
@@ -475,13 +484,13 @@
       <Impact_Burst>false</Impact_Burst>
     </Burst>
     <Offense>
-      <Enabled>false</Enabled>
+      <Enabled>true</Enabled>
       <Validate_IDs>true</Validate_IDs>
       <Smart_Target>false</Smart_Target>
       <Target_Lockon>false</Target_Lockon>
       <Pause_Weakened>false</Pause_Weakened>
-      <Fighting_Mode>Aggressive</Fighting_Mode>
-      <Targeting_Mode>Any</Targeting_Mode>
+      <Fighting_Mode>Passive</Fighting_Mode>
+      <Targeting_Mode>Priority</Targeting_Mode>
       <Player />
       <Movement>Self</Movement>
       <Enemy_Count>1</Enemy_Count>
@@ -489,7 +498,9 @@
       <Enemy_Elevation>10</Enemy_Elevation>
       <Claim_Timeout>15</Claim_Timeout>
       <Claim_Delay>1</Claim_Delay>
-      <Priority_List />
+      <Priority_List>
+        <string>Xevioso</string>
+      </Priority_List>
       <Black_List />
       <White_List />
     </Offense>
@@ -788,19 +799,19 @@
     <Low_Priority />
   </Enhancing>
   <Abilities>
-    <Enabled>false</Enabled>
+    <Enabled>true</Enabled>
     <Main_Job>
-      <Name />
+      <Name>Warrior</Name>
       <Warrior>
         <Mighty_Strikes>false</Mighty_Strikes>
         <Provoke>false</Provoke>
-        <Berserk>false</Berserk>
+        <Berserk>true</Berserk>
         <Defender>false</Defender>
-        <Warcry>false</Warcry>
-        <Aggressor>false</Aggressor>
-        <Retaliation>false</Retaliation>
-        <Warriors_Charge>false</Warriors_Charge>
-        <Tomahawk>false</Tomahawk>
+        <Warcry>true</Warcry>
+        <Aggressor>true</Aggressor>
+        <Retaliation>true</Retaliation>
+        <Warriors_Charge>true</Warriors_Charge>
+        <Tomahawk>true</Tomahawk>
         <Restraint>false</Restraint>
         <Blood_Rage>false</Blood_Rage>
         <Brazen_Rush>false</Brazen_Rush>
@@ -809,7 +820,7 @@
         <Aggressor_TP>1000</Aggressor_TP>
         <Blood_Rage_TP>1000</Blood_Rage_TP>
         <Tomahawk_TP>1000</Tomahawk_TP>
-        <Warriors_Charge_TP>0</Warriors_Charge_TP>
+        <Warriors_Charge_TP>1000</Warriors_Charge_TP>
         <Provoke_Range>0</Provoke_Range>
       </Warrior>
       <Monk>
@@ -1993,7 +2004,7 @@
     <Geo_Position />
   </Geomancy>
   <Items>
-    <Enable_Medicine>false</Enable_Medicine>
+    <Enable_Medicine>true</Enable_Medicine>
     <Enable_Tools>false</Enable_Tools>
     <Enable_Ammo>false</Enable_Ammo>
     <Enable_Food>false</Enable_Food>
@@ -2003,7 +2014,7 @@
     <HP_Potion_List />
     <MP_Potion_Threshold>0</MP_Potion_Threshold>
     <HP_Potion_Threshold>0</HP_Potion_Threshold>
-    <Warning_Type />
+    <Warning_Type>Party</Warning_Type>
     <Warning_Name />
     <Echo_Drop>false</Echo_Drop>
     <Echo_Drop_Warning>0</Echo_Drop_Warning>
@@ -2015,8 +2026,8 @@
     <Remedy_Warning>0</Remedy_Warning>
     <Holy_Water>false</Holy_Water>
     <Holy_Water_Warning>0</Holy_Water_Warning>
-    <Panacea>false</Panacea>
-    <Panacea_Warning>0</Panacea_Warning>
+    <Panacea>true</Panacea>
+    <Panacea_Warning>5</Panacea_Warning>
     <Doom>false</Doom>
     <Curse>false</Curse>
     <Poison>false</Poison>
@@ -2040,13 +2051,13 @@
     <Requiem>false</Requiem>
     <Elegy>false</Elegy>
     <Nocturne>false</Nocturne>
-    <STR_Down>false</STR_Down>
-    <DEX_Down>false</DEX_Down>
-    <VIT_Down>false</VIT_Down>
-    <AGI_Down>false</AGI_Down>
-    <INT_Down>false</INT_Down>
-    <MND_Down>false</MND_Down>
-    <CHR_Down>false</CHR_Down>
+    <STR_Down>true</STR_Down>
+    <DEX_Down>true</DEX_Down>
+    <VIT_Down>true</VIT_Down>
+    <AGI_Down>true</AGI_Down>
+    <INT_Down>true</INT_Down>
+    <MND_Down>true</MND_Down>
+    <CHR_Down>true</CHR_Down>
     <Max_HP_Down>false</Max_HP_Down>
     <Max_MP_Down>false</Max_MP_Down>
     <Max_TP_Down>false</Max_TP_Down>
@@ -2244,7 +2255,8 @@
     <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
-    <On_Load />
+    <On_Load>gs c WeaponMode Shining One;
+gs c OffenseMode DT;</On_Load>
     <On_Unload />
     <On_Start />
     <On_Stop />
@@ -2252,13 +2264,13 @@
   </Scripts>
   <Triggers>
     <Trigger_I>
-      <Enabled>false</Enabled>
-      <Actor_Type />
-      <Actor />
+      <Enabled>true</Enabled>
+      <Actor_Type>Enemy</Actor_Type>
+      <Actor>Xevioso</Actor>
       <Actor_All>false</Actor_All>
-      <Category />
-      <Type />
-      <Action />
+      <Category>Abilities</Category>
+      <Type>Enemy TP</Type>
+      <Action>Droning Whirlwind</Action>
       <Buff_State />
       <Buff_Time>30</Buff_Time>
       <HP_Enabled>false</HP_Enabled>
@@ -2276,10 +2288,10 @@
       <Chat_Message />
       <Response_Command />
       <Command_Pause>2</Command_Pause>
-      <Response_Category />
-      <Response_Type />
-      <Response_Action />
-      <Response_Target_Type />
+      <Response_Category>Abilities</Response_Category>
+      <Response_Type>Job Ability</Response_Type>
+      <Response_Action>Blood Rage</Response_Action>
+      <Response_Target_Type>Self</Response_Target_Type>
       <Response_Target />
       <Delay>0</Delay>
       <Time_Out>5</Time_Out>
@@ -2336,9 +2348,9 @@
         </Position>
       </Combat>
       <Start_Type>Default</Start_Type>
-      <Warning_Enable_Start>false</Warning_Enable_Start>
-      <Warning_Message_Start />
-      <Warning_Type_Start />
+      <Warning_Enable_Start>true</Warning_Enable_Start>
+      <Warning_Message_Start>Blood Rage ... Crit Rate Up</Warning_Message_Start>
+      <Warning_Type_Start>Party</Warning_Type_Start>
       <Warning_Name_Start />
       <Warning_Enable_End>false</Warning_Enable_End>
       <Warning_Message_End />
@@ -2346,13 +2358,13 @@
       <Warning_Name_End />
     </Trigger_I>
     <Trigger_II>
-      <Enabled>false</Enabled>
-      <Actor_Type />
-      <Actor />
+      <Enabled>true</Enabled>
+      <Actor_Type>Enemy</Actor_Type>
+      <Actor>Xevioso</Actor>
       <Actor_All>false</Actor_All>
-      <Category />
-      <Type />
-      <Action />
+      <Category>Abilities</Category>
+      <Type>Enemy TP</Type>
+      <Action>Incisive Apotheosis</Action>
       <Buff_State />
       <Buff_Time>30</Buff_Time>
       <HP_Enabled>false</HP_Enabled>
@@ -2370,11 +2382,11 @@
       <Chat_Message />
       <Response_Command />
       <Command_Pause>2</Command_Pause>
-      <Response_Category />
-      <Response_Type />
-      <Response_Action />
-      <Response_Target_Type />
-      <Response_Target />
+      <Response_Category>Abilities</Response_Category>
+      <Response_Type>Job Ability</Response_Type>
+      <Response_Action>Hasso</Response_Action>
+      <Response_Target_Type>Self</Response_Target_Type>
+      <Response_Target>Self</Response_Target>
       <Delay>0</Delay>
       <Time_Out>5</Time_Out>
       <Reset_Enable>true</Reset_Enable>
@@ -2430,9 +2442,9 @@
         </Position>
       </Combat>
       <Start_Type>Default</Start_Type>
-      <Warning_Enable_Start>false</Warning_Enable_Start>
-      <Warning_Message_Start />
-      <Warning_Type_Start />
+      <Warning_Enable_Start>true</Warning_Enable_Start>
+      <Warning_Message_Start>Incisive Apotheosis ... watch WEAKENED</Warning_Message_Start>
+      <Warning_Type_Start>Party</Warning_Type_Start>
       <Warning_Name_Start />
       <Warning_Enable_End>false</Warning_Enable_End>
       <Warning_Message_End />
@@ -2440,15 +2452,15 @@
       <Warning_Name_End />
     </Trigger_II>
     <Trigger_III>
-      <Enabled>false</Enabled>
-      <Actor_Type />
-      <Actor />
+      <Enabled>true</Enabled>
+      <Actor_Type>Enemy</Actor_Type>
+      <Actor>Xevioso</Actor>
       <Actor_All>false</Actor_All>
-      <Category />
-      <Type />
+      <Category>Buff</Category>
+      <Type>Perfect Dodge</Type>
       <Action />
-      <Buff_State />
-      <Buff_Time>30</Buff_Time>
+      <Buff_State>Time</Buff_State>
+      <Buff_Time>45</Buff_Time>
       <HP_Enabled>false</HP_Enabled>
       <HP_Low>0</HP_Low>
       <HP_High>100</HP_High>
@@ -2464,10 +2476,10 @@
       <Chat_Message />
       <Response_Command />
       <Command_Pause>2</Command_Pause>
-      <Response_Category />
-      <Response_Type />
-      <Response_Action />
-      <Response_Target_Type />
+      <Response_Category>Abilities</Response_Category>
+      <Response_Type>Job Ability</Response_Type>
+      <Response_Action>Mighty Strikes</Response_Action>
+      <Response_Target_Type>Self</Response_Target_Type>
       <Response_Target />
       <Delay>0</Delay>
       <Time_Out>5</Time_Out>
@@ -2524,9 +2536,9 @@
         </Position>
       </Combat>
       <Start_Type>Default</Start_Type>
-      <Warning_Enable_Start>false</Warning_Enable_Start>
-      <Warning_Message_Start />
-      <Warning_Type_Start />
+      <Warning_Enable_Start>true</Warning_Enable_Start>
+      <Warning_Message_Start>PD off ... Mighty Strikes!!!</Warning_Message_Start>
+      <Warning_Type_Start>Party</Warning_Type_Start>
       <Warning_Name_Start />
       <Warning_Enable_End>false</Warning_Enable_End>
       <Warning_Message_End />

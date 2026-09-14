@@ -85,8 +85,8 @@ function get_sets()
 
 	-- Base set for when the player is not engaged or casting.  Other sets build off this set
 	sets.Idle = {
-		ammo="Staunch Tathlum",
-		head="Sakpata's Helm",
+		ammo="Staunch Tathlum +1",
+		head="Null Masque",
 		body="Sakpata's Plate",
 		hands="Sakpata's Gauntlets",
 		legs="Sakpata's Cuisses",
@@ -159,9 +159,10 @@ function get_sets()
 		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head="Flam. Zucchetto +2",
 		body="Sakpata's Plate",
-		neck="Rep. Plat. Medal",
+		neck="Null Loop",
 		waist="Sailfi Belt +1",
 		left_ring="Niqmaddu Ring",
+		right_ring="Moonlight Ring",
 		left_ear="Brutal Earring",
 		right_ear="Boii Earring +1",
 		back="Null Shawl",
@@ -192,6 +193,7 @@ function get_sets()
 		hands="Sakpata's Gauntlets", -- 6 DA
 		legs="Sakpata's Cuisses", -- 7 DA
 		feet="Sakpata's Leggings", -- 4 DA
+		right_ring="Moonlight Ring",
 		--[[ head="Hjarrandi Helm",
 		body="Sakpata's Plate",
 		hands="Sakpata's Gauntlets", -- 6 DA
@@ -364,7 +366,11 @@ function get_sets()
 		feet={ name="Nyame Sollerets", augments={'Path: B',}},
 		neck="Rep. Plat. Medal",
 		waist="Sailfi Belt +1",
+		left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		right_ear="Boii Earring +1",
+		left_ring="Niqmaddu Ring",
+		right_ring="Sroda Ring",
+		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}
 		--[[ ammo="Knobkierrie",
 		head={ name="Agoge Mask +3", augments={'Enhances "Savagery" effect',}},
 		body="Pumm. Lorica +3",

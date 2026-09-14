@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.3 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Trigger #5</string>
@@ -728,7 +728,70 @@
     <High_Enable>true</High_Enable>
     <Normal_Enable>true</Normal_Enable>
     <Low_Enable>true</Low_Enable>
-    <Default_List />
+    <Default_List>
+      <Enemy_Enfeebling>
+        <Name>All Enemies</Name>
+        <Addle>false</Addle>
+        <Bind>false</Bind>
+        <Blind>false</Blind>
+        <Break>false</Break>
+        <Dia>false</Dia>
+        <Distract>false</Distract>
+        <Frazzle>false</Frazzle>
+        <Gravity>false</Gravity>
+        <Paralyze>false</Paralyze>
+        <Poison>false</Poison>
+        <Sleep>false</Sleep>
+        <Silence>false</Silence>
+        <Slow>false</Slow>
+        <Bio>false</Bio>
+        <Flash>false</Flash>
+        <Inundation>false</Inundation>
+        <Shock>false</Shock>
+        <Rasp>false</Rasp>
+        <Choke>false</Choke>
+        <Frost>false</Frost>
+        <Burn>false</Burn>
+        <Drown>false</Drown>
+        <Elegy>false</Elegy>
+        <Nocturne>false</Nocturne>
+        <Requiem>false</Requiem>
+        <Threnody>false</Threnody>
+        <Attack_Down>false</Attack_Down>
+        <Inhibit_TP>false</Inhibit_TP>
+        <Fire_Threnody>false</Fire_Threnody>
+        <Ice_Threnody>false</Ice_Threnody>
+        <Wind_Threnody>false</Wind_Threnody>
+        <Earth_Threnody>false</Earth_Threnody>
+        <Ltng_Threnody>false</Ltng_Threnody>
+        <Water_Threnody>false</Water_Threnody>
+        <Light_Threnody>false</Light_Threnody>
+        <Dark_Threnody>false</Dark_Threnody>
+        <Protect>false</Protect>
+        <Shell>false</Shell>
+        <Haste>false</Haste>
+        <Spikes>false</Spikes>
+        <Warcry>false</Warcry>
+        <Enspell>false</Enspell>
+        <Phalanx>false</Phalanx>
+        <Stoneskin>false</Stoneskin>
+        <Aquaveil>false</Aquaveil>
+        <Regen>false</Regen>
+        <Accuracy_Boost>false</Accuracy_Boost>
+        <Attack_Boost>false</Attack_Boost>
+        <Evasion_Boost>false</Evasion_Boost>
+        <Defense_Boost>false</Defense_Boost>
+        <Magic_Atk_Boost>false</Magic_Atk_Boost>
+        <Magic_Def_Boost>false</Magic_Def_Boost>
+        <Magic_Acc_Boost>false</Magic_Acc_Boost>
+        <Magic_Evasion_Boost>false</Magic_Evasion_Boost>
+        <Paeon>false</Paeon>
+        <Minne>false</Minne>
+        <Minuet>false</Minuet>
+        <Madrigal>false</Madrigal>
+        <March>false</March>
+      </Enemy_Enfeebling>
+    </Default_List>
     <Priority_List />
     <Black_List />
     <White_List />
@@ -1531,8 +1594,8 @@
         <Life_Cycle>true</Life_Cycle>
         <Life_Cycle_HPP>40</Life_Cycle_HPP>
         <Life_Cycle_BoG>true</Life_Cycle_BoG>
-        <Blaze_of_Glory>true</Blaze_of_Glory>
-        <Dematerialize>true</Dematerialize>
+        <Blaze_of_Glory>false</Blaze_of_Glory>
+        <Dematerialize>false</Dematerialize>
         <Dematerialize_HPP>100</Dematerialize_HPP>
         <Dematerialize_BoG>true</Dematerialize_BoG>
         <Mending_Halation>false</Mending_Halation>
@@ -2173,11 +2236,11 @@
     <Enable_Luopan>true</Enable_Luopan>
     <Enable_Indi>true</Enable_Indi>
     <Enable_Entrust>false</Enable_Entrust>
-    <Geo>Geo-Frailty</Geo>
+    <Geo>Geo-Barrier</Geo>
     <Indi>Indi-Fury</Indi>
     <Entrust>Indi-Fend</Entrust>
     <Geo_Target>Hybridkiller</Geo_Target>
-    <Geo_Assist>Treubond</Geo_Assist>
+    <Geo_Assist>Thedoktor</Geo_Assist>
     <Geo_Check_Enabled>false</Geo_Check_Enabled>
     <Entrust_Target>Treubond</Entrust_Target>
     <Entrust_Assist />

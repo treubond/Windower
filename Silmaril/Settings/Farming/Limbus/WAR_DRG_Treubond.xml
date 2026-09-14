@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Fighting</string>
@@ -276,7 +276,7 @@
       <Fast_Follow>
         <Face>false</Face>
         <Max_Distance>0.5</Max_Distance>
-        <Disengage>false</Disengage>
+        <Disengage>true</Disengage>
         <Pause>false</Pause>
         <Interrupt>false</Interrupt>
       </Fast_Follow>
@@ -486,7 +486,7 @@
     <Offense>
       <Enabled>true</Enabled>
       <Validate_IDs>true</Validate_IDs>
-      <Smart_Target>false</Smart_Target>
+      <Smart_Target>true</Smart_Target>
       <Target_Lockon>false</Target_Lockon>
       <Pause_Weakened>false</Pause_Weakened>
       <Fighting_Mode>Passive</Fighting_Mode>
@@ -864,9 +864,9 @@
         <Restraint>false</Restraint>
         <Blood_Rage>false</Blood_Rage>
         <Brazen_Rush>false</Brazen_Rush>
-        <Berserk_TP>1000</Berserk_TP>
-        <Warcry_TP>1000</Warcry_TP>
-        <Aggressor_TP>1000</Aggressor_TP>
+        <Berserk_TP>0</Berserk_TP>
+        <Warcry_TP>0</Warcry_TP>
+        <Aggressor_TP>0</Aggressor_TP>
         <Blood_Rage_TP>1000</Blood_Rage_TP>
         <Tomahawk_TP>1000</Tomahawk_TP>
         <Warriors_Charge_TP>1000</Warriors_Charge_TP>

@@ -17,4 +17,5 @@ return {
     "Geo. Mitaines +4",
     "Geomancy Galero",
     "Bagua Sandals +4",
+	"Plat. Mog. Belt",
 }
