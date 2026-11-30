@@ -15,6 +15,7 @@
     <addon>temps</addon>
     <addon>enternity</addon>
     <addon>switch_focus</addon>
+    <addon>JobChange</addon>
     <plugin>LightLuggage</plugin>
     <plugin>Sandbox</plugin>
     <plugin>DelayMeNot</plugin>

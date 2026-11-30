@@ -5,8 +5,8 @@
     <Priority_Rank>
       <string>Fighting</string>
       <string>Combat</string>
-      <string>Job Abilities</string>
       <string>Weaponskills</string>
+      <string>Job Abilities</string>
       <string>Follow</string>
     </Priority_Rank>
   </Priority>
@@ -811,12 +811,12 @@
         <Warriors_Charge>false</Warriors_Charge>
         <Tomahawk>false</Tomahawk>
         <Restraint>false</Restraint>
-        <Blood_Rage>false</Blood_Rage>
+        <Blood_Rage>true</Blood_Rage>
         <Brazen_Rush>false</Brazen_Rush>
-        <Berserk_TP>0</Berserk_TP>
-        <Warcry_TP>0</Warcry_TP>
-        <Aggressor_TP>0</Aggressor_TP>
-        <Blood_Rage_TP>1000</Blood_Rage_TP>
+        <Berserk_TP>100</Berserk_TP>
+        <Warcry_TP>100</Warcry_TP>
+        <Aggressor_TP>100</Aggressor_TP>
+        <Blood_Rage_TP>400</Blood_Rage_TP>
         <Tomahawk_TP>1000</Tomahawk_TP>
         <Warriors_Charge_TP>0</Warriors_Charge_TP>
         <Provoke_Range>8</Provoke_Range>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Fighting</string>
@@ -572,7 +572,7 @@
         <Curing_Waltz_IV_Enabled>true</Curing_Waltz_IV_Enabled>
         <Curing_Waltz_V>600</Curing_Waltz_V>
         <Curing_Waltz_V_Enabled>false</Curing_Waltz_V_Enabled>
-        <Threshold>81</Threshold>
+        <Threshold>65</Threshold>
         <Priority_Threshold>85</Priority_Threshold>
         <Priority_Promote_Rate>2</Priority_Promote_Rate>
         <Over_Cure>25</Over_Cure>

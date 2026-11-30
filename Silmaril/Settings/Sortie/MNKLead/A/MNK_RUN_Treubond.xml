@@ -2252,7 +2252,7 @@
   </Songs>
   <Scripts>
     <On_Load>gs c WeaponMode God-Hoxne;
-gs c OffenseMode DT;</On_Load>
+gs c OffenseMode SB;</On_Load>
     <On_Unload />
     <On_Start />
     <On_Stop />

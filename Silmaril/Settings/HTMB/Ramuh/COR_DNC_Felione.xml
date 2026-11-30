@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>3.9.7 Beta</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
@@ -1368,8 +1368,8 @@
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -1524,23 +1524,23 @@
         <Coward>false</Coward>
         <Phantom_Roll_TP_Enable>false</Phantom_Roll_TP_Enable>
         <Roll_1>
-          <Name>Gallant's Roll</Name>
-          <ID>104</ID>
-          <Buff>316</Buff>
-          <Description>Defense</Description>
-          <Lucky>3</Lucky>
-          <Unlucky>7</Unlucky>
-          <Job>Paladin</Job>
+          <Name>Chaos Roll</Name>
+          <ID>105</ID>
+          <Buff>317</Buff>
+          <Description>Attack</Description>
+          <Lucky>4</Lucky>
+          <Unlucky>8</Unlucky>
+          <Job>Dark Knight</Job>
           <Crooked_Card>false</Crooked_Card>
         </Roll_1>
         <Roll_2>
-          <Name>Tactician's Roll</Name>
-          <ID>122</ID>
-          <Buff>334</Buff>
-          <Description>Regain</Description>
-          <Lucky>5</Lucky>
-          <Unlucky>8</Unlucky>
-          <Job />
+          <Name>Samurai Roll</Name>
+          <ID>109</ID>
+          <Buff>321</Buff>
+          <Description>Store TP</Description>
+          <Lucky>2</Lucky>
+          <Unlucky>6</Unlucky>
+          <Job>Samurai</Job>
           <Crooked_Card>false</Crooked_Card>
         </Roll_2>
         <Player_1>Treubond</Player_1>
@@ -1732,6 +1732,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -1960,8 +1961,8 @@
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -2324,6 +2325,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -2597,6 +2599,7 @@
     <NiTro_Warning_Time>0</NiTro_Warning_Time>
     <NiTro_Range>21</NiTro_Range>
     <NiTro_Players>0</NiTro_Players>
+    <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
     <On_Load>gs c WeaponMode Savage Blade;

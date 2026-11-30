@@ -1,0 +1,443 @@
+==========================================================================================================
+  ClosetCleaner2 Report  --  Khrone  --  2026-09-17 14:36
+==========================================================================================================
+
+Section 1: UNUSED GEAR (in inventory, not in any lua file)   [203 items]
+  -------------------------------+-------------------------
+  Name                           | Location                
+  -------------------------------+-------------------------
+  Abyssal Mask                   | Sack                    
+  Adad Amulet                    | Safe 2                  
+  Aeneas                         | Inventory               
+  Airmid's Gorget                | Satchel                 
+  Alliance Shirt                 | Safe                    
+  Anahera Saber                  | Locker                  
+  Anchoret's Mantle              | Safe 2                  
+  Angler's Hose                  | Wardrobe 3              
+  Animator                       | Locker                  
+  Animator P                     | Wardrobe                
+  Antitail +1                    | Safe 2                  
+  Anu Torque                     | Case                    
+  Apeile Ring +1                 | Case                    
+  Archon Cape                    | Satchel                 
+  Artificer's Ring               | Safe 2                  
+  Artsieq Jubbah                 | Wardrobe 3              
+  Ask Sash                       | Safe 2                  
+  Automat. Oil +2                | Sack                    
+  Azimuth Coat                   | Wardrobe 2              
+  Azimuth Earring                | Wardrobe 3              
+  Azimuth Gloves                 | Wardrobe 2              
+  Azimuth Tights                 | Wardrobe 2              
+  Bane Cape                      | Safe 2                  
+  Bard's Charm +1                | Locker                  
+  Bathy Choker +1                | Wardrobe 3              
+  Black Belt                     | Wardrobe                
+  Blue Ribbon                    | Safe                    
+  Boonwell Staff                 | Case                    
+  Bunzi's Hat                    | Inventory               
+  Bushinomimi                    | Wardrobe                
+  Canny Cape                     | Locker                  
+  Canute's Helm                  | Locker                  
+  Carbuncle Mitts                | Safe                    
+  Carrier's Sash                 | Inventory               
+  Cessance Earring               | Wardrobe 3              
+  Chango                         | Wardrobe 3              
+  Charmer's Merlin               | Locker                  
+  Chas. Earring +1               | Wardrobe 3              
+  Compensator                    | Wardrobe                
+  Conveyance Cape                | Safe 2                  
+  Cornelia's Belt                | Locker                  
+  Corneus Ring                   | Satchel                 
+  Cornflower Cape                | Wardrobe, Safe 2        
+  Councilor's Cuffs              | Locker                  
+  Councilor's Garb               | Wardrobe 3              
+  Craftmaster's Ring             | Wardrobe 3              
+  Dcl.Grd. Ring                  | Wardrobe                
+  Decimus Torque                 | Case                    
+  Dedition Earring               | Wardrobe 3              
+  Demers. Degen +1               | Wardrobe 2              
+  Denouements                    | Safe 2                  
+  Destrier Beret                 | Safe 2                  
+  Dispersal Mantle               | Wardrobe, Safe 2        
+  Divinator II                   | Safe 2                  
+  Drill Calamary                 | Satchel                 
+  Dudgeon Earring                | Safe 2                  
+  Dwarf Pugil                    | Satchel                 
+  E. Animator II                 | Wardrobe 3              
+  Echad Ring                     | Wardrobe 2              
+  Eerie Cloak +1                 | Safe 2                  
+  Emet Harness +1                | Locker                  
+  Empath Necklace                | Safe                    
+  Emporox's Ring                 | Wardrobe 3              
+  Endorsement Ring               | Safe 2                  
+  Enki Strap                     | Wardrobe 2              
+  Enticer's Pants                | Wardrobe 3              
+  Esthete's Coat                 | Locker                  
+  Esthete's Hose                 | Locker                  
+  Esthete's Masque               | Locker                  
+  Evasionist's Cape              | Safe 2                  
+  Field Torque                   | Wardrobe                
+  Fili Earring +1                | Wardrobe 3              
+  Filiae Bell                    | Case                    
+  Fisherman's Boots              | Wardrobe 3              
+  Flame Ring                     | Safe 2                  
+  Floral Gauntlets               | Locker, Wardrobe 3      
+  Found. Breastplate             | Wardrobe 3              
+  Freke Ring                     | Inventory               
+  Fsh. Gloves                    | Wardrobe 3              
+  Fsh. Tunica                    | Wardrobe 3              
+  Gada                           | Wardrobe 2              
+  Gazu Bracelets                 | Sack                    
+  Gelatinous Ring +1             | Satchel                 
+  Genmei Kabuto                  | Safe                    
+  Geomancy Pants                 | Wardrobe                
+  Gere Ring                      | Wardrobe                
+  Glory Crown                    | Locker                  
+  Goblin Belt                    | Safe                    
+  Halcyon Rod                    | Sack, Case              
+  Hashishin Earring              | Safe 2                  
+  Hasty Pinion +1                | Safe 2                  
+  Heartseeker Earring            | Safe 2                  
+  Hearty Earring                 | Inventory               
+  Heath. Earring +1              | Safe                    
+  Herculean Vest                 | Inventory               
+  Hjarrandi Helm                 | Wardrobe 2              
+  Hoe                            | Satchel                 
+  Ibushi Shinai                  | Safe                    
+  Ilabrat Ring                   | Inventory               
+  Imp. Wing Hair. +1             | Satchel                 
+  Incarnation Sash               | Wardrobe 3              
+  Insect Ball                    | Sack                    
+  Iskur Gorget                   | Locker                  
+  Jinxed Wristbands              | Sack                    
+  Jubilee Ring                   | Inventory               
+  Jugo Kukri +1                  | Locker                  
+  Kara. Earring +1               | Wardrobe 3              
+  Karambit                       | Wardrobe                
+  Kirin's Osode                  | Safe                    
+  Kog. Tekko +2                  | Locker                  
+  Kupofried's Ring               | Wardrobe 2              
+  Kurikaranotachi                | Safe 2                  
+  Kustawi +1                     | Sack                    
+  Kyrene's Earring               | Sack                    
+  Lengo Pants                    | Locker                  
+  Light Staff                    | Safe                    
+  Loess Barbuta +1               | Locker                  
+  Loxotic Mace +1                | Wardrobe 3              
+  Lugworm                        | Sack                    
+  Mache Earring                  | Wardrobe 2              
+  Malevolence                    | Wardrobe 3              
+  Malignance Boots               | Wardrobe                
+  Malignance Pole                | Wardrobe                
+  Malignance Sword               | Case                    
+  Mantis                         | Safe 2                  
+  Marin Staff +1                 | Wardrobe 2              
+  Marquetry Staff                | Locker                  
+  Mavi Basmak                    | Case                    
+  Mending Cape                   | Wardrobe 2, Inventory   
+  Mephitas's Ring +1             | Wardrobe 3              
+  Mephitis Grip                  | Wardrobe 3              
+  Meridian Ring                  | Wardrobe                
+  Midnights                      | Wardrobe 3              
+  Midras's Helm +1               | Wardrobe 3              
+  Moonbow Belt                   | Wardrobe                
+  Mpu Gandring                   | Safe                    
+  Musketeer Gun                  | Inventory               
+  Nahtirah Hat                   | Safe                    
+  Nibiru Cudgel                  | Satchel                 
+  Nmd. Moogle Rod                | Safe                    
+  Nukumi Earring +1              | Case                    
+  Null Loop                      | Wardrobe 2              
+  Nusku Shield                   | Safe                    
+  Obatala Subligar               | Safe                    
+  Odnowa Earring                 | Wardrobe 3              
+  Odr Earring                    | Wardrobe                
+  Odyssean Cuisses               | Wardrobe 2              
+  Ophidian Sword                 | Safe                    
+  Patissiere's Ring              | Safe 2                  
+  Patricius Ring                 | Wardrobe 2              
+  Patronus Ring                  | Satchel                 
+  Pel. Earring +1                | Safe 2                  
+  Perun +1                       | Safe                    
+  Pumpkin Head II                | Safe                    
+  Queller Rod                    | Wardrobe                
+  Rawhide Boots                  | Safe 2                  
+  Regal Necklace                 | Wardrobe 3              
+  Rep. Silver Medal              | Safe 2                  
+  Rogetsurin                     | Safe 2                  
+  Rosmerta's Cape                | Wardrobe                
+  Rumination Sash                | Wardrobe 3              
+  Sabiki Rig                     | Sack                    
+  Sacro Mantle                   | Safe 2                  
+  Samnuha Coat                   | Wardrobe 3              
+  Samnuha Tights                 | Wardrobe 3              
+  Sanctus Rosary                 | Safe 2                  
+  Sangoma                        | Wardrobe 2              
+  Seething Bomblet               | Wardrobe 3              
+  Segomo's Mantle                | Wardrobe                
+  Seraphicaller                  | Safe 2                  
+  Shadow Mantle                  | Wardrobe 2              
+  Shuhansadamune                 | Sack                    
+  Shukuyu Sune-Ate               | Safe 2                  
+  Sowilo Claymore                | Safe 2                  
+  Sprinter's Shoes               | Satchel                 
+  Sroda Necklace                 | Safe 2                  
+  Steelflash Earring             | Safe 2                  
+  Sulev. Leggings +1             | Wardrobe                
+  Tali'ah Sera. +2               | Wardrobe                
+  Tarutaru Sash                  | Wardrobe 2              
+  Ternion Dagger +1              | Satchel                 
+  Thatch Boots                   | Safe 2                  
+  Theo. Duckbills +2             | Wardrobe 2              
+  Tishtrya                       | Inventory               
+  Treat Staff II                 | Wardrobe 3              
+  Twilight Belt                  | Safe 2                  
+  Ulthalam's Ring                | Safe 2                  
+  Unmoving Collar                | Wardrobe                
+  Utu Grip                       | Inventory               
+  Vampirism                      | Case                    
+  Vanya Cuffs                    | Wardrobe 3              
+  Vim Torque +1                  | Wardrobe 3              
+  Visucius's Mantle              | Wardrobe                
+  Walahra Turban                 | Safe                    
+  Warden's Ring                  | Wardrobe 3              
+  Warder's Charm +1              | Inventory               
+  Warrior's Mask                 | Wardrobe 3              
+  Work Gloves                    | Locker                  
+  Yinyang Robe                   | Safe 2                  
+  Yorium Barbuta                 | Safe 2                  
+  Yorium Cuirass                 | Safe 2                  
+  Yorium Gauntlets               | Safe 2                  
+  Zantetsuken X                  | Sack                    
+
+Section 2: GEAR IN USE (sorted by job count descending)   [176 items]
+  -------------------------------+------------------------------------------+-------------------------
+  Name                           | Jobs                                     | Location                
+  -------------------------------+------------------------------------------+-------------------------
+  Telchine Gloves                | BLM,BRD,GEO,RDM,SCH,WAR,WHM              | Wardrobe                
+  Ammurapi Shield                | BLM,BRD,GEO,RDM,SCH,WHM                  | Wardrobe 2              
+  Crep. Earring                  | BLM,BRD,GEO,RDM,SCH,WAR                  | Wardrobe 2              
+  Daybreak                       | BLM,BRD,GEO,RDM,SCH,WHM                  | Wardrobe                
+  Embla Sash                     | BLM,BRD,GEO,RDM,SCH,WHM                  | Wardrobe                
+  Hachirin-no-Obi                | BLM,BRD,GEO,RDM,SCH,WHM                  | Wardrobe 3              
+  Kishar Ring                    | BLM,BRD,GEO,RDM,SCH,WHM                  | Wardrobe 2              
+  Null Masque                    | BRD,GEO,RDM,SCH,WAR,WHM                  | Inventory               
+  Nyame Sollerets                | BLM,BRD,GEO,RDM,SCH,WAR                  | Wardrobe 2              
+  Sanctity Necklace              | BLM,BRD,GEO,RDM,SCH,WHM                  | Wardrobe                
+  Shneddick Ring                 | BLM,GEO,RDM,SCH,WAR,WHM                  | Wardrobe 2              
+  Telchine Braconi               | BLM,BRD,RDM,SCH,WAR,WHM                  | Wardrobe 3              
+  Telchine Pigaches              | BLM,BRD,RDM,SCH,WAR,WHM                  | Wardrobe 3              
+  Ethereal Earring               | BLM,BRD,GEO,RDM,SCH                      | Wardrobe 2              
+  Murky Ring                     | BRD,GEO,SCH,WAR,WHM                      | Inventory               
+  Nyame Gauntlets                | BLM,BRD,GEO,RDM,SCH                      | Wardrobe                
+  Nyame Helm                     | BLM,BRD,GEO,RDM,WAR                      | Wardrobe                
+  Sacro Cord                     | BLM,GEO,RDM,SCH,WHM                      | Wardrobe                
+  Telchine Cap                   | GEO,RDM,SCH,WAR,WHM                      | Wardrobe 2              
+  Chirich Ring +1                | BLM,BRD,GEO,WAR                          | Wardrobe                
+  Culminus                       | BRD,GEO,SCH,WHM                          | Wardrobe 2              
+  Fi Follet Cape +1              | BRD,GEO,RDM,WHM                          | Wardrobe                
+  Jhakri Robe +2                 | BLM,GEO,RDM,SCH                          | Wardrobe                
+  Jhakri Slops +2                | BLM,GEO,RDM,SCH                          | Wardrobe                
+  Lehko's Ring                   | BLM,BRD,RDM,WAR                          | Wardrobe 2              
+  Mizu. Kubikazari               | BLM,GEO,RDM,SCH                          | Wardrobe 2              
+  Nyame Flanchard                | BRD,GEO,RDM,WAR                          | Wardrobe                
+  Solemnity Cape                 | BLM,GEO,RDM,SCH                          | Wardrobe 2              
+  Bolelabunga                    | RDM,SCH,WHM                              | Wardrobe                
+  Bunzi's Rod                    | BLM,GEO,RDM                              | Wardrobe 2              
+  Chironic Slippers              | RDM,SCH,WHM                              | Wardrobe 2, Inventory   
+  Defending Ring                 | BLM,GEO,RDM                              | Wardrobe 2              
+  Eschan Stone                   | BLM,BRD,GEO                              | Wardrobe 2              
+  Ghastly Tathlum                | BLM,RDM,SCH                              | Wardrobe 2              
+  Jhakri Coronal +2              | BLM,RDM,SCH                              | Wardrobe                
+  Jhakri Pigaches +2             | BLM,RDM,SCH                              | Wardrobe                
+  Loricate Torque +1             | BLM,BRD,GEO                              | Wardrobe 2              
+  Loughnashade                   | BRD,GEO,WHM                              | Wardrobe                
+  Marsyas                        | BRD,GEO,WHM                              | Wardrobe 2              
+  Metamor. Ring +1               | BRD,GEO,SCH                              | Wardrobe 3              
+  Naegling                       | BRD,RDM,WAR                              | Wardrobe 2              
+  Plat. Mog. Belt                | BLM,RDM,SCH                              | Wardrobe 2              
+  Regal Earring                  | BRD,GEO,WHM                              | Wardrobe                
+  Sailfi Belt +1                 | BRD,RDM,WAR                              | Wardrobe 2              
+  Stikini Ring                   | GEO,RDM,WHM                              | Wardrobe 3              
+  Stikini Ring +1                | BRD,GEO,WHM                              | Wardrobe 3              
+  Telos Earring                  | BLM,BRD,GEO                              | Wardrobe 3              
+  Voltsurge Torque               | BRD,GEO,WHM                              | Wardrobe 2              
+  Acuity Belt +1                 | GEO,RDM                                  | Wardrobe 3              
+  Alabaster Earring              | BRD,GEO                                  | Inventory               
+  Ayanmo Corazza +2              | BRD,RDM                                  | Wardrobe                
+  Chironic Gloves                | RDM,SCH                                  | Wardrobe 3              
+  Chironic Hat                   | RDM,SCH                                  | Inventory               
+  Ea Cuffs                       | BLM,RDM                                  | Wardrobe 3              
+  Ea Houppelande                 | BLM,GEO                                  | Wardrobe 3              
+  Fotia Belt                     | BLM,BRD                                  | Wardrobe 2              
+  Fotia Gorget                   | BLM,BRD                                  | Wardrobe 2              
+  Inyanga Jubbah +2              | BRD,WHM                                  | Wardrobe                
+  Jhakri Ring                    | BLM,SCH                                  | Wardrobe                
+  Leyline Gloves                 | BRD,RDM                                  | Wardrobe 3              
+  Malignance Earring             | GEO,WHM                                  | Wardrobe 2              
+  Maxentius                      | GEO,WHM                                  | Wardrobe 2              
+  Nyame Mail                     | GEO,RDM                                  | Wardrobe                
+  Perimede Cape                  | RDM,SCH                                  | Wardrobe 3              
+  Rajas Ring                     | GEO,RDM                                  | Wardrobe                
+  Searing Cape                   | BLM,GEO                                  | Wardrobe 3              
+  Tauret                         | BRD,RDM                                  | Wardrobe                
+  Arbatel Bonnet +2              | SCH                                      | Slip 29                 
+  Arbatel Bracers +2             | SCH                                      | Slip 29                 
+  Arbatel Earring                | SCH                                      | Wardrobe 3              
+  Arbatel Gown +2                | SCH                                      | Slip 29                 
+  Arbatel Loafers +2             | SCH                                      | Slip 29                 
+  Arbatel Pants +2               | SCH                                      | Slip 29                 
+  Archon Ring                    | BLM                                      | Wardrobe 3              
+  Asperity Necklace              | BLM                                      | Wardrobe 3              
+  Atheling Mantle                | RDM                                      | Wardrobe 2              
+  Azimuth Gaiters +2             | GEO                                      | Wardrobe                
+  Azimuth Hood +2                | GEO                                      | Wardrobe                
+  Bagua Charm +1                 | GEO                                      | Wardrobe                
+  Bagua Sandals                  | GEO                                      | Wardrobe                
+  Bagua Tunic                    | GEO                                      | Wardrobe 2              
+  Bard's Charm +2                | BRD                                      | Wardrobe                
+  Bihu Just. +4                  | BRD                                      | Wardrobe                
+  Blurred Shield +1              | WAR                                      | Wardrobe                
+  Boii Earring +1                | WAR                                      | Wardrobe                
+  Boii Lorica +2                 | WAR                                      | Wardrobe 2              
+  Boii Mask +2                   | WAR                                      | Wardrobe 2              
+  Boii Mufflers +2               | WAR                                      | Wardrobe 2              
+  Brioso Slippers +4             | BRD                                      | Wardrobe 2              
+  Bunzi's Gloves                 | BRD                                      | Inventory               
+  Carnwenhan                     | BRD                                      | Wardrobe 3              
+  Chanter's Shield               | SCH                                      | Wardrobe 2              
+  Chironic Hose                  | RDM                                      | Wardrobe 2, Wardrobe 3  
+  Cichol's Mantle                | WAR                                      | Wardrobe, Wardrobe 2    
+  Crepuscular Pebble             | WHM                                      | Wardrobe 3              
+  Dashing Subligar               | BRD                                      | Wardrobe                
+  Daurdabla                      | BRD                                      | Wardrobe 2              
+  Diamond Ring                   | RDM                                      | Wardrobe                
+  Dunna                          | GEO                                      | Wardrobe                
+  Eabani Earring                 | BRD                                      | Inventory               
+  Ebers Bliaut +2                | WHM                                      | Wardrobe 2              
+  Ebers Cap +3                   | WHM                                      | Wardrobe 2              
+  Ebers Earring +1               | WHM                                      | Wardrobe                
+  Ebers Mitts +2                 | WHM                                      | Wardrobe 2              
+  Ebers Pant. +2                 | WHM                                      | Wardrobe 2              
+  Epaminondas's Ring             | BRD                                      | Inventory               
+  Excelsis Ring                  | SCH                                      | Wardrobe 3              
+  Fili Calot +2                  | BRD                                      | Wardrobe 2              
+  Fili Cothurnes +2              | BRD                                      | Wardrobe 2              
+  Fili Hongreline +3             | BRD                                      | Wardrobe 2              
+  Fili Manchettes +2             | BRD                                      | Wardrobe 2              
+  Fili Rhingrave +2              | BRD                                      | Wardrobe 2              
+  Fusetto +2                     | BRD                                      | Wardrobe 2              
+  Gende. Galosh. +1              | WHM                                      | Wardrobe 2              
+  Geo. Mitaines +3               | GEO                                      | Wardrobe                
+  Geomancy Tunic                 | GEO                                      | Inventory               
+  Ginsen                         | WAR                                      | Wardrobe                
+  Gjallarhorn                    | BRD                                      | Wardrobe 2              
+  Hecate's Earring               | SCH                                      | Wardrobe                
+  Hirudinea Earring              | BLM                                      | Wardrobe                
+  Idris                          | GEO                                      | Wardrobe 2              
+  Incantor Stone                 | WHM                                      | Inventory               
+  Intarabus's Cape               | BRD                                      | Wardrobe 2              
+  Inyanga Shalwar +2             | BRD                                      | Wardrobe                
+  Inyanga Tiara +1               | WHM                                      | Wardrobe 2              
+  Isa Belt                       | GEO                                      | Wardrobe 2              
+  Ishvara Earring                | BRD                                      | Inventory               
+  Jhakri Cuffs +2                | GEO                                      | Inventory               
+  Kali                           | BRD                                      | Wardrobe                
+  Knobkierrie                    | WAR                                      | Wardrobe 2              
+  Leth. Earring +1               | RDM                                      | Wardrobe 3              
+  Linos                          | BRD                                      | Wardrobe                
+  Lycurgos                       | WAR                                      | Wardrobe                
+  Medium's Sabots                | RDM                                      | Wardrobe 3              
+  Merlinic Hood                  | GEO                                      | Inventory               
+  Mnbw. Whistle +1               | BRD                                      | Wardrobe                
+  Moonlight Ring                 | BRD                                      | Wardrobe 3              
+  Moonshade Earring              | BRD                                      | Wardrobe 3              
+  Mujin Band                     | BLM                                      | Wardrobe 3              
+  Niqmaddu Ring                  | WAR                                      | Wardrobe 3              
+  Null Belt                      | BRD                                      | Inventory               
+  Null Shawl                     | WHM                                      | Wardrobe 3              
+  Odnowa Earring +1              | BRD                                      | Wardrobe 3              
+  Olympus Sash                   | BLM                                      | Wardrobe                
+  Per. Lucky Egg                 | WAR                                      | Wardrobe                
+  Pumm. Calligae +4              | WAR                                      | Wardrobe 2              
+  Pumm. Cuisses +4               | WAR                                      | Wardrobe 2              
+  Pumm. Lorica +4                | WAR                                      | Wardrobe 3              
+  Regal Gem                      | RDM                                      | Wardrobe 3              
+  Regal Pumps +1                 | WHM                                      | Wardrobe 3              
+  Reiki Yotai                    | BRD                                      | Wardrobe                
+  Revelation Brais               | BRD                                      | Wardrobe                
+  Revelation Masque              | BRD                                      | Inventory               
+  Revelation Sab.                | BRD                                      | Inventory               
+  Sacro Breastplate              | WAR                                      | Wardrobe 2              
+  Sakpata's Plate                | WAR                                      | Wardrobe 2              
+  Schere Earring                 | WAR                                      | Wardrobe 3              
+  Sherida Earring                | RDM                                      | Wardrobe 3              
+  Shining One                    | WAR                                      | Wardrobe                
+  Sibyl Scarf                    | GEO                                      | Wardrobe 3              
+  Sroda Ring                     | BRD                                      | Inventory               
+  Sulev. Gauntlets +2            | WAR                                      | Wardrobe                
+  Thrud Earring                  | WAR                                      | Wardrobe 2              
+  Umuthi Hat                     | SCH                                      | Wardrobe 3              
+  Vadose Rod                     | SCH                                      | Wardrobe                
+  Voluspa Tathlum                | RDM                                      | Safe 2                  
+  War. Beads +1                  | WAR                                      | Wardrobe                
+  Wicce Chausses +2              | BLM                                      | Slip 29                 
+  Wicce Coat +2                  | BLM                                      | Slip 29                 
+  Wicce Earring +1               | BLM                                      | Wardrobe 2              
+  Wicce Gloves +2                | BLM                                      | Slip 29                 
+  Wicce Petasos +2               | BLM                                      | Slip 29                 
+  Wicce Sabots +2                | BLM                                      | Slip 29                 
+  Xoanon                         | BRD                                      | Inventory               
+  Yamarang                       | BRD                                      | Safe                    
+  Ygnas's Resolve +1             | WAR                                      | Case                    
+
+Section 3: MISSING GEAR (in lua files, not in inventory; items stored on slips appear in Gear In Use)   [35 items]
+  -------------------------------+-----------------------------------------
+  Name                           | Jobs                                    
+  -------------------------------+-----------------------------------------
+  Agwu's Pigaches                | SCH                                     
+  Alber Strap                    | BRD                                     
+  Almace                         | RDM                                     
+  Aredan Earring                 | BRD                                     
+  Asclepius                      | WHM                                     
+  Befouled Crown                 | RDM                                     
+  Beryllium Mace                 | WAR                                     
+  Carmine Cuisses +1             | RDM                                     
+  Chatoyant Staff                | BRD,GEO,WHM                             
+  Clr. Torque +1                 | WHM                                     
+  Crepuscular Cloak              | BRD,GEO,WHM                             
+  Crocea Mors                    | RDM                                     
+  Dark Ring                      | RDM,WAR                                 
+  Fucho-no-Obi                   | RDM                                     
+  Gishdubar Sash                 | BRD                                     
+  Gleti's Knife                  | RDM                                     
+  Herald's Gaiters               | BLM,SCH                                 
+  Lorg Mor                       | WHM                                     
+  Magnetic Earring               | RDM                                     
+  Mallquis Clogs                 | SCH                                     
+  Metamorph Ring                 | BLM,RDM,SCH                             
+  Mythril Grip +1                | WAR                                     
+  Nicander's Necklace            | BRD                                     
+  Orpheus's Sash                 | BRD,GEO,RDM,WHM                         
+  Sacro Bulwark                  | RDM                                     
+  Saida Ring                     | BRD                                     
+  Sheltered Ring                 | BLM,SCH                                 
+  Siegel Sash                    | BRD,GEO                                 
+  Sulev. Cuisses +2              | WAR                                     
+  Telchine Chas.                 | RDM,WAR                                 
+  Thibron                        | RDM                                     
+  Twilight Cape                  | RDM,WAR                                 
+  Twilight Cloak                 | BRD,GEO,WHM                             
+  Wh. Rarab Cap +1               | WAR                                     
+  Zodiac Ring                    | RDM,WAR                                 
+
+Section 4: POSSIBLE MISSPELLINGS (in lua files, not found in resources)   [2 items]
+  -------------------------------+------------------------------------------+-------------------------------
+  Name (as written)              | Jobs                                     | Did you mean?                 
+  -------------------------------+------------------------------------------+-------------------------------
+  aftermath: lv.                 | RDM,WAR                                  | (no match found)              
+  nyame flachard                 | BLM                                      | Nyame Flanchard               
+
+==========================================================================================================
+  Totals:  203 unused  |  176 in use  |  35 missing  |  2 misspelled
+==========================================================================================================

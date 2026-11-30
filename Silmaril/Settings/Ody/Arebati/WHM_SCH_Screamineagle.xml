@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>3.9.7 Beta</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
       <string>Job Abilities</string>
-      <string>Curaga</string>
       <string>Cure</string>
+      <string>Curaga</string>
       <string>Enfeebling (High Priority)</string>
       <string>Enhancing (High Priority)</string>
       <string>Enhancing (Normal Priority)</string>
@@ -19,7 +19,7 @@
   <Fighting>
     <Combat_Action>
       <Combat>
-        <Name>Treubond</Name>
+        <Name>Thedoktor</Name>
         <Enabled>true</Enabled>
         <Auto_Distance>false</Auto_Distance>
         <Engage>false</Engage>
@@ -31,7 +31,7 @@
         <Lockon>false</Lockon>
         <Lockoff>false</Lockoff>
         <Max_Distance>18.75</Max_Distance>
-        <Min_Distance>13.5</Min_Distance>
+        <Min_Distance>15.5</Min_Distance>
         <Position>
           <Enabled>false</Enabled>
           <All_Enemies>true</All_Enemies>
@@ -513,10 +513,10 @@
     <Priority_Enable>false</Priority_Enable>
     <Priority_Count>0</Priority_Count>
     <Cure_List>
-      <string>Treubond</string>
-      <string>Screamineagle</string>
-      <string>Felione</string>
       <string>Thedoktor</string>
+      <string>Screamineagle</string>
+      <string>Treubond</string>
+      <string>Felione</string>
       <string>Valarmorghulis</string>
       <string>Khrone</string>
     </Cure_List>
@@ -651,7 +651,7 @@
     <Alliance>false</Alliance>
     <Debuff_List>
       <Character_Debuff>
-        <Name>Treubond</Name>
+        <Name>Thedoktor</Name>
         <Sleep>false</Sleep>
         <Poison>false</Poison>
         <Paralysis>true</Paralysis>
@@ -673,10 +673,10 @@
         <STR_Down>true</STR_Down>
         <DEX_Down>true</DEX_Down>
         <VIT_Down>true</VIT_Down>
-        <AGI_Down>false</AGI_Down>
+        <AGI_Down>true</AGI_Down>
         <INT_Down>true</INT_Down>
         <MND_Down>true</MND_Down>
-        <CHR_Down>false</CHR_Down>
+        <CHR_Down>true</CHR_Down>
         <Max_HP_Down>false</Max_HP_Down>
         <Max_MP_Down>false</Max_MP_Down>
         <Accuracy_Down>false</Accuracy_Down>
@@ -728,6 +728,58 @@
         <AGI_Down>false</AGI_Down>
         <INT_Down>false</INT_Down>
         <MND_Down>false</MND_Down>
+        <CHR_Down>false</CHR_Down>
+        <Max_HP_Down>false</Max_HP_Down>
+        <Max_MP_Down>false</Max_MP_Down>
+        <Accuracy_Down>false</Accuracy_Down>
+        <Attack_Down>false</Attack_Down>
+        <Evasion_Down>false</Evasion_Down>
+        <Defense_Down>false</Defense_Down>
+        <Magic_Evasion_Down>false</Magic_Evasion_Down>
+        <Magic_Def_Down>false</Magic_Def_Down>
+        <Magic_Acc_Down>false</Magic_Acc_Down>
+        <Magic_Atk_Down>false</Magic_Atk_Down>
+        <Max_TP_Down>false</Max_TP_Down>
+        <Inhibit_TP>false</Inhibit_TP>
+        <Burn>false</Burn>
+        <Frost>true</Frost>
+        <Choke>false</Choke>
+        <Rasp>false</Rasp>
+        <Shock>false</Shock>
+        <Drown>false</Drown>
+        <Requiem>false</Requiem>
+        <Elegy>false</Elegy>
+        <Lullaby>false</Lullaby>
+        <Nocturne>false</Nocturne>
+        <Helix>false</Helix>
+        <Charm>false</Charm>
+      </Character_Debuff>
+      <Character_Debuff>
+        <Name>Treubond</Name>
+        <Sleep>false</Sleep>
+        <Poison>false</Poison>
+        <Paralysis>true</Paralysis>
+        <Blindness>false</Blindness>
+        <Silence>false</Silence>
+        <Petrification>false</Petrification>
+        <Disease>false</Disease>
+        <Curse>false</Curse>
+        <Bind>true</Bind>
+        <Weight>false</Weight>
+        <Slow>false</Slow>
+        <Doom>false</Doom>
+        <Addle>false</Addle>
+        <Plague>false</Plague>
+        <Dia>false</Dia>
+        <Bio>false</Bio>
+        <Flash>false</Flash>
+        <Amnesia>false</Amnesia>
+        <STR_Down>true</STR_Down>
+        <DEX_Down>true</DEX_Down>
+        <VIT_Down>true</VIT_Down>
+        <AGI_Down>false</AGI_Down>
+        <INT_Down>true</INT_Down>
+        <MND_Down>true</MND_Down>
         <CHR_Down>false</CHR_Down>
         <Max_HP_Down>false</Max_HP_Down>
         <Max_MP_Down>false</Max_MP_Down>
@@ -833,58 +885,6 @@
         <INT_Down>false</INT_Down>
         <MND_Down>false</MND_Down>
         <CHR_Down>false</CHR_Down>
-        <Max_HP_Down>false</Max_HP_Down>
-        <Max_MP_Down>false</Max_MP_Down>
-        <Accuracy_Down>false</Accuracy_Down>
-        <Attack_Down>false</Attack_Down>
-        <Evasion_Down>false</Evasion_Down>
-        <Defense_Down>false</Defense_Down>
-        <Magic_Evasion_Down>false</Magic_Evasion_Down>
-        <Magic_Def_Down>false</Magic_Def_Down>
-        <Magic_Acc_Down>false</Magic_Acc_Down>
-        <Magic_Atk_Down>false</Magic_Atk_Down>
-        <Max_TP_Down>false</Max_TP_Down>
-        <Inhibit_TP>false</Inhibit_TP>
-        <Burn>false</Burn>
-        <Frost>true</Frost>
-        <Choke>false</Choke>
-        <Rasp>false</Rasp>
-        <Shock>false</Shock>
-        <Drown>false</Drown>
-        <Requiem>false</Requiem>
-        <Elegy>false</Elegy>
-        <Lullaby>false</Lullaby>
-        <Nocturne>false</Nocturne>
-        <Helix>false</Helix>
-        <Charm>false</Charm>
-      </Character_Debuff>
-      <Character_Debuff>
-        <Name>Thedoktor</Name>
-        <Sleep>false</Sleep>
-        <Poison>false</Poison>
-        <Paralysis>true</Paralysis>
-        <Blindness>false</Blindness>
-        <Silence>false</Silence>
-        <Petrification>false</Petrification>
-        <Disease>false</Disease>
-        <Curse>false</Curse>
-        <Bind>true</Bind>
-        <Weight>false</Weight>
-        <Slow>false</Slow>
-        <Doom>false</Doom>
-        <Addle>false</Addle>
-        <Plague>false</Plague>
-        <Dia>false</Dia>
-        <Bio>false</Bio>
-        <Flash>false</Flash>
-        <Amnesia>false</Amnesia>
-        <STR_Down>true</STR_Down>
-        <DEX_Down>true</DEX_Down>
-        <VIT_Down>true</VIT_Down>
-        <AGI_Down>true</AGI_Down>
-        <INT_Down>true</INT_Down>
-        <MND_Down>true</MND_Down>
-        <CHR_Down>true</CHR_Down>
         <Max_HP_Down>false</Max_HP_Down>
         <Max_MP_Down>false</Max_MP_Down>
         <Accuracy_Down>false</Accuracy_Down>
@@ -1172,15 +1172,7 @@
       </Enemy_Enfeebling>
     </White_List>
     <High_Priority>
-      <string>Slow</string>
-      <string>Paralyze</string>
-      <string>Silence</string>
-      <string>Elegy</string>
-      <string>Nocturne</string>
-      <string>Addle</string>
       <string>Dia</string>
-      <string>Bio</string>
-      <string>Threnody</string>
     </High_Priority>
     <Normal_Priority />
     <Low_Priority />
@@ -1200,10 +1192,10 @@
       <Aquaveil>true</Aquaveil>
       <Temper>false</Temper>
       <Stoneskin>true</Stoneskin>
-      <Auspice>false</Auspice>
+      <Auspice>true</Auspice>
       <Reprisal>false</Reprisal>
-      <STR>true</STR>
-      <DEX>false</DEX>
+      <STR>false</STR>
+      <DEX>true</DEX>
       <VIT>false</VIT>
       <AGI>false</AGI>
       <INT>false</INT>
@@ -1220,10 +1212,10 @@
       <Bar_Stone>false</Bar_Stone>
       <Bar_Thunder>false</Bar_Thunder>
       <Bar_Water>false</Bar_Water>
-      <Bar_Status_Party>false</Bar_Status_Party>
+      <Bar_Status_Party>true</Bar_Status_Party>
       <Bar_Sleep>false</Bar_Sleep>
       <Bar_Poison>false</Bar_Poison>
-      <Bar_Paralyze>false</Bar_Paralyze>
+      <Bar_Paralyze>true</Bar_Paralyze>
       <Bar_Blind>false</Bar_Blind>
       <Bar_Silence>false</Bar_Silence>
       <Bar_Baramnesia>false</Bar_Baramnesia>
@@ -1261,7 +1253,7 @@
         <Storm_Aurora>false</Storm_Aurora>
       </Character_Enhancing>
       <Character_Enhancing>
-        <Name>Treubond</Name>
+        <Name>Thedoktor</Name>
         <Protect>true</Protect>
         <Shell>true</Shell>
         <Haste>true</Haste>
@@ -1282,11 +1274,11 @@
         <Storm_Aurora>false</Storm_Aurora>
       </Character_Enhancing>
       <Character_Enhancing>
-        <Name>Thedoktor</Name>
-        <Protect>true</Protect>
-        <Shell>true</Shell>
-        <Haste>true</Haste>
-        <Flurry>false</Flurry>
+        <Name>Treubond</Name>
+        <Protect>false</Protect>
+        <Shell>false</Shell>
+        <Haste>false</Haste>
+        <Flurry>true</Flurry>
         <Animus_Augeo>false</Animus_Augeo>
         <Animus_Minuo>false</Animus_Minuo>
         <Refresh>false</Refresh>
@@ -1304,10 +1296,10 @@
       </Character_Enhancing>
       <Character_Enhancing>
         <Name>Felione</Name>
-        <Protect>true</Protect>
-        <Shell>true</Shell>
-        <Haste>true</Haste>
-        <Flurry>false</Flurry>
+        <Protect>false</Protect>
+        <Shell>false</Shell>
+        <Haste>false</Haste>
+        <Flurry>true</Flurry>
         <Animus_Augeo>false</Animus_Augeo>
         <Animus_Minuo>false</Animus_Minuo>
         <Refresh>false</Refresh>
@@ -1450,7 +1442,7 @@
         <Marty_Target>Thedoktor</Marty_Target>
         <Devotion>true</Devotion>
         <Devotion_MP>30</Devotion_MP>
-        <Devotion_Target>Treubond</Devotion_Target>
+        <Devotion_Target>Thedoktor</Devotion_Target>
         <Divine_Caress>false</Divine_Caress>
         <Sacrosanctity>false</Sacrosanctity>
         <Asylum>false</Asylum>
@@ -1622,8 +1614,8 @@
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -1986,6 +1978,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -2214,8 +2207,8 @@
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -2578,6 +2571,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -2699,7 +2693,7 @@
     <Enabled>false</Enabled>
     <Dummy_Count>2</Dummy_Count>
     <Base_Count>4</Base_Count>
-    <Total_Song_Count>0</Total_Song_Count>
+    <Total_Song_Count>4</Total_Song_Count>
     <Pianissmo_Dummy>false</Pianissmo_Dummy>
     <Dummy_First>false</Dummy_First>
     <Song_1>
@@ -2851,6 +2845,7 @@
     <NiTro_Warning_Time>0</NiTro_Warning_Time>
     <NiTro_Range>21</NiTro_Range>
     <NiTro_Players>0</NiTro_Players>
+    <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
     <On_Load />

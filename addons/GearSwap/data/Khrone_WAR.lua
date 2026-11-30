@@ -1,187 +1,42 @@
--------------------------------------------------------------------------------------------------------------------
--- WAR Lua by Rejected
--- Thanks for all the hard work by Motenten and Arislan. 
--- This Lua is my own combination of their work and various custom functions.
--- Movement Detection Requires Gearinfo Addon
---
---
--- TODO:
--- Roll Tracking (Fighter's and SAM Roll)
--------------------------------------------------------------------------------------------------------------------
+--Turin
 
--------------------------------------------------------------------------------------------------------------------
---  Keybinds
--------------------------------------------------------------------------------------------------------------------
+-- Load and initialize the include file.
+include('Mirdain-Include')
+include('Global-Binds.lua')
 
---  ALT = !
---  CTL = ^
---  WIN = @
---  MENU = #
+--Set to ingame lockstyle and Macro Book/Set
+LockStylePallet = "8"
+MacroBook = "4"
+MacroSet = "1"
 
---  Modes:      [ F9 ]              Cycle Offense Modes
---              [ CTRL+F9 ]         Cycle Hybrid Modes
---              [ WIN+F9 ]          Cycle Weapon Skill Modes
---              [ F10 ]             Emergency PDT Mode
---              [ ALT+F10 ]         Toggle Kiting Mode
---              [ F11 ]             Emergency -MDT Mode
---              [ F12 ]             Update Current Gear / Report Current Status
---              [ CTRL+F12 ]        Cycle Idle Modes
---              [ ALT+F12 ]         Cancel Emergency -PDT/-MDT Mode
---              [ WIN+C ]           Toggle Capacity Points Mode
---              [ WIN+T ]           Cycle Treasure Hunter Mode
---              [ WIN+E ]           Cycle Weapon Set Back
---              [ WIN+R ]           Cycle Weapon Set Forward
---              [ WIN+W ]           Toggle Weapon Lock
---				[ WIN+P ]			Toggle Pause Mode (Turns off automatic gear swaps for testing, using equip sets.whatever, etc.)
+-- Use "gs c food" to use the specified food item 
+Food = "Sublime Sushi"
 
--------------------------------------------------------------------------------------------------------------------
--- Initialization function for this job file.
--------------------------------------------------------------------------------------------------------------------
+--Uses Items Automatically
+AutoItem = false
 
--- Gear Include File (Not required.)
--- include('Rejected-gear.lua') 
+--Upon Job change will use a random lockstyleset
+Random_Lockstyle = false
+
+--Lockstyle sets to randomly equip
+Lockstyle_List = {1,2,6,12}
+
+-- 'TP','ACC','DT' are standard Default modes.  You may add more and assigne equipsets for them ( Idle.X and OffenseMode.X )
+state.OffenseMode:options('TP','PDL','ACC','DT','PDT','MEVA','CRIT','SB')
+
+--Set default mode (TP,ACC,DT,PDL)
+state.OffenseMode:set('DT')
+
+--Weapons options
+state.WeaponMode:options('Chango','Shining One','Savage Blade',--[[ 'Decimation','Axe','Aeolian Edge', 'Ukonvasara','Labraunda', ]]'Unlocked')
+state.WeaponMode:set('Chango')
+
+-- Initialize Player
+jobsetup (LockStylePallet,MacroBook,MacroSet)
 
 function get_sets()
-    mote_include_version = 2
-    -- Load and initialize the include file.
-    include('Mote-Include.lua')
-    include('organizer-lib')
-    include('Global-Binds.lua')
-end
 
-------------------------------------------------------------------------------------------------------------------- 
--- Setup vars that are user-independent.
--------------------------------------------------------------------------------------------------------------------
-
-function job_setup()	
-	--Your Main + Sub Weapon Sets. Add new sets here and define below (sets.Montante etc.)
-    state.WeaponSet = M{['description']='Weapon Set', 'Naegling', 'Lycurgos', 'ShiningOne', 'Club'} -- 'Montante', 'Reikiono', 'Naegling'}
-    state.WeaponLock = M(false, 'Weapon Lock')
-    
-	--CP Mode
-	state.CP = M(false, "Capacity Points Mode")
-	
-	--Pause Mode 
-	state.Pause = M(false, "Pause Mode")
-
-	--Buffs we have gearsets for
-    state.Buff.Berserk = buffactive.berserk or false
-    state.Buff.Retaliation = buffactive.retaliation or false
-	
-	--Weaponskills we DO NOT want Gavialis Helm with
-    wsList = S{'Savage Blade', 'Impulse Drive', 'Torcleaver', 'Upheaval'}
-    
-	--Gear we DO NOT want automatically taken off (currently only supports commonly used rings, can use pause mode for all other slots)
-	no_swap_gear = S{"Warp Ring", "Dim. Ring (Dem)", "Dim. Ring (Holla)", "Dim. Ring (Mea)", "Trizek Ring", "Endorsement Ring", "Echad Ring", "Facility Ring", "Capacity Ring", "Emporox's Ring"}
-
-    --TH Rules
-	include('Mote-TreasureHunter')
-
-	--Your Lockstyle Set Number
-    lockstyleset = 20
-end
- 
-------------------------------------------------------------------------------------------------------------------- 
--- Setup vars that are user-dependent.  Can override this function in a sidecar file.
--------------------------------------------------------------------------------------------------------------------
-
-function user_setup()
-    -- Options: Override default values
-    state.OffenseMode:options('Normal', 'SubtleBlow', 'MidAcc', 'FullAcc')
-    state.WeaponskillMode:options('Normal', 'MidAcc', 'FullAcc')
-    state.HybridMode:options('Normal', 'Hybrid')
-    state.CastingMode:options('Normal')
-    state.IdleMode:options('Normal', 'Regen', 'Weak')
-    state.RestingMode:options('Normal')
-    state.PhysicalDefenseMode:options('PDT', 'Reraise')
-    state.MagicalDefenseMode:options('MDT')
-    
-    --Auto Kite (Auto Move Speed Gear)
-	state.Auto_Kite = M(false, 'Auto_Kite')   
-	moving = false
-    
-	-- Additional Local Binds
-    send_command('bind @t gs c cycle treasuremode')
-    send_command('bind @w gs c toggle WeaponLock')
-    --send_command('bind @c gs c toggle CP')  
-    send_command('bind @e gs c cycleback WeaponSet')
-    send_command('bind @r gs c cycle WeaponSet')
-	send_command('bind @p gs c toggle Pause')
-    send_command('bind f9 gs c cycle OffenseMode')
-    send_command('bind ^f9 gs c cycle HybridMode')
-
-    -- Ability Binds
-    send_command('bind ^numpad/ input /ja "Berserk" <me>')
-    send_command('bind ^numpad* input /ja "Warcry" <me>')
-    send_command('bind ^numpad- input /ja "Aggressor" <me>')
-    send_command('bind ^d input /ja "Warrior\'s Charge" <me>')
-    send_command('bind @c input /ja "Retaliation" <me>')
-
-    if player.sub_job == 'SAM' then
-        send_command('bind ![ input /ja "Hasso" <me>')
-        send_command('bind !] input /ja "Seigan" <me>')
-        send_command('bind !t input /ja "Third Eye" <me>')
-        send_command('bind !w input /ja "Sekkanoki" <me>')
-    end
-
-    -- WS Binds
-    send_command('bind ^numpad7 input /ws "Upheaval" <t>')
-    send_command('bind ^numpad9 input /ws "King\'s Justice" <t>')
-    send_command('bind ^numpad4 input /ws "Ukko\'s Fury" <t>')
-    send_command('bind ^numpad5 input /ws "Fell Cleave" <t>')
-    send_command('bind ^numpad6 input /ws "Steel Cyclone" <t>')
-	send_command('bind ^numpad1 input /ws "Savage Blade" <t>')
-	
-	--Macro Book and Lockstyle
-    select_default_macro_book()
-    set_lockstyle()
-end
-
--------------------------------------------------------------------------------------------------------------------
--- Called when this job file is unloaded (eg: job change)
--------------------------------------------------------------------------------------------------------------------
-
-function file_unload()
-    send_command('unbind @t')
-    send_command('unbind @w')
-    send_command('unbind @c')
-    send_command('unbind @e')
-    send_command('unbind @r')
-	send_command('unbind @p')
-    send_command('unbind ^numpad/')
-    send_command('unbind ^numpad*')
-	send_command('unbind ^numpad-')
-    send_command('unbind ^d')
-    --send_command('unbind ^c')
-    send_command('unbind ![')
-    send_command('unbind !]')
-	send_command('unbind !t')
-    send_command('unbind !w')
-    send_command('unbind f9')
-    send_command('unbind ^f9')
-    send_command('unbind ^numpad7')
-    send_command('unbind ^numpad9')
-	send_command('unbind ^numpad4')
-    send_command('unbind ^numpad5')
-    send_command('unbind ^numpad6')
-    send_command('unbind ^numpad1')
-end
-
--------------------------------------------------------------------------------------------------------------------
--- Define sets and vars used by this job file.
--------------------------------------------------------------------------------------------------------------------
-
-function init_gear_sets()
-    sets.WSDayBonus      					= { --[[ head = "Gavialis Helm" ]] }
-    sets.TreasureHunter 					= { head = "Wh. Rarab Cap +1", ammo = "Per. Lucky Egg", --[[ waist = "Chaac Belt" ]] }
-    sets.reive 								= { neck = "Ygnas's Resolve +1"}
-    sets.Organizer 							= { }
-
-    AF = {}
-	RELIC = {}
-	EMPY ={}
-	
-	AF.Head = ""
+    AF.Head = ""
 	AF.Body = "Pumm. Lorica +4"
 	AF.Hands = ""
 	AF.Legs = "Pumm. Cuisses +4"
@@ -199,196 +54,122 @@ function init_gear_sets()
 	EMPY.Legs = ""
 	EMPY.Feet = ""
 
--------------------------------------------------------------------------------------------------------------------
--- Precast Sets
--------------------------------------------------------------------------------------------------------------------
+	-- Weapon setup
+	sets.Weapons = {}
 
-	-- Job Abilities
-    sets.precast.JA['Berserk']              = { body=AF.Body,}
-    sets.precast.JA['Retaliation'] 			= { --[[ hands = AF.Hands, feet = EMPY.Feet ]] }
-    sets.precast.JA['Restraint'] 			= { hands = EMPY.Hands, }
-    sets.precast.JA['Warcry'] 				= { --[[ head = Relic.Head ]] }
-    sets.precast.JA['Provoke'] 				= set_combine(sets.TreasureHunter, { --[[ hands = WARAF.Hands ]] })
---[[     sets.precast.JA['Blood Rage'] 			= { body = WAREmpy.Body }
-    sets.precast.JA['Provoke'] 				= set_combine(sets.TreasureHunter, { hands = WARAF.Hands })
-    sets.precast.JA['Berserk'] 				= { body = WARAF.Body, hands = WARRelic.Hands, back = Cichols.TP, feet = WARRelic.Feet}
-    sets.precast.JA['Warcry'] 				= { head = WARRelic.Head }
-    sets.precast.JA['Mighty Strikes'] 		= { head = WARRelic.Head }
-    sets.precast.JA['Retaliation'] 			= { hands = WARAF.Hands, feet = WAREmpy.Feet }
-    sets.precast.JA['Aggressor'] 			= { head = WARAF.Head, body = WARRelic.Body }
-    sets.precast.JA['Restraint'] 			= { hands = WAREmpy.Hands }
-    sets.precast.JA['Warrior\'s Charge'] 	= { legs = WARRelic.Legs }
-	sets.precast.JA['Tomahawk']				= { ammo = "Thr. Tomahawk", legs = WARRelic.Legs } ]]
+	sets.Weapons['Chango'] = {
+		main="Chango",
+		sub="Utu Grip",
+	}
+	--[[ sets.Weapons['Labraunda'] = {
+		main={ name="Labraunda", augments={'Path: C',}},
+		sub="Utu Grip",
+	} ]]
+	sets.Weapons['Shining One'] = {
+		main="Shining One",
+		sub="Utu Grip",
+	}
+	sets.Weapons['Savage Blade'] = {
+		main="Naegling",
+		sub="Zantetsuken",
+	}
+	--[[ sets.Weapons['Decimation'] = {
+		main="Dolichenus",
+		sub="Zantetsuken",
+	} ]]
+	--[[ sets.Weapons['Axe'] = {
+		main="Ikenga's Axe",
+		sub="Zantetsuken",
+	} ]]
+	--[[ sets.Weapons['Aeolian Edge'] = {
+		main="Ternion Dagger +1",
+		sub="Naegling",
+	} ]]
+	--[[ sets.Weapons['Ukonvasara'] = {
+		main="Chango",
+		sub="Utu Grip",
+	} ]]
+	-- This stops GS from chaning weapons (Abyssea Proc etc)
+	sets.Weapons['Unlocked'] ={}
 
-    -- Waltz (CHR and VIT)
-    sets.precast.Waltz = { }
- 
-	-- Fast Cast
-    sets.precast.FC = { }
-	
-	-- Utsusemi 
-    sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, { --[[ neck="Magoraga Beads" ]] })
+	-- This is used when you do not have dual wield and is not a two handed weapon
+	sets.Weapons.Shield = {
+		sub="Blurred Shield +1",
+	}
+	sets.Weapons.Sleep = {}
 
-    -- Ranged Attacks
-	sets.precast.RA = { }
-
--------------------------------------------------------------------------------------------------------------------	
--- Midcast Sets
--------------------------------------------------------------------------------------------------------------------
-
-    sets.midcast.FastRecast = { }
-   
-    -- Utsusemi
-    sets.midcast.Utsusemi = { }
-
-    -- Ranged Attacks
-    sets.midcast.RA = { }
-
--------------------------------------------------------------------------------------------------------------------
--- Weaponskill Sets
--------------------------------------------------------------------------------------------------------------------
-
-    -- General Set
-    sets.precast.WS = {
-        ammo="Knobkierrie",
-        head={ name="Nyame Helm", augments={'Path: B',}},
-        body=AF.Body,
-        hands=EMPY.Hands,
-        legs={ name="Nyame Flanchard", augments={'Path: B',}},
-        feet={ name="Nyame Sollerets", augments={'Path: B',}},
-        neck={ name="War. Beads +1", augments={'Path: A',}},
-        waist="Sailfi Belt +1",
-        left_ear="Thrud Earring",
-        right_ear="Boii Earring +1",
-        left_ring="Lehko's Ring",
-        right_ring="Niqmaddu Ring",
-        back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},
---[[         ammo="Knobkierrie",
-        head="Agoge Mask +2",
-        body="Pumm. Lorica +3",
-        hands="Boii Mufflers +3",
-        legs={ name="Nyame Flanchard", augments={'Path: B',}},
-        feet="Sulev. Leggings +2",
-        neck={ name="War. Beads +1", augments={'Path: A',}},
-        waist={ name="Sailfi Belt +1", augments={'Path: A',}},
-        left_ear="Thrud Earring",
-        right_ear="Moonshade Earring",
-        left_ring="Rajas Ring",
-        --left_ring="Sroda Ring",
-        right_ring="Niqmaddu Ring",
-        back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}}, ]]
-    }
-    sets.precast.WS.MidAcc = set_combine(sets.precast.WS, { })
-    sets.precast.WS.FullAcc = set_combine(sets.precast.WS.MidAcc, { })
-	
-	--Great Sword	
-    sets.precast.WS['Resolution'] = { }
-    sets.precast.WS['Resolution'].MidAcc = set_combine(sets.precast.WS['Resolution'], { })
-    sets.precast.WS['Resolution'].FullAcc = set_combine(sets.precast.WS['Resolution'].MidAcc, { })
-
-    sets.precast.WS['Shockwave'] = { }
-    sets.precast.WS['Shockwave'].MidAcc = set_combine(sets.precast.WS['Resolution'], { })
-    sets.precast.WS['Shockwave'].FullAcc = set_combine(sets.precast.WS['Resolution'].MidAcc, { })
-
-    
-	--Great Axe
-    sets.precast.WS['Upheaval'] = set_combine(sets.precast.WS, { })  -- VIT 73%+
-    sets.precast.WS['Upheaval'].MidAcc = set_combine(sets.precast.WS['Upheaval'], { })
-    sets.precast.WS['Upheaval'].FullAcc = set_combine(sets.precast.WS['Upheaval'].MidAcc, { })
-	
-    sets.precast.WS['Ukko\'s Fury'] = set_combine(sets.precast.WS, { })  -- STR 80%
-    sets.precast.WS['Ukko\'s Fury'].MidAcc = set_combine(sets.precast.WS['Ukko\'s Fury'], { })
-    sets.precast.WS['Ukko\'s Fury'].FullAcc = set_combine(sets.precast.WS['Ukko\'s Fury'].MidAcc, { })
-
-    sets.precast.WS['King\'s Justice'] = set_combine(sets.precast.WS, { })  -- STR 50%
-    sets.precast.WS['King\'s Justice'].MidAcc = set_combine(sets.precast.WS['King\'s Justice'], { })
-    sets.precast.WS['King\'s Justice'].FullAcc = set_combine(sets.precast.WS['King\'s Justice'].MidAcc, { })
-
-	--Polearm
-    sets.precast.WS['Stardiver'] = set_combine(sets.precast.WS, { })  -- STR 73%+
-    sets.precast.WS['Stardiver'].MidAcc = set_combine(sets.precast.WS['Stardiver'], { })
-    sets.precast.WS['Stardiver'].FullAcc = set_combine(sets.precast.WS['Stardiver'].MidAcc, { })
-	
-    sets.precast.WS['Impulse Drive'] = set_combine(sets.precast.WS, { })  -- STR 100%
-    sets.precast.WS['Impulse Drive'].MidAcc = set_combine(sets.precast.WS['Impulse Drive'], { })
-    sets.precast.WS['Impulse Drive'].FullAcc = set_combine(sets.precast.WS['Impulse Drive'].MidAcc, { })
-	
-	--Sword
-    sets.precast.WS['Savage Blade'] = set_combine(sets.precast.WS, { })  -- STR 50% MND 50%
-    sets.precast.WS['Savage Blade'].MidAcc = set_combine(sets.precast.WS['Savage Blade'], { })
-    sets.precast.WS['Savage Blade'].FullAcc = set_combine(sets.precast.WS['Savage Blade'].MidAcc, { })
-	
-    sets.precast.WS['Sanguine Blade'] = set_combine(sets.precast.WS, { })  -- STR 30% MND 50%
-    sets.precast.WS['Sanguine Blade'].MidAcc = set_combine(sets.precast.WS['Sanguine Blade'], { })
-    sets.precast.WS['Sanguine Blade'].FullAcc = set_combine(sets.precast.WS['Sanguine Blade'].MidAcc, { })
-
-    sets.precast.WS['Requiscat'] = set_combine(sets.precast.WS, { })  -- MND 73%+
-    sets.precast.WS['Requiscat'].MidAcc = set_combine(sets.precast.WS['Requiscat'], { })
-    sets.precast.WS['Requiscat'].FullAcc = set_combine(sets.precast.WS['Requiscat'].MidAcc, { })
-
-	--Axe
-    sets.precast.WS['Decimation'] = set_combine(sets.precast.WS, { })
-    sets.precast.WS['Decimation'].MidAcc = set_combine(sets.precast.WS['Decimation'], { })
-    sets.precast.WS['Decimation'].FullAcc = set_combine(sets.precast.WS['Decimation'].MidAcc, { })
-
-    sets.precast.WS['Cloudsplitter'] = set_combine(sets.precast.WS, { })
-    sets.precast.WS['Cloudsplitter'].MidAcc = set_combine(sets.precast.WS['Cloudsplitter'], { })
-    sets.precast.WS['Cloudsplitter'].FullAcc = set_combine(sets.precast.WS['Cloudsplitter'].MidAcc, { })
-
-------------------------------------------------------------------------------------------------------------------- 
--- Idle sets
--------------------------------------------------------------------------------------------------------------------
-
-    sets.idle.Town = {
+	-- Base set for when the player is not engaged or casting.  Other sets build off this set
+	sets.Idle = {
         head="Null Masque",
         body=EMPY.Body,
         hands=EMPY.Hands,
-        legs="Sulev. Cuisses +2",
+        legs="Nyame Flanchard",
         feet="Nyame Sollerets",
         neck={ name="War. Beads +1", augments={'Path: A',}},
-        waist="Sailfi Belt +1",
-        left_ear="Crep. Earring",
-        right_ear="Boii Earring +1",
-        left_ring="Chirich Ring +1",
-        right_ring="Shneddick Ring",
-        back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+5','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
-    }
-    
-    sets.idle.Field = set_combine(sets.idle.Town, { })
-
-    sets.idle.Regen = set_combine(sets.idle.Field, { })
- 
-    -- Twilight goes here
-	sets.idle.Weak = set_combine(sets.idle.Field, { })
-
--------------------------------------------------------------------------------------------------------------------
--- Defense sets
--------------------------------------------------------------------------------------------------------------------
-
-    sets.defense.PDT = {
-        head=EMPY.Head, --10
-        body=EMPY.Body, --13
-        hands="Sulev. Gauntlets +2", --5
-        legs="Nyame Flanchard", --8
-        feet="Nyame Sollerets", --7
-        neck={ name="War. Beads +1", augments={'Path: A',}},
-        waist="Sailfi Belt +1",
-        --left_ear="Cessance Earring",
-        right_ear="Boii Earring +1",
+        waist="Null Belt",
+        left_ear="Alabaster Earring",
+        right_ear="Ethereal Earring",
         left_ring="Chirich Ring +1",
         right_ring="Murky Ring",
         back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+5','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
+		--[[ ammo="Staunch Tathlum +1",
+		head="Sakpata's Helm",
+		body="Sakpata's Plate",
+		hands="Sakpata's Gauntlets",
+		legs="Sakpata's Cuisses",
+		feet="Sakpata's Leggings",
+		neck={ name="Loricate Torque +1", augments={'Path: A',}},
+		waist="Carrier's Sash",
+		left_ear="Eabani Earring",
+		right_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
+		left_ring={ name="Moonlight Ring", bag="wardrobe1", priority=2},
+		right_ring={ name="Moonlight Ring", bag="wardrobe2", priority=3},
+		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Damage taken-5%',}}, ]]
     }
-	
-    sets.defense.Reraise = sets.idle.Weak
- 
-    sets.defense.MDT = set_combine(sets.defense.PDT, { })
+	-- 'TP','PDL','ACC','DT','PDT','MEVA','CRIT','SB'
 
--------------------------------------------------------------------------------------------------------------------
--- Engaged Sets
--------------------------------------------------------------------------------------------------------------------
- 
-    sets.engaged = {
+	sets.Idle.TP = set_combine(sets.Idle, {})
+	sets.Idle.ACC = set_combine(sets.Idle, {})
+	sets.Idle.DT = set_combine(sets.Idle, {})
+	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.PDL = set_combine(sets.Idle, {})
+	sets.Idle.PDT = set_combine(sets.Idle, {})
+	sets.Idle.CRIT = set_combine(sets.Idle, {})
+	sets.Idle.SB = set_combine(sets.Idle, {})
+	sets.Idle.MEVA = set_combine(sets.Idle, {
+		neck="Warder's Charm +1",
+		waist="Carrier's Sash",
+	})
+
+	--Used to swap into movement gear when the player is detected movement when not engaged
+	sets.Movement = {
+        left_ring="Shneddick Ring",
+		--feet="Hermes' Sandals",
+	}
+
+	-- Set to be used if you get 
+	sets.Cursna_Received = {
+	    --[[ neck="Nicander's Necklace",
+	    left_ring={ name="Eshmun's Ring", bag="wardrobe1", priority=2},
+		right_ring={ name="Eshmun's Ring", bag="wardrobe2", priority=1},
+		waist="Gishdubar Sash", ]]
+	}
+
+	-- 10 + 19 for Auspice
+	sets.Subtle_Blow = {
+        left_ring="Niqmaddu Ring", -- 5 SB II
+		--[[ body="Dagon Breast.", -- 10 SB II
+		feet={ name="Sakpata's Leggings", augments={'Path: A',}}, -- 15 SB I
+		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}}, -- 8 SB I
+		left_ring="Niqmaddu Ring", -- 5 SB II ]]
+	}
+
+	--WAR Double attack
+	--28% Job Trait
+	--5% Merits
+
+	-- Sets the base equipset for OffenseMode
+	sets.OffenseMode = {
         ammo="Ginsen",
         head=EMPY.Head,
         body="Sakpata's Plate",
@@ -402,337 +183,485 @@ function init_gear_sets()
         left_ring="Lehko's Ring",
         right_ring="Niqmaddu Ring",
         back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+5','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
-        --[[ ammo="Ginsen",
-        head="Boii Mask +3",
-        body="Boii Lorica +2",
-        hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
-        legs="Pumm. Cuisses +3",
-        feet="Pumm. Calligae +3",
+		--[[ ammo={ name="Coiste Bodhar", augments={'Path: A',}}, -- 3 DA
+		head="Flam. Zucchetto +2",
+		body="Dagon Breast.",
+		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
+		legs="Pumm. Cuisses +3",
+		feet="Pumm. Calligae +3",
+		neck={ name="War. Beads +2", augments={'Path: A',}}, -- 7 DA
+		waist={ name="Sailfi Belt +1", augments={'Path: A',}}, -- 5 DA
+		left_ear={ name="Schere Earring", augments={'Path: A',}}, -- 3 DA
+		right_ear="Boii Earring +1", -- 8 DA
+		left_ring="Niqmaddu Ring",
+		right_ring="Lehko's Ring",
+		back="Null Shawl", ]]
+	}
+
+	sets.OffenseMode.TP = set_combine( sets.OffenseMode, {})
+	--This set is used when OffenseMode is ACC and Enaged
+	sets.OffenseMode.ACC = set_combine(sets.OffenseMode, {})
+	--This set is used when OffenseMode is CRIT and Engaged
+	sets.OffenseMode.CRIT = set_combine(sets.OffenseMode, {})
+
+	sets.OffenseMode.DT = set_combine( sets.OffenseMode, {
+		head="Hjarrandi Helm",
+		body="Sakpata's Plate",
+		--[[ hands="Sakpata's Gauntlets", -- 6 DA
+		legs="Sakpata's Cuisses", -- 7 DA
+		feet="Sakpata's Leggings", -- 4 DA ]]
+	}) -- 100% DA
+
+	sets.OffenseMode.PDL = set_combine( sets.OffenseMode, {
+		ammo="Crepuscular Pebble",
+		right_ring="Sroda Ring",
+	})
+
+	sets.OffenseMode.MEVA = set_combine(sets.OffenseMode, {
+        neck={ name="Warder's Charm +1", augments={'Path: A',}},
+		waist="Carrier's Sash",
+		left_ring="Moonlight Ring",
+		right_ring="Lehko's Ring",
+		--[[ ammo={ name="Coiste Bodhar", augments={'Path: A',}},
+		head={ name="Sakpata's Helm", augments={'Path: A',}},
+		neck={ name="Warder's Charm +1", augments={'Path: A',}},
+		waist="Carrier's Sash",
+		left_ring="Moonlight Ring",
+		right_ring="Lehko's Ring", ]]
+	})
+
+	-- Max SB set (SB 50 and SBII 15) Need auspice (29) to cap
+	sets.OffenseMode.SB = set_combine(sets.OffenseMode, { 
+		head="Hjarrandi Helm",
+		body="Sakpata's Plate",
+		--[[ legs="Sakpata's Cuisses",
+		feet="Sakpata's Leggings", ]]
+	})
+
+	--These base set are used when an aftermath is active and player is enaged and correct weapon type set (Augments the current OffenseMode)
+	--If you don't specify a weapon mode it will use it regardless of Mythic,Empy,Relic,Aeonic
+
+	sets.OffenseMode.AM = {}  -- This is for Relic AM only
+	sets.OffenseMode.AM1 = {} -- All AM1 Types
+	sets.OffenseMode.AM2 = {} -- All AM2 Types
+	sets.OffenseMode.AM3 = {} -- All AM3 Types
+
+	-- This is how you specify a Weapon Mode AM set by Weapon Mode (examples)
+	sets.OffenseMode.AM['Bravura'] = {}
+	sets.OffenseMode.AM1['Ukonvasara'] = {}
+	sets.OffenseMode.AM2['Ukonvasara'] = {}
+	sets.OffenseMode.AM3['Ukonvasara'] = {}
+	sets.OffenseMode.AM3['Farsha'] = {}
+	sets.OffenseMode.AM1['Conqueror'] = {}
+	sets.OffenseMode.AM2['Laphria'] = {}
+
+	sets.DualWield = {
+		--[[ waist="Reiki Yotai",
+		right_ear="Eabani Earring", ]]
+	}
+
+	sets.Precast = set_combine(sets.Idle, {})
+
+	-- For Cure Cast Time reduction
+	sets.Precast.Cure = {}
+
+	-- For Enhancing Cast Time reduction
+	sets.Precast.Enhancing = {}
+
+	-- Used for Magic Spells
+	sets.Precast.FastCast = {
+		--[[ ammo="Sapience Orb", --2
+		head="Sakpata's Helm", --8
+		body="Sacro Breastplate", --10
+		hands={ name="Leyline Gloves", augments={'Accuracy+15','Mag. Acc.+15','"Mag.Atk.Bns."+15','"Fast Cast"+3',}}, --8
+		neck="Voltsurge Torque", -- 4
+		left_ear="Etiolation Earring", --1
+		right_ear="Loquac. Earring", -- 3
+		left_ring="Prolix Ring", -- 2
+		right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}, priority=1}, ]]
+	} --44%
+
+	-- For instant casts (Like Raises/Reraise)
+	sets.Precast.QuickMagic = {}
+
+	sets.Precast.Enmity = {
+		--[[ ammo="Sapience Orb", -- 2
+		head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
+		body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --20
+		hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
+		legs={ name="Souv. Diechlings +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
+		feet={ name="Souveran Schuhs +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
+		neck="Moonlight Necklace", --15
+		left_ear="Cryptic Earring", --4
+		right_ear="Trux Earring", --5
+		left_ring="Petrov Ring", --4
+		right_ring="Eihwaz Ring", --5 ]]
+	} --91
+
+	sets.Precast['Utsusemi: Ichi'] = {}
+	sets.Precast['Utsusemi: Ni'] = {}
+
+	-- Ranged Attack
+	sets.Precast.RA = {}
+    sets.Precast.RA.ACC = {}
+	sets.Precast.RA.Flurry = {}
+	sets.Precast.RA.Flurry_II = {}
+
+	--Base set for midcast - if not defined will notify and use your idle set for surviability
+	sets.Midcast = set_combine(sets.Idle, {})
+
+	--This set is used as base as is overwrote by specific gear changes (Spell Interruption Rate Down)
+	sets.Midcast.SIRD = {
+	    ammo="Staunch Tathlum +1", --11
+		--feet={ name="Odyssean Greaves", augments={'Attack+1','"Fast Cast"+6',}}, --20
+		--[[ neck="Moonlight Necklace", --15
+		left_ear="Magnetic Earring", --8
+		waist="Audumbla Sash", --10 ]]
+	}
+
+	-- Enhancing
+	sets.Midcast.Enhancing = {}
+	sets.Midcast.Enhancing.Others = {}
+	
+	-- Enfeebling
+	sets.Midcast.Enfeebling = {}
+	-- Skill Based ('Dispel','Aspir','Aspir II','Aspir III','Drain','Drain II','Drain III','Frazzle','Frazzle II','Stun','Poison','Poison II','Poisonga')
+	sets.Midcast.Enfeebling.MACC = {}
+	-- Potency Basted ('Paralyze','Paralyze II','Slow','Slow II','Addle','Addle II','Distract','Distract II','Distract III','Frazzle III','Blind','Blind II')
+	sets.Midcast.Enfeebling.Potency = {}
+	-- Duration Based ('Sleep','Sleep II','Sleepga','Sleepga II','Diaga','Dia','Dia II','Dia III','Bio','Bio II','Bio III','Silence','Gravity','Gravity II','Inundation','Break','Breakaga', 'Bind', 'Bind II')
+	sets.Midcast.Enfeebling.Duration = {}
+
+	-- Ranged Attack Gear (Normal Midshot)
+    sets.Midcast.RA = {}
+    sets.Midcast.RA.ACC = {}
+    sets.Midcast.RA.PDL = {}
+	sets.Midcast.RA.CRIT = {}
+	sets.Midcast.RA.AM3 = {}
+
+	-- Healing
+	sets.Midcast.Cure = {}
+	sets.Midcast.Curaga = set_combine(sets.Midcast.Cure, {})
+	sets.Midcast.Regen = {}
+
+	-- Dancer JA
+	sets.Flourish = set_combine(sets.Idle.DT, {})
+	sets.Jig = set_combine(sets.Idle.DT, {})
+	sets.Step = set_combine(sets.OffenseMode.DT, {})
+	sets.Waltz = set_combine(sets.OffenseMode.DT, {})
+
+	-- Specific gear for spells
+	sets.Midcast["Stoneskin"] = {
+		waist="Siegel Sash",
+	}
+	sets.Midcast['Utsusemi: Ichi'] = {}
+	sets.Midcast['Utsusemi: Ni'] = {}
+
+	-- Job Abilities
+	sets.JA = {}
+	sets.JA["Mighty Strikes"] = {}
+	sets.JA["Berserk"] = {body=AF.Body--[[ body="Pumm. Lorica +3" ]]}
+	sets.JA["Warcry"] = {--[[ head={ name="Agoge Mask +3", augments={'Enhances "Savagery" effect',}} ]]}
+	sets.JA["Defender"] = {}
+	sets.JA["Aggressor"] = {}
+	sets.JA["Provoke"] = sets.Precast.Enmity
+	sets.JA["Tomahawk"] = {ammo="Thr. Tomahawk",} -- Need to add feet
+	sets.JA["Retaliation"] = {}
+	sets.JA["Restraint"] = {}
+	sets.JA["Blood Rage"] = {}
+	sets.JA["Brazen Rush"] = {}
+
+	--Default WS set base
+	sets.WS = {
+        ammo="Knobkierrie",
+        head={ name="Nyame Helm", augments={'Path: B',}},
+        body=AF.Body,
+        hands=EMPY.Hands,
+        legs={ name="Nyame Flanchard", augments={'Path: B',}},
+        feet={ name="Nyame Sollerets", augments={'Path: B',}},
         neck={ name="War. Beads +1", augments={'Path: A',}},
-        waist={ name="Sailfi Belt +1", augments={'Path: A',}},
-        left_ear="Cessance Earring",
-        right_ear="Boii Earring",
-        left_ring="Chirich Ring +1",
-        --right_ring="Sroda Ring",
+        waist="Sailfi Belt +1",
+        left_ear="Thrud Earring",
+        right_ear="Boii Earring +1",
+        left_ring="Lehko's Ring",
         right_ring="Niqmaddu Ring",
-        back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}}, ]]
-    }	
-    sets.engaged.SubtleBlow = set_combine(sets.engaged, {
-        body="Sacro Breastplate", 
-        --left_ear="Assuage Earring",
-    })
-    
-    sets.engaged.MidAcc = set_combine(sets.engaged, { })
-    sets.engaged.FullAcc = set_combine(sets.engaged.MidAcc, { })
+        back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},
+		--[[ ammo="Knobkierrie",
+		head={ name="Agoge Mask +3", augments={'Enhances "Savagery" effect',}},
+		body="Pumm. Lorica +3",
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
+		neck={ name="War. Beads +2", augments={'Path: A',}},
+		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+		left_ear="Thrud Earring",
+		right_ear="Boii Earring +1",
+		left_ring="Karieyh Ring +1",
+		right_ring="Regal Ring",
+		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}} ]]
+	}
+	sets.WS.RA = {}
 
-    sets.engaged.Reraise = set_combine(sets.engaged, { })
+	sets.WS.WSD = {}
+	sets.WS.WSD.RA = {}
+
+	sets.WS.MEVA = set_combine(sets.WS, {
+        body={ name="Sakpata's Plate", augments={'Path: A',}},
+	    neck="Warder's Charm +1",
+		waist="Carrier's Sash",
+		--[[ head={ name="Sakpata's Helm", augments={'Path: A',}},
+		body={ name="Sakpata's Plate", augments={'Path: A',}},
+	    neck="Warder's Charm +1",
+		waist="Carrier's Sash", ]]
+	})
+
+	-- Modes
+	sets.WS.CRIT = {
+		--[[ ammo="Yetshila +1",
+		head={ name="Sakpata's Helm", augments={'Path: A',}},
+		body="Hjarrandi Breast.",
+		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
+		legs={ name="Sakpata's Cuisses", augments={'Path: A',}},
+		feet={ name="Sakpata's Leggings", augments={'Path: A',}},
+		neck={ name="War. Beads +2", augments={'Path: A',}},
+		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+		left_ear={ name="Schere Earring", augments={'Path: A',}},
+		right_ear="Boii Earring +1",
+		left_ring="Niqmaddu Ring",
+		right_ring="Lehko's Ring",
+		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}, ]]
+	}
+	sets.WS.CRIT.RA = {}
+
+	sets.WS.ACC = {}
+	sets.WS.ACC.RA = {}
+
+	sets.WS.SB = sets.Subtle_Blow
+
+	sets.WS.SB.RA = {}
+
+	sets.WS.PDL = {}
+	sets.WS.PDL.RA = {}
+
+	--These set are used when a weaponskill is used with that level of aftermath with the correct weapon
+	--They Augment any built weaponskill set - Same formatting as the OffenseModes
+	sets.WS.AM = {}
+	sets.WS.AM1 = {}
+	sets.WS.AM2 = {}
+	sets.WS.AM3 = {}
+
+	sets.WS.AM1['Ukonvasara'] = {}
+	sets.WS.AM2['Ukonvasara'] = {}
+	sets.WS.AM3['Ukonvasara'] = {}
+
+	sets.WS.AM.RA = {}
+	sets.WS.AM1.RA = {}
+	sets.WS.AM2.RA = {}
+	sets.WS.AM3.RA = {}
+
+	sets.WS.AM1.RA['Some Relic Gun'] = {}
+	sets.WS.AM2.RA['Some Relic Gun'] = {}
+	sets.WS.AM3.RA['Some Relic Gun'] = {}
+
+	-- Great Axe WS
+	sets.WS["Ukko's Fury"] = {
+	    --[[ ammo="Yetshila +1",
+		head={ name="Sakpata's Helm", augments={'Path: A',}},
+		body={ name="Sakpata's Plate", augments={'Path: A',}},
+		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
+		legs={ name="Sakpata's Cuisses", augments={'Path: A',}},
+		feet={ name="Sakpata's Leggings", augments={'Path: A',}},
+		neck={ name="War. Beads +2", augments={'Path: A',}},
+		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+		left_ear={ name="Schere Earring", augments={'Path: A',}},
+		right_ear={ name="Boii Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Crit.hit rate+4',}},
+		left_ring="Niqmaddu Ring",
+		right_ring="Lehko's Ring",
+		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}, ]]
+	}
+	sets.WS["Upheaval"] = {
+	    --[[ ammo="Knobkierrie",
+		head={ name="Agoge Mask +3", augments={'Enhances "Savagery" effect',}},
+		body={ name="Nyame Mail", augments={'Path: B',}},
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
+		neck={ name="War. Beads +2", augments={'Path: A',}},
+		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+		left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
+		right_ear="Thrud Earring",
+		left_ring="Niqmaddu Ring",
+		right_ring="Regal Ring",
+		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}, ]]
+	}
+	sets.WS["Full Break"] = {
+		--[[ ammo="Knobkierrie",
+		head={ name="Nyame Helm", augments={'Path: B',}},
+		body={ name="Nyame Mail", augments={'Path: B',}},
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
+		neck={ name="War. Beads +2", augments={'Path: A',}},
+		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+		left_ear="Thrud Earring",
+		right_ear={ name="Boii Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Crit.hit rate+4',}},
+		left_ring="Karieyh Ring +1",
+		right_ring="Regal Ring",
+		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}, ]]
+	}
+
+	--Axe WS
+	sets.WS["Ragin Axe"] = {}
+	sets.WS["Smash Axe"] = {}
+	sets.WS["Gale Axe"] = {}
+	sets.WS["Avalanche Axe"] = {}
+	sets.WS["Spinning Axe"] = {}
+	sets.WS["Rampage"] = {}
+	sets.WS["Calamity"] = {}
+	sets.WS["Mistral Axe"] = {}
+	sets.WS["Decimation"] = sets.WS.CRIT
+	sets.WS["Bora Axe"] = {}
+	sets.WS["Cloudsplitter"] = {}
+
+	--Sword WS
+	sets.WS["Fast Blade"] = {}
+	sets.WS["Burning Blade"] = {}
+	sets.WS["Red Lotus Blade"] = {}
+	sets.WS["Flat Blade"] = {}
+	sets.WS["Shining Blade"] = {}
+	sets.WS["Seraph Blade"] = {}
+	sets.WS["Circle Blade"] = {}
+	sets.WS["Spirits Within"] = {}
+	sets.WS["Vorpal Blade"] = {}
+	sets.WS["Savage Blade"] = sets.WS.WSD
+	sets.WS["Savage Blade"]['PDL'] = set_combine(sets.WS.WSD, {
+		--[[ head={ name="Sakpata's Helm", augments={'Path: A',}}, ]]
+	})
+
+	sets.WS["Sanguine Blade"] = {}
+	sets.WS["Requiescat"] = {}
+
+	--Polearm
+	sets.WS["Impulse Drive"] = sets.WS.CRIT
+	sets.WS["Leg Sweep"] = {
+		--[[ head={ name="Nyame Helm", augments={'Path: B',}},
+		body={ name="Nyame Mail", augments={'Path: B',}},
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
+		neck={ name="War. Beads +2", augments={'Path: A',}},
+		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+		left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
+		right_ear={ name="Boii Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Crit.hit rate+4',}},
+		left_ring="Karieyh Ring +1",
+		right_ring="Regal Ring",
+		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}, ]]
+	}
+
+	sets.TreasureHunter = {
+		--[[ ammo="Per. Lucky Egg",
+		waist="Chaac Belt",
+		body="Volte Jupon", ]]
+	}
+
+end
 
 -------------------------------------------------------------------------------------------------------------------
--- Hybrid Sets
--------------------------------------------------------------------------------------------------------------------    
+-- DO NOT EDIT BELOW THIS LINE UNLESS YOU NEED TO MAKE JOB SPECIFIC RULES
+-------------------------------------------------------------------------------------------------------------------
 
-	sets.Hybrid = set_combine(sets.engaged, { 
-        legs="Sulev. Cuisses +2",
-        --feet=EMPY.Feet,
-        
-    })
-    sets.Hybrid.MidAcc = set_combine(sets.engaged, { })
-    sets.Hybrid.FullAcc = set_combine(sets.engaged, { })
+-- Called when the player's subjob changes.
+function sub_job_change_custom(new, old)
+	-- Typically used for Macro pallet changing
+end
 
-    sets.engaged.Hybrid = sets.Hybrid
-    sets.engaged.MidAcc.Hybrid = sets.Hybrid.MidAcc
-    sets.engaged.FullAcc.Hybrid = sets.Hybrid.FullAcc
+--Adjust custom precast actions
+function pretarget_custom(spell,action)
+
+end
+-- Augment basic equipment sets
+function precast_custom(spell)
+	equipSet = {}
+
+	return equipSet
+end
+-- Augment basic equipment sets
+function midcast_custom(spell)
+	equipSet = {}
+
+	return equipSet
+end
+-- Augment basic equipment sets
+function aftercast_custom(spell)
+	equipSet = {}
+
+	return equipSet
+end
+--Function is called when the player gains or loses a buff
+function buff_change_custom(name,gain)
+	equipSet = {}
+
+	return equipSet
+end
+--This function is called when a update request the correct equipment set
+function choose_set_custom()
+	equipSet = {}
+
+	return equipSet
+end
+--Function is called when the player changes states
+function status_change_custom(new,old)
+	equipSet = {}
+
+	return equipSet
+end
+--Function is called when a self command is issued
+function self_command_custom(command)
+
+end
+
+function user_file_unload()
 	
--------------------------------------------------------------------------------------------------------------------
--- Utility Sets
--------------------------------------------------------------------------------------------------------------------
-    
-	--Buffs
-	sets.buff.Berserk 		= set_combine(sets.engaged, { })
-    sets.buff.Retaliation 	= set_combine(sets.engaged, { })
+end
+
+function check_buff_JA()
+	buff = 'None'
+	local ja_recasts = windower.ffxi.get_ability_recasts()
+	if not buffactive['Berserk'] and ja_recasts[1] == 0 then
+		buff = "Berserk"
+	elseif not buffactive['Aggressor'] and ja_recasts[4] == 0 then
+		buff = "Aggressor"
+	elseif not buffactive['Warcry'] and ja_recasts[2] == 0 then
+		buff = "Warcry"
+	end
+	if player.sub_job == 'SAM' then
+		if not buffactive['Hasso'] and not buffactive['Seigan'] and ja_recasts[138] == 0 then
+			buff = "Hasso"
+		end
+	end
+	return buff
+end
+
+function check_buff_SP()
+	buff = 'None'
+	--local sp_recasts = windower.ffxi.get_spell_recasts()
+	return buff
+end
+
+function pet_change_custom(pet,gain)
+	equipSet = {}
 	
-	--Debuffs
-	sets.Doom = set_combine(sets.engaged, { })
-	
-	sets.EmergencyDT = set_combine(sets.engaged, { })
-
-    sets.Kiting 	 = set_combine(sets.engaged, { })
- 
-    sets.Reraise 	 = set_combine(sets.engaged, { })
-	
-    sets.resting 	 = set_combine(sets.engaged, { })
-	
-	sets.CP 		 = set_combine(sets.engaged, { })
-
--------------------------------------------------------------------------------------------------------------------	
--- Weapon Sets
--------------------------------------------------------------------------------------------------------------------
-
-	--sets.Montante	 = {main="Montante +1", sub="Bloodrain Strap"}
-	--sets.Reikiono	 = {main="Reikiono", sub ="Bloodrain Strap"}
-    sets.Naegling 	 = {main="Naegling", sub="Blurred Shield +1"}	
-    sets.Lycurgos    = {main="Lycurgos", sub="Mythril Grip +1"}
-    sets.ShiningOne   = {main="Shining One", sub="Mythril Grip +1"}
-    sets.Club        = {main="Beryllium Mace", sub="Blurred Shield +1"}
-
+	return equipSet
 end
 
--------------------------------------------------------------------------------------------------------------------
--- Job-specific hooks for standard casting events.
--------------------------------------------------------------------------------------------------------------------
+function pet_aftercast_custom(spell)
+	equipSet = {}
 
-function job_precast(spell, action, spellMap, eventArgs)
-end
- 
-function job_post_precast(spell, action, spellMap, eventArgs)
-    -- Make sure abilities using head gear don't swap 
-	if spell.type:lower() == 'weaponskill' then
-        -- handle Gavialis Helm
-        if is_sc_element_today(spell) then
-            if wsList:contains(spell.english) then
-                -- do nothing
-            else
-                equip(sets.WSDayBonus)
-            end
-        end
-        -- Use SOA neck piece for WS in rieves
-        if buffactive['Reive Mark'] then
-            equip(sets.reive)
-        end
-    end
+	return equipSet
 end
 
--- Check if we need Gavialis Helm
- function is_sc_element_today(spell)
-    if spell.type ~= 'WeaponSkill' then
-        return
-    end
+function pet_midcast_custom(spell)
+	equipSet = {}
 
-   local weaponskill_elements = S{}:
-    union(skillchain_elements[spell.skillchain_a]):
-    union(skillchain_elements[spell.skillchain_b]):
-    union(skillchain_elements[spell.skillchain_c])
-
-    if weaponskill_elements:contains(world.day_element) then
-        return true
-    else
-        return false
-    end
-
-end
-
-function job_midcast(spell, action, spellMap, eventArgs)
-end
- 
--- Run after the default midcast() is done.
-function job_post_midcast(spell, action, spellMap, eventArgs)
-    if (state.HybridMode.current == 'Hybrid' and state.PhysicalDefenseMode.current == 'Reraise') then
-        equip(sets.Reraise)
-    end
-    if state.Buff.Berserk and not state.Buff.Retaliation then
-        equip(sets.buff.Berserk)
-    end
-end
- 
-function job_aftercast(spell, action, spellMap, eventArgs)
-    if state.Buff[spell.english] ~= nil then
-        state.Buff[spell.english] = not spell.interrupted or buffactive[spell.english]
-    end
-    if player.status ~= 'Engaged' and state.WeaponLock.value == false then
-        check_weaponset()
-    end
-end
-
-function job_post_aftercast(spell, action, spellMap, eventArgs)
-end
-
--------------------------------------------------------------------------------------------------------------------
--- Customization hooks for idle and melee sets, after they've been automatically constructed.
--------------------------------------------------------------------------------------------------------------------
-
-function job_handle_equipping_gear(status, eventArgs)
-    check_gear()
-	check_moving()
-end
-
--- Modify the default idle set after it was constructed.
-function customize_idle_set(idleSet)
-	if buffactive['Terror'] or buffactive['Petrification'] or buffactive['Stun'] or buffactive['Sleep'] then
-		idleSet = sets.EmergencyDT
-	end
-	if state.Pause.current == 'on' then
-		idleSet = { } --leave this empty
-		state.Auto_Kite:set(false)
-	end
-    if state.CP.current == 'on' then
-        equip(sets.CP)
-        disable('back')
-    else
-        enable('back')
-    end
-    if state.Auto_Kite.value == true then
-       idleSet = set_combine(idleSet, sets.Kiting)
-    end
-    return idleSet
-end
-  
-function job_self_command(cmdParams, eventArgs)
-    gearinfo(cmdParams, eventArgs)
-end
-
--- Gearinfo Hooks 
-function gearinfo(cmdParams, eventArgs)
-    if cmdParams[1] == 'gearinfo' then
-        if type(cmdParams[4]) == 'string' then
-            if cmdParams[4] == 'true' then
-                moving = true
-            elseif cmdParams[4] == 'false' then
-                moving = false
-            end
-        end
-        if not midaction() then
-            job_update()
-        end
-    end
-end
-
-function check_moving()
-    if state.DefenseMode.value == 'None'  and state.Kiting.value == false then
-        if state.Auto_Kite.value == false and moving then
-            state.Auto_Kite:set(true)
-        elseif state.Auto_Kite.value == true and moving == false then
-            state.Auto_Kite:set(false)
-        end
-    end
-end
-
--- Modify the default melee set after it was constructed.
-function customize_melee_set(meleeSet)
-	if buffactive['Terror'] or buffactive['Petrification'] or buffactive['Stun'] or buffactive['Sleep']  then
-		meleeSet = sets.EmergencyDT
-	end
-    if state.TreasureMode.value == 'Fulltime' then
-        meleeSet = set_combine(meleeSet, sets.TreasureHunter)
-    end
-	if state.Pause.current == 'on' then
-		meleeSet = { } --leave this empty
-		state.Auto_Kite:set(false)
-	end
-    if state.CP.current == 'on' then
-        meleeSet = set_combine(meleeSet, sets.CP)
-    end
-    if state.Buff.Berserk and not state.Buff.Retaliation then
-    	meleeSet = set_combine(meleeSet, sets.buff.Berserk)
-    end
-    check_weaponset()
-    return meleeSet
-end
- 
-function check_buff(buff_name, eventArgs)
-    if state.Buff[buff_name] then
-        equip(sets.buff[buff_name] or {})
-        if state.TreasureMode.value == 'SATA' or state.TreasureMode.value == 'Fulltime' then
-            equip(sets.TreasureHunter)
-        end
-        eventArgs.handled = true
-    end
-end
-
--------------------------------------------------------------------------------------------------------------------
--- General hooks for other events.
--------------------------------------------------------------------------------------------------------------------
- 
--- Called when the player's status changes.
-function job_status_change(newStatus, oldStatus, eventArgs)
-    if newStatus == "Engaged" then
-        if buffactive.Berserk and not state.Buff.Retaliation then
-            equip(sets.buff.Berserk)
-        end
-    end
-end
- 
--- Called when a player gains or loses a buff.
-function job_buff_change(buff, gain)
-    if state.Buff[buff] ~= nil then
-        handle_equipping_gear(player.status)
-    end
-    if buff == "Berserk" then
-        if gain and not buffactive['Retaliation'] then
-            equip(sets.buff.Berserk)
-        else
-            if not midaction() then
-                handle_equipping_gear(player.status)
-            end
-        end
-    end
-end
- 
-function job_state_change(stateField, newValue, oldValue)
-    if state.WeaponLock.value == true then
-        disable('main','sub')
-    else
-        enable('main','sub')
-    end
-
-    check_weaponset()
-end 
-
--------------------------------------------------------------------------------------------------------------------
--- User code that supplements self-commands.
--------------------------------------------------------------------------------------------------------------------
- 
-function job_update(cmdParams, eventArgs)
-    handle_equipping_gear(player.status)
-end
-
--------------------------------------------------------------------------------------------------------------------
--- Utility functions specific to this job.
--------------------------------------------------------------------------------------------------------------------
-
-function check_gear()
-    if no_swap_gear:contains(player.equipment.left_ring) then
-        disable("ring1")
-    else
-        enable("ring1")
-    end
-    if no_swap_gear:contains(player.equipment.right_ring) then
-        disable("ring2")
-    else
-        enable("ring2")
-    end
-end
-
-function check_weaponset()
-    equip(sets[state.WeaponSet.current])
-    if player.sub_job ~= 'NIN' and player.sub_job ~= 'DNC' then
-       equip(sets.DefaultShield)
-    end
-end
-
-windower.register_event('zone change',
-    function()
-        if no_swap_gear:contains(player.equipment.left_ring) then
-            enable("ring1")
-            equip(sets.idle.Town)
-        end
-        if no_swap_gear:contains(player.equipment.right_ring) then
-            enable("ring2")
-            equip(sets.idle.Town)
-        end
-    end
-)
-
-function select_default_macro_book()
-    -- Default macro set/book
-	if player.sub_job == 'DNC' then
-		set_macro_page(1, 8)
-	elseif player.sub_job == 'SAM' then
-		set_macro_page(1, 8)
-	else
-		set_macro_page(1, 8)
-	end
-end
-
-function set_lockstyle()
-    send_command('wait 10; input /lockstyleset ' .. lockstyleset)
+	return equipSet
 end

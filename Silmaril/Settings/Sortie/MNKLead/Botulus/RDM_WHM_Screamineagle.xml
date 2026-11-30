@@ -25,21 +25,21 @@
         <Name>Felione</Name>
         <Enabled>true</Enabled>
         <Auto_Distance>false</Auto_Distance>
-        <Engage>true</Engage>
+        <Engage>false</Engage>
         <Disengage>false</Disengage>
         <Run>true</Run>
         <Allow_Interruptions>false</Allow_Interruptions>
-        <Face_Toward>true</Face_Toward>
-        <Face_Away>false</Face_Away>
+        <Face_Toward>false</Face_Toward>
+        <Face_Away>true</Face_Away>
         <Lockon>false</Lockon>
         <Lockoff>false</Lockoff>
-        <Max_Distance>18</Max_Distance>
-        <Min_Distance>11.5</Min_Distance>
+        <Max_Distance>6</Max_Distance>
+        <Min_Distance>0</Min_Distance>
         <Position>
-          <Enabled>false</Enabled>
+          <Enabled>true</Enabled>
           <All_Enemies>true</All_Enemies>
           <Player_Type>false</Player_Type>
-          <Enemy_Type>false</Enemy_Type>
+          <Enemy_Type>true</Enemy_Type>
           <Static_Type>false</Static_Type>
           <Player_Name />
           <White_List />
@@ -48,7 +48,7 @@
           <Position_X>0</Position_X>
           <Position_Y>0</Position_Y>
           <Position_Z>0</Position_Z>
-          <Direction />
+          <Direction>Avoid Front</Direction>
           <Face_Angle>30</Face_Angle>
           <Delay_Time>1</Delay_Time>
           <Enabled_Reposition>true</Enabled_Reposition>
@@ -911,7 +911,7 @@
       <Aquaveil>true</Aquaveil>
       <Temper>false</Temper>
       <Stoneskin>true</Stoneskin>
-      <Auspice>false</Auspice>
+      <Auspice>true</Auspice>
       <Reprisal>false</Reprisal>
       <STR>false</STR>
       <DEX>false</DEX>

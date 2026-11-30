@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>3.9.7 Beta</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
       <string>Follow</string>
+      <string>Job Abilities</string>
       <string>Geomancy (Luopan)</string>
       <string>Geomancy (Indi)</string>
       <string>Geomancy (Entrust)</string>
-      <string>Job Abilities</string>
       <string>Combat Script #1</string>
+      <string>Trigger #1</string>
     </Priority_Rank>
   </Priority>
   <Fighting>
     <Combat_Action>
       <Combat>
-        <Name>Treubond</Name>
+        <Name>Thedoktor</Name>
         <Enabled>true</Enabled>
         <Auto_Distance>false</Auto_Distance>
         <Engage>false</Engage>
@@ -26,8 +27,8 @@
         <Face_Away>false</Face_Away>
         <Lockon>false</Lockon>
         <Lockoff>false</Lockoff>
-        <Max_Distance>18.5</Max_Distance>
-        <Min_Distance>14.5</Min_Distance>
+        <Max_Distance>19</Max_Distance>
+        <Min_Distance>15</Min_Distance>
         <Position>
           <Enabled>false</Enabled>
           <All_Enemies>true</All_Enemies>
@@ -58,7 +59,7 @@
         <Enable_Action_Target>true</Enable_Action_Target>
         <Script_Target>Arebati</Script_Target>
         <Action_Target>Arebati</Action_Target>
-        <Name>Treubond</Name>
+        <Name>Thedoktor</Name>
         <Command />
         <Command_Pause>2</Command_Pause>
         <Category>Magic</Category>
@@ -1018,8 +1019,8 @@
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -1382,6 +1383,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -1610,8 +1612,8 @@
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -1974,6 +1976,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -1986,15 +1989,15 @@
     <Enable_Luopan>true</Enable_Luopan>
     <Enable_Indi>true</Enable_Indi>
     <Enable_Entrust>true</Enable_Entrust>
-    <Geo>Geo-Frailty</Geo>
-    <Indi>Indi-Refresh</Indi>
-    <Entrust>Indi-Fury</Entrust>
-    <Geo_Target />
-    <Geo_Assist />
-    <Geo_Check_Enabled>false</Geo_Check_Enabled>
-    <Entrust_Target>Treubond</Entrust_Target>
-    <Entrust_Assist />
-    <Entrust_Check_Enabled>false</Entrust_Check_Enabled>
+    <Geo>Geo-Barrier</Geo>
+    <Indi>Indi-Fury</Indi>
+    <Entrust>Indi-Frailty</Entrust>
+    <Geo_Target>Thedoktor</Geo_Target>
+    <Geo_Assist>Thedoktor</Geo_Assist>
+    <Geo_Check_Enabled>true</Geo_Check_Enabled>
+    <Entrust_Target>Thedoktor</Entrust_Target>
+    <Entrust_Assist>Thedoktor</Entrust_Assist>
+    <Entrust_Check_Enabled>true</Entrust_Check_Enabled>
     <Geo_Offset>2</Geo_Offset>
     <Geo_Position>Closer</Geo_Position>
   </Geomancy>
@@ -2095,7 +2098,7 @@
     <Enabled>false</Enabled>
     <Dummy_Count>2</Dummy_Count>
     <Base_Count>4</Base_Count>
-    <Total_Song_Count>0</Total_Song_Count>
+    <Total_Song_Count>4</Total_Song_Count>
     <Pianissmo_Dummy>false</Pianissmo_Dummy>
     <Dummy_First>false</Dummy_First>
     <Song_1>
@@ -2247,6 +2250,7 @@
     <NiTro_Warning_Time>0</NiTro_Warning_Time>
     <NiTro_Range>21</NiTro_Range>
     <NiTro_Players>0</NiTro_Players>
+    <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
     <On_Load />
@@ -2257,34 +2261,34 @@
   </Scripts>
   <Triggers>
     <Trigger_I>
-      <Enabled>false</Enabled>
-      <Actor_Type />
-      <Actor />
+      <Enabled>true</Enabled>
+      <Actor_Type>Enemy</Actor_Type>
+      <Actor>Arebati</Actor>
       <Actor_All>false</Actor_All>
-      <Category />
+      <Category>State</Category>
       <Type />
       <Action />
       <Buff_State />
       <Buff_Time>30</Buff_Time>
-      <HP_Enabled>false</HP_Enabled>
+      <HP_Enabled>true</HP_Enabled>
       <HP_Low>0</HP_Low>
-      <HP_High>100</HP_High>
+      <HP_High>15</HP_High>
       <MP_Enabled>false</MP_Enabled>
       <MP_Low>0</MP_Low>
       <MP_High>100</MP_High>
       <TP_Enabled>false</TP_Enabled>
       <TP_Low>0</TP_Low>
       <TP_High>100</TP_High>
-      <State />
+      <State>Any</State>
       <Chat_Type />
       <Chat_Mode />
       <Chat_Message />
       <Response_Command />
       <Command_Pause>2</Command_Pause>
-      <Response_Category />
-      <Response_Type />
-      <Response_Action />
-      <Response_Target_Type />
+      <Response_Category>Abilities</Response_Category>
+      <Response_Type>Job Ability</Response_Type>
+      <Response_Action>Bolster</Response_Action>
+      <Response_Target_Type>Self</Response_Target_Type>
       <Response_Target />
       <Delay>0</Delay>
       <Time_Out>5</Time_Out>
@@ -2341,9 +2345,9 @@
         </Position>
       </Combat>
       <Start_Type>Default</Start_Type>
-      <Warning_Enable_Start>false</Warning_Enable_Start>
-      <Warning_Message_Start />
-      <Warning_Type_Start />
+      <Warning_Enable_Start>true</Warning_Enable_Start>
+      <Warning_Message_Start>Bolster</Warning_Message_Start>
+      <Warning_Type_Start>Party</Warning_Type_Start>
       <Warning_Name_Start />
       <Warning_Enable_End>false</Warning_Enable_End>
       <Warning_Message_End />

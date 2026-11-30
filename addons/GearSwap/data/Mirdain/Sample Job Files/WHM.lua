@@ -1,8 +1,9 @@
 
---Inyana
+--Yavanna
 
 -- Load and initialize the include file.
 include('Mirdain-Include')
+include('Global-Binds.lua')
 
 --Set to ingame lockstyle and Macro Book/Set
 LockStylePallet = "2"
@@ -21,7 +22,8 @@ Random_Lockstyle = false
 --Lockstyle sets to randomly equip
 Lockstyle_List = {1,2,6,12}
 
---Set default mode (TP,ACC,DT,PDL)
+-- 'TP','ACC','DT' are standard Default modes.  You may add more and assigne equipsets for them ( Idle.X and OffenseMode.X )
+state.OffenseMode:options('TP','ACC','DT','PDT','MEVA')
 state.OffenseMode:set('DT')
 
 -- Set to true to run organizer on job changes
@@ -46,54 +48,77 @@ function get_sets()
 
 	sets.Weapons['Black Halo'] = {
 		main="Maxentius",
+		sub="C. Palug Hammer",
 	}
 
 	sets.Weapons['Asclepius'] = {
 		main="Asclepius",
 	}
 
-	-- Will swap weapons based off sets below
-	sets.Weapons['Unlocked'] = {
-		
-	}
-
-	sets.Weapons.Shield = {
+	sets.Weapons['Shield'] = {
 		sub="Genmei Shield",
 	}
 
-	sets.Weapons.Sleep ={
+	sets.Weapons['Sleep'] ={
 		main="Lorg Mor",
 	}
+
+	sets.Weapons['Light Bonus'] = {
+		main="Chatoyant Staff",
+		sub="Enki Strap",
+		left_ring="Murky Ring",
+		right_ring={name="Gelatinous Ring +1", priority=1},
+		right_ear={name="Tuisto Earring", priority=2},
+		waist="Hachirin-no-Obi",
+	}
+
+	sets.Weapons['Unlocked'] = {}
 
 	-- Standard Idle set with -DT,Refresh,Regen and movement gear
 	sets.Idle = {
 		main="Daybreak",
-		ammo="Staunch Tathlum +1", --  3/3
-		head="Bunzi's Hat", -- 7/7
+		sub="Genmei Shield",
+		ammo="Staunch Tathlum +1",
+		head={ name="Bunzi's Hat", augments={'Path: A',}},
 		body="Ebers Bliaut +3",
-		hands="Ebers Mitts +3", -- 11/11
-		legs="Ebers Pant. +3", -- 12/12
-		feet="Ebers Duckbills +3", -- 11/11
-		neck={ name="Loricate Torque +1", augments={'Path: A',}}, -- 6/6
+		hands={ name="Bunzi's Gloves", augments={'Path: A',}},
+		legs="Ebers Pant. +3",
+		feet={ name="Chironic Slippers", augments={'CHR+4','Attack+21','"Refresh"+2','Mag. Acc.+19 "Mag.Atk.Bns."+19',}}, -- +2 Refresh
+		neck="Warder's Charm +1",
 		waist="Carrier's Sash",
-		left_ear="Hearty Earring",
-		right_ear="Ebers Earring +1", -- 5/5
-		left_ring={ name="Stikini Ring +1", bag="wardrobe1"},
-		right_ring={ name="Stikini Ring +1", bag="wardrobe2"},
-		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Haste+10','Damage taken-5%',}, priority=1}, -- 5/5
+		left_ear={ name="Alabaster Earring", priority=2},
+		right_ear={ name="Etiolation Earring", priority=1}, -- 1
+		left_ring={name="Stikini Ring +1", bag="wardrobe1"}, -- +1 Refresh
+		right_ring={name="Stikini Ring +1", bag="wardrobe2"}, -- +1 Refresh
+		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Damage taken-5%',}},
     }
 
+	-- 'TP','PDL','ACC','DT','PDT','MEVA'
+	sets.Idle.TP = set_combine(sets.Idle, {})
+	sets.Idle.ACC = set_combine(sets.Idle, {})
+	sets.Idle.DT = set_combine(sets.Idle, {
+		main={ name="Asclepius", augments={'Path: C',}, priority=2},
+		body={ name="Adamantite Armor", priority=1},
+		waist={ name="Plat. Mog. Belt", priority=3},
+		right_ear="Hearty Earring",
+	})
+	sets.Idle.PDT = set_combine(sets.Idle, {})
+	sets.Idle.MEVA = set_combine(sets.Idle.DT, {
+		neck="Warder's Charm +1",
+		waist="Carrier's Sash",
+	})
 	-- Set is only applied when sublimation is charging
 	sets.Idle.Sublimation = set_combine(sets.Idle, {
 	    waist="Embla Sash", -- +3 Submlimation when active
 	})
-
 	-- Set to swap out when MP is low
-	sets.Idle.Refresh = {
+	sets.Idle.Refresh = set_combine(sets.Idle, {
+		body="Ebers Bliaut +3",
 	    feet={ name="Chironic Slippers", augments={'CHR+4','Attack+21','"Refresh"+2','Mag. Acc.+19 "Mag.Atk.Bns."+19',}},
-	}
-
-	sets.Idle.DT = {}
+		left_ring={name="Stikini Ring +1", bag="wardrobe1"}, -- +1 Refresh
+		right_ring={name="Stikini Ring +1", bag="wardrobe2"}, -- +1 Refresh
+	})
+	sets.Idle.Resting = set_combine(sets.Idle, {})
 
 	-- Movement Gear
 	sets.Movement = {
@@ -103,8 +128,8 @@ function get_sets()
 	-- Set to be used if you get 
 	sets.Cursna_Received = {
 	    neck="Nicander's Necklace",
-	    left_ring={ name="Saida Ring", bag="wardrobe1", priority=2},
-		right_ring={ name="Saida Ring", bag="wardrobe3", priority=1},
+	    left_ring={ name="Eshmun's Ring", bag="wardrobe1", priority=2},
+		right_ring={ name="Eshmun's Ring", bag="wardrobe2", priority=1},
 		waist="Gishdubar Sash",
 	}
 
@@ -119,190 +144,185 @@ function get_sets()
 		waist="Grunfeld Rope",
 		left_ear="Crep. Earring",
 		right_ear="Telos Earring",
-		left_ring="Chirich Ring +1",
-		right_ring="Chirich Ring +1",
+		left_ring="Lehko's Ring",
+		right_ring={name="Chirich Ring +1", bag="wardrobe2"},
 		back={ name="Alaunus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Damage taken-5%',}},
 	}
-	-- Base TP set
-	sets.OffenseMode.TP = {}
 
-	-- Set to use when Dual Wielding
-	sets.OffenseMode.TP.DW = {}
-	
-	-- TP set when in -Damage Taken mode
-	sets.OffenseMode.DT = {}
-
-	-- TP set to use when mode is in accuracy
-	sets.OffenseMode.ACC = {}
-
-	sets.Precast = {}
-	-- Used for Magic Spells (Cap 80%)
-	sets.Precast.FastCast = {
-		ammo="Hasty Pinion +1",
-		head="Ebers Cap +3", -- 13
-		body="Inyanga Jubbah +2", -- 14
-		hands="Gende. Gages +1", -- 7
-		legs="Pinga Pants +1", -- 13
-		feet="Volte Gaiters", -- 6
-		neck={ name="Clr. Torque +2", augments={'Path: A',}}, -- 10
-		waist="Embla Sash", -- 5
-		left_ear={ name="Etiolation Earring", priority=2}, -- 1
-		right_ear="Malignance Earring", -- 4
-		left_ring="Kishar Ring", -- 4
-		right_ring="Weather. Ring", -- 5
-		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Haste+10','Damage taken-5%',}},
-	} -- 81%
-
-	-- Cap is 10% Quick Magic - used for Raises and Cures
-	sets.Precast.QuickMagic = set_combine(sets.Precast.FastCast, {
-		ammo="Impatiens", -- 2
-		left_ring="Weather. Ring", -- 3
-		right_ring="Lebeche Ring", -- 2
-		waist="Witful Belt", -- 3
-	})
-
-	-- Job Abilities
-	sets.JA = {}
-	sets.JA["Benediction"] = {
-		body={ name="Piety Bliaut +2", augments={'Enhances "Benediction" effect',}},
-	}
-	sets.JA["Divine Seal"] = {}
-	sets.JA["Convert"] = {}
-	sets.JA["Devotion"] = {
-	    head={ name="Piety Cap +3", augments={'Enhances "Devotion" effect',}},
-	}
-	sets.JA["Afflatus Solace"] = {}
-	sets.JA["Afflatus Misery"] = {}
-	sets.JA["Sacrosanctity"] = {}
-	sets.JA["Asylum"] = {}
-
+	sets.OffenseMode.TP = set_combine(sets.OffenseMode,{ })
+	sets.OffenseMode.DT = set_combine(sets.OffenseMode,{ })
+	sets.OffenseMode.ACC = set_combine(sets.OffenseMode,{ })
+	sets.OffenseMode.PDT = set_combine(sets.OffenseMode, { })
+	sets.OffenseMode.MEVA = set_combine(sets.OffenseMode, { })
 
 	-- ===================================================================================================================
-	--		sets.midcast
+	--		sets.Precast
+	-- ===================================================================================================================
+
+	sets.Precast = {}
+
+	-- Used for Magic Spells (Cap 80%)
+	sets.Precast.FastCast = {
+		main="Asclepius",
+		ammo="Impatiens", -- Quick Cast 2%
+		head="Ebers Cap +3", -- FC 13%
+		body="Pinga Tunic +1", -- FC 15%
+		hands={ name="Gende. Gages +1", augments={'Phys. dmg. taken -3%','Magic dmg. taken -2%','"Cure" spellcasting time -5%',}}, -- FC 7%
+		legs="Pinga Pants +1", -- FC 13%
+		feet="Volte Gaiters", -- FC 6%
+		neck={ name="Clr. Torque +2", augments={'Path: A',}},
+		waist={name="Plat. Mog. Belt", priority=4},
+		left_ear={name="Alabaster Earring", priority=3},
+		right_ear={name="Etiolation Earring", priority=2},  -- FC 1%
+		left_ring="Lehko's Ring",
+		right_ring="Weather. Ring", -- FC 5%
+		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Damage taken-5%',}, priority=1}, -- FC 10%
+	} -- 80% FC 25% Haste 3k+ HP
+
+	-- Used for Cure cast
+	-- 3k HP, 80% Cast Speed, 25% gear haste
+	sets.Precast.Cure = set_combine(sets.Precast.FastCast, { })
+
+	-- Used for Enhancing cast
+	sets.Precast.Enhancing = set_combine(sets.Precast.FastCast, { })
+
+	sets.Precast.Healing = set_combine(sets.Precast.FastCast, { })
+
+	-- ===================================================================================================================
+	--		sets.Midcast
 	-- ===================================================================================================================
 
 	--Base set for midcast - if not defined will notify and use your idle set for surviability
-	sets.Midcast = set_combine(sets.Idle, {
-	
-	})
+	sets.Midcast = set_combine(sets.Idle, sets.Idle.DT, { })
 
 	--This set is used as base as is overwrote by specific gear changes (Spell Interruption Rate Down)
 	sets.Midcast.SIRD = {}
+
 	-- Cure Set
 	sets.Midcast.Cure = {
-		main="Asclepius",
+		main={ name="Asclepius", augments={'Path: C',}, priority=4},
 		sub="Ammurapi Shield",
 		ammo="Staunch Tathlum +1",
-		head={ name="Kaykaus Mitra +1", augments={'MP+80','"Cure" spellcasting time -7%','Enmity-6',}},
+		head="Ebers Cap +3",
 		body="Ebers Bliaut +3",
-		hands={ name="Kaykaus Cuffs +1", augments={'MP+80','"Cure" spellcasting time -7%','Enmity-6',}},
+		hands="Theo. Mitts +4",
 		legs="Ebers Pant. +3",
-		feet={ name="Kaykaus Boots +1", augments={'MP+80','"Cure" spellcasting time -7%','Enmity-6',}},
+		feet="Piety Duckbills +4",
 		neck={ name="Clr. Torque +2", augments={'Path: A',}},
-		waist="Hachirin-no-Obi",
-		left_ear="Mendi. Earring",
+		waist={name="Plat. Mog. Belt", priority=2},
+		left_ear="Alabaster Earring",
 		right_ear={ name="Ebers Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Damage taken-5%',}},
-		left_ring="Defending Ring",
-		right_ring="Lebeche Ring",
-		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Haste+10','Damage taken-5%',}},
+		left_ring="Lebeche Ring",
+		right_ring="Naji's Loop",
+		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Damage taken-5%',}, priority=1},
     }
-	-- For AoE cure
-	sets.Midcast.Curaga = set_combine(sets.Midcast.Cure, {body="Theo. Bliaut +3",})
 
-	-- For Cura - foucs on DT
-	sets.Midcast.Cura = set_combine(sets.Midcast.Cure, {body="Theo. Bliaut +3",})
+	-- For AoE cure
+	sets.Midcast.Curaga = set_combine(sets.Midcast.Cure, { body="Theo. Bliaut +4",})
+
+	-- For Cura
+	sets.Midcast.Cura = set_combine(sets.Midcast.Cure, {
+		main={ name="Asclepius", augments={'Path: C',}, 
+		priority=4}, body="Theo. Bliaut +4",
+	})
 
 	-- Enhancing Skill
 
 	-- Used for base duration
 	sets.Midcast.Enhancing = {
-		main={ name="Gada", augments={'Enh. Mag. eff. dur. +5','MND+5','Mag. Acc.+3','"Mag.Atk.Bns."+20',}},
-		sub={ name="Ammurapi Shield", priority=3},
-		ammo="Hydrocera",
+		main={ name="Asclepius", augments={'Path: C',}, priority=5},
+		sub="Ammurapi Shield",
+		ammo="Staunch Tathlum +1",
 		head={ name="Telchine Cap", augments={'"Regen"+2','Enh. Mag. eff. dur. +10',}},
 		body={ name="Telchine Chas.", augments={'"Regen"+2','Enh. Mag. eff. dur. +10',}},
 		hands={ name="Telchine Gloves", augments={'"Regen"+2','Enh. Mag. eff. dur. +10',}},
 		legs={ name="Telchine Braconi", augments={'"Regen"+2','Enh. Mag. eff. dur. +10',}},
-		feet="Theo. Duckbills +3",
-		neck="Incanter's Torque",
+		feet="Theo. Duckbills +4",
+		neck="Unmoving Collar +1",
 		waist="Embla Sash",
-		left_ear={ name="Etiolation Earring", priority=1},
-		right_ear="Mimir Earring",
-		left_ring={ name="Stikini Ring +1", bag="wardrobe1"},
-		right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}, priority=2},
-		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Haste+10','Damage taken-5%',}},
+		left_ear="Alabaster Earring",
+		right_ear="Odnowa Earring +1",
+		left_ring="Murky Ring",
+		right_ring="Defending Ring",
+		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Damage taken-5%',}},
 	}
-	sets.Midcast.Enhancing.Others = set_combine(sets.Midcast.Enhancing, {
-	
-	});
+	sets.Midcast.Enhancing.Others = set_combine(sets.Midcast.Enhancing, {});
 
-	--'Barfire','Barblizzard','Baraero','Barstone','Barthunder','Barwater','Barfira','Barblizzara','Baraera','Barstonra','Barthundra','Barwatera'
-	sets.Midcast.Enhancing.Elemental = set_combine(sets.Midcast.Enhancing, {
-	    main="Beneficus",
-		head="Ebers Cap +3",
-		body="Ebers Bliaut +3",
-		hands="Ebers Mitts +3",
-		left_ear="Andoaa Earring",
-		right_ring={ name="Stikini Ring +1", bag="wardrobe2"},
-		legs={ name="Piety Pantaln. +3", augments={'Enhances "Afflatus Misery" effect',}},
-		feet="Ebers Duckbills +3",
-	})
-
+	-- Caps at 500 for bar spells
 	--'Barsleepra','Barpoisonra','Barparalyzra','Barblindra','Barvira','Barpetra','Baramnesra','Barsilencera','Barsleep','Barpoison','Barparalyze','Barblind','Barvirus','Barpetrify','Baramnesia','Barsilence'
 	sets.Midcast.Enhancing.Status = set_combine(sets.Midcast.Enhancing, {
-	    main="Beneficus",
+		ammo="Staunch Tathlum +1",
 		head="Ebers Cap +3",
 		body="Ebers Bliaut +3",
 		hands="Ebers Mitts +3",
-		left_ear="Andoaa Earring",
-		right_ring={ name="Stikini Ring +1", bag="wardrobe2"},
-		legs={ name="Piety Pantaln. +3", augments={'Enhances "Afflatus Misery" effect',}},
+		legs={ name="Piety Panta. +4", augments={'Enhances "Afflatus Misery" effect',}},
 		feet="Ebers Duckbills +3",
+		left_ear="Alabaster Earring",
+		right_ear="Ebers Earring +1",
+		left_ring="Murky Ring",
 	})
 
-	--'Temper','Temper II','Enaero','Enstone','Enthunder','Enwater','Enfire','Enblizzard','Boost-STR','Boost-DEX','Boost-VIT','Boost-AGI','Boost-INT','Boost-MND','Boost-CHR'
-	sets.Midcast.Enhancing.Skill = set_combine(sets.Midcast.Enhancing, {
-	    hands="Inyan. Dastanas +2",
-		right_ring={ name="Stikini Ring +1", bag="wardrobe2"},
-		left_ear={ name="Odnowa Earring +1", augments={'Path: A',}, priority=1},
-		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Haste+10','Damage taken-5%',}},
+	--'Barfire','Barblizzard','Baraero','Barstone','Barthunder','Barwater','Barfira','Barblizzara','Baraera','Barstonra','Barthundra','Barwatera'
+	sets.Midcast.Enhancing.Elemental = set_combine(sets.Midcast.Enhancing.Status, {
+		main="Beneficus",
 	})
+
+	-- This caps at 500 for Gain spells
+	--'Temper','Temper II','Enaero','Enstone','Enthunder','Enwater','Enfire','Enblizzard','Boost-STR','Boost-DEX','Boost-VIT','Boost-AGI','Boost-INT','Boost-MND','Boost-CHR'
+	sets.Midcast.Enhancing.Skill = set_combine(sets.Midcast.Enhancing, { })
 
 	-- High MACC for landing spells
 	sets.Midcast.Enfeebling = {
-		main="Maxentius",
+		main={ name="Asclepius", augments={'Path: C',}},
 		sub="Ammurapi Shield",
-		ammo="Hydrocera",
-		head="Theophany Cap +3",
-		body="Theo. Bliaut +3",
-		hands="Ebers Mitts +3",
-		legs={ name="Chironic Hose", augments={'Mag. Acc.+23 "Mag.Atk.Bns."+23','"Drain" and "Aspir" potency +8','MND+1','Mag. Acc.+12',}},
-		feet="Theo. Duckbills +3",
-		neck="Erra Pendant",
-		waist={ name="Obstin. Sash", augments={'Path: A',}},
-		left_ear="Regal Earring",
-		right_ear="Malignance Earring",
-		left_ring="Kishar Ring",
-		right_ring={ name="Stikini Ring +1", bag="wardrobe2"},
-		back={ name="Alaunus's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','Haste+10','Damage taken-5%',}},
+		ammo="Pemphredo Tathlum",
+		head="Theo. Cap +4",
+		body="Theo. Bliaut +4",
+		hands="Theo. Mitts +4",
+		legs={ name="Chironic Hose", augments={'Mag. Acc.+24 "Mag.Atk.Bns."+24','"Conserve MP"+1','Mag. Acc.+15',}},
+		feet="Theo. Duckbills +4",
+		neck="Null Loop",
+		waist="Obstin. Sash",
+		left_ear="Alabaster Earring",
+		right_ear={ name="Ebers Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Damage taken-5%',}},
+		left_ring="Stikini Ring +1",
+		right_ring="Stikini Ring +1",
+		back="Null Shawl",
 	}
+
+	-- Skill Based ('Dispel','Aspir','Aspir II','Aspir III','Drain','Drain II','Drain III','Frazzle','Frazzle II','Stun','Poison','Poison II','Poisonga')
+	sets.Midcast.Enfeebling.MACC = set_combine(sets.Midcast.Enfeebling, {})
+
+	 -- Potency Basted ('Paralyze','Paralyze II','Slow','Slow II','Addle','Addle II','Distract','Distract II','Distract III','Frazzle III','Blind','Blind II')
+	sets.Midcast.Enfeebling.Potency = set_combine(sets.Midcast.Enfeebling, { })
+
+	-- Duration Based ('Sleep','Sleep II','Sleepga','Sleepga II','Diaga','Dia','Dia II','Dia III','Bio','Bio II','Bio III','Silence','Gravity','Gravity II','Inundation','Break','Breakaga', 'Bind', 'Bind II')
+	sets.Midcast.Enfeebling.Duration = set_combine(sets.Midcast.Enfeebling, { 
+		left_ring="Kishar Ring",
+		hands="Regal Cuffs",
+	})
+
+	sets.Midcast.Phalanx = set_combine(sets.Midcast.Enhancing.Skill, { })
+	sets.Midcast.Dark = set_combine(sets.Midcast.Enfeebling, {})
+	sets.Midcast.Dark.MACC = set_combine(sets.Midcast.Enfeebling.MACC, {})
+	sets.Midcast.Dark.Absorb = set_combine(sets.Midcast.Enfeebling, {})
 
 	sets.Midcast["Cursna"] = {
 		main="Yagrush",
 		sub="Ammurapi Shield",
-		ammo="Hasty Pinion +1",
-		head={ name="Kaykaus Mitra +1", augments={'MP+80','"Cure" spellcasting time -7%','Enmity-6',}},
+		ammo="Staunch Tathlum +1",
+		head={ name="Vanya Hood", augments={'MP+50','"Fast Cast"+10','Haste+2%',}},
 		body="Ebers Bliaut +3",
 		hands={ name="Fanatic Gloves", augments={'MP+50','Healing magic skill +8','"Conserve MP"+5','"Fast Cast"+5',}},
 		legs="Th. Pant. +3",
-		feet="Gende. Galosh. +1",
+		feet={ name="Gende. Galosh. +1", augments={'Phys. dmg. taken -3%','"Cure" spellcasting time -5%',}},
 		neck="Debilis Medallion",
-		waist="Bishop's Sash",
-		left_ear="Meili Earring",
-		right_ear="Ebers Earring +1",
+		waist="Plat. Mog. Belt",
+		left_ear="Alabaster Earring",
+		right_ear={ name="Ebers Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Damage taken-5%',}},
 		left_ring="Haoma's Ring",
 		right_ring="Menelaus's Ring",
-		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Haste+10','Damage taken-5%',}},
+		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Damage taken-5%',}},
 	}
 
 	sets.Midcast["Erase"] = set_combine(sets.Midcast, {
@@ -344,41 +364,82 @@ function get_sets()
 		main="Yagrush"
 	})
 
-	sets.Midcast["Auspice"] = set_combine(sets.Midcast, {
+	sets.Midcast["Auspice"] = set_combine(sets.Midcast.Enhancing, {
 		feet="Ebers Duckbills +3",
+	})
+
+	sets.Midcast["Aquaveil"] = set_combine(sets.Midcast.Enhancing, {
+		main="Vadose Rod",
+		sub="Ammurapi Shield",
+		ammo="Impatiens",
+		head={ name="Chironic Hat", augments={'STR+4','Mag. Acc.+13','"Fast Cast"+1','Mag. Acc.+18 "Mag.Atk.Bns."+18',}},
+		body="Adamantite Armor",
+		hands="Regal Cuffs",
+		legs="Shedir Seraweels",
+		feet="Theo. Duckbills +4",
+		neck="Loricate Torque +1",
+		waist="Plat. Mog. Belt",
+		left_ear="Alabaster Earring",
+		right_ear={ name="Ebers Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Damage taken-5%',}},
+		left_ring="Murky Ring",
+		right_ring="Defending Ring",
+		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Damage taken-5%',}},
 	})
 
 	-- Regen Set
 	sets.Midcast.Regen = {
 		main="Bolelabunga",
 		sub="Ammurapi Shield",
-		ammo="Hydrocera",
+		ammo="Staunch Tathlum +1",
 		head="Inyanga Tiara +2",
-		body={ name="Piety Bliaut +2", augments={'Enhances "Benediction" effect',}},
+		body="Piety Bliaut +4",
 		hands="Ebers Mitts +3",
 		legs="Th. Pant. +3",
-		feet="Theo. Duckbills +3",
-		neck={ name="Clr. Torque +2", augments={'Path: A',}},
+		feet="Bunzi's Sabots",
+		neck="Unmoving Collar +1",
 		waist="Embla Sash",
-		left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
+		left_ear="Alabaster Earring",
 		right_ear="Etiolation Earring",
-		left_ring={ name="Stikini Ring +1", bag="wardrobe1"},
-		right_ring={ name="Stikini Ring +1", bag="wardrobe2"},
-		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Haste+10','Damage taken-5%',}},
+		left_ring="Murky Ring",
+		right_ring="Defending Ring",
+		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Damage taken-5%',}},
 	}
+
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = {
-		left_ear="Earthcry Earring",
-		waist="Siegel Sash",
+		main={ name="Asclepius", augments={'Path: C',}},
+		sub="Genmei Shield",
+		ammo="Staunch Tathlum +1",
+		head="Null Masque",
+		body="Adamantite Armor",
+		hands="Ebers Mitts +3",
+		legs="Shedir Seraweels",
+		feet="Ebers Duckbills +3",
 		neck="Nodens Gorget",
+		waist="Siegel Sash",
+		left_ear="Alabaster Earring",
+		right_ear="Earthcry Earring",
+		left_ring="Stikini Ring +1",
+		right_ring="Stikini Ring +1",
+		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Damage taken-5%',}},
 	}
 
-	sets.Midcast["Aquaveil"] = set_combine(sets.Midcast.Enhancing, {
-		hands="Regal Cuffs",
-		head="Amalric Coif +1"
-	})
-
 	sets.Midcast.Refresh = {}
+
+	-- Job Abilities
+	sets.JA = {}
+	sets.JA["Benediction"] = {
+		body={ name="Piety Bliaut +4", augments={'Enhances "Benediction" effect',}},
+	}
+	sets.JA["Divine Seal"] = {}
+	sets.JA["Convert"] = {}
+	sets.JA["Devotion"] = {
+		head={ name="Piety Cap +4", augments={'Enhances "Devotion" effect',}},
+	}
+	sets.JA["Afflatus Solace"] = {}
+	sets.JA["Afflatus Misery"] = {}
+	sets.JA["Sacrosanctity"] = {}
+	sets.JA["Asylum"] = {}
 
 	-- ===================================================================================================================
 	--		sets.aftercast
@@ -395,19 +456,16 @@ function get_sets()
 		waist="Fotia Belt",
 		left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		right_ear="Ishvara Earring",
-		left_ring="Cornelia's Ring",
+		left_ring="Ilabrat Ring",
 		right_ring="Epaminondas's Ring",
 		back={ name="Alaunus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Damage taken-5%',}},
 	}
 
-
 	--This set is used when OffenseMode is ACC and a WS is used (Augments the WS base set)
 	sets.WS.ACC = {}
+
 	-- Note that the Mote library will unlock these gear spots when used.
 	sets.TreasureHunter = {}
-
-	sets.Charm = set_combine(set.Idle, {
-	})
 
 end
 
@@ -426,19 +484,19 @@ function pretarget_custom(spell,action)
 end
 -- Augment basic equipment sets
 function precast_custom(spell)
-	equipSet = {}
+	local equipSet = {}
 
 	return equipSet
 end
 -- Augment basic equipment sets
 function midcast_custom(spell)
-	equipSet = {}
+	local equipSet = {}
 
 	return equipSet
 end
 -- Augment basic equipment sets
 function aftercast_custom(spell)
-	equipSet = {}
+	local equipSet = {}
 	if not buffactive['Afflatus Solace'] and not buffactive['Afflatus Misery'] then
 		add_to_chat(8,'You are not in a stance')
 	end
@@ -446,19 +504,19 @@ function aftercast_custom(spell)
 end
 --Function is called when the player gains or loses a buff
 function buff_change_custom(name,gain)
-	equipSet = {}
+	local equipSet = {}
 
 	return equipSet
 end
 --This function is called when a update request the correct equipment set
 function choose_set_custom()
-	equipSet = {}
+	local equipSet = {}
 
 	return equipSet
 end
 --Function is called when the player changes states
 function status_change_custom(new,old)
-	equipSet = {}
+	local equipSet = {}
 
 	return equipSet
 end
@@ -473,30 +531,30 @@ end
 
 --Function used to automate Job Ability use - Checked first
 function check_buff_JA()
-	buff = 'None'
+	local buff = 'None'
 	return buff
 end
 
 --Function used to automate Spell use
 function check_buff_SP()
-	buff = 'None'
+	local buff = 'None'
 	return buff
 end
 
 function pet_change_custom(pet,gain)
-	equipSet = {}
+	local equipSet = {}
 	
 	return equipSet
 end
 
 function pet_aftercast_custom(spell)
-	equipSet = {}
+	local equipSet = {}
 
 	return equipSet
 end
 
 function pet_midcast_custom(spell)
-	equipSet = {}
+	local equipSet = {}
 
 	return equipSet
 end

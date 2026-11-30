@@ -417,7 +417,7 @@ function get_sets()
 		main="Bolelabunga",
 		sub="Ammurapi Shield",
 		ammo="Hydrocera",
-		head=Telchine.Head,
+		head="Inyanga Tiara +2",
 		body=Telchine.Body,
 		hands=Telchine.Hands,
 		legs=Telchine.Legs,
@@ -442,6 +442,8 @@ function get_sets()
 	}
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = {
+		waist="Siegel Sash",
+		neck="Nodens Gorget",
 		--[[ left_ear="Earthcry Earring",
 		waist="Siegel Sash",
 		neck="Nodens Gorget", ]]

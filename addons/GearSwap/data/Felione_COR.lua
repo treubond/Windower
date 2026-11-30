@@ -337,7 +337,7 @@ function get_sets()
 		neck="Iskur Gorget",
 		waist="Eschan Stone",
 		left_ear="Telos Earring",
-		right_ear="Crep. Earring",
+		right_ear="Alabaster Earring",
 		left_ring="Ilabrat Ring",
 		right_ring="Crepuscular Ring",
 		back="Null Shawl",
@@ -514,6 +514,7 @@ function get_sets()
 		--[[ ammo="Yamarang", -- 5
 		hands="Slither Gloves +1", -- 5 ]]
 		legs="Dashing Subligar", -- 10
+		feet="Rawhide Boots", -- 8
 	}) -- 20% Potency
 
 	--Base Set used for all rolls
@@ -522,6 +523,7 @@ function get_sets()
 		range="Compensator", -- 20 sec Duration
 		head=REL.Head,
 		hands=EMP.Hands,
+		neck="Regal Necklace", -- 20 sec Duration
 		right_ring="Luzaf's Ring", -- 16 yalm range
 		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dual Wield"+10','Phys. dmg. taken-10%',}},
 		--[[ main={ name="Rostam", augments={'Path: C'}, bag="Wardrobe 2", priority=1}, -- +8 Effect and 60 sec Duration

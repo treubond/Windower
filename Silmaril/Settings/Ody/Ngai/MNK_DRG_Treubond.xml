@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
-      <string>Combat</string>
       <string>Fighting</string>
+      <string>Combat</string>
+      <string>Trigger #1</string>
+      <string>Trigger #2</string>
       <string>Weaponskills</string>
       <string>Job Abilities</string>
+      <string>Food Use</string>
     </Priority_Rank>
   </Priority>
   <Fighting>
@@ -14,7 +17,7 @@
       <Combat>
         <Name />
         <Enabled>true</Enabled>
-        <Auto_Distance>true</Auto_Distance>
+        <Auto_Distance>false</Auto_Distance>
         <Engage>true</Engage>
         <Disengage>false</Disengage>
         <Run>true</Run>
@@ -23,7 +26,7 @@
         <Face_Away>false</Face_Away>
         <Lockon>false</Lockon>
         <Lockoff>false</Lockoff>
-        <Max_Distance>3</Max_Distance>
+        <Max_Distance>4.5</Max_Distance>
         <Min_Distance>0</Min_Distance>
         <Position>
           <Enabled>false</Enabled>
@@ -239,7 +242,7 @@
       <Enable_Enemy_HP>false</Enable_Enemy_HP>
       <MP_Limit>false</MP_Limit>
       <WeaponType>Hand-to-Hand</WeaponType>
-      <WeaponSkill>Victory Smite</WeaponSkill>
+      <WeaponSkill>Tornado Kick</WeaponSkill>
       <Enable_Target>false</Enable_Target>
       <Engaged_Check>false</Engaged_Check>
       <Disable_Face>false</Disable_Face>
@@ -2001,9 +2004,11 @@
     <Enable_Medicine>false</Enable_Medicine>
     <Enable_Tools>false</Enable_Tools>
     <Enable_Ammo>false</Enable_Ammo>
-    <Enable_Food>false</Enable_Food>
+    <Enable_Food>true</Enable_Food>
     <Enable_Potions>false</Enable_Potions>
-    <Food_List />
+    <Food_List>
+      <string>Miso Ramen</string>
+    </Food_List>
     <MP_Potion_List />
     <HP_Potion_List />
     <MP_Potion_Threshold>0</MP_Potion_Threshold>
@@ -2249,21 +2254,22 @@
     <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
-    <On_Load>gs c OffenseMode SB;</On_Load>
+    <On_Load>gs c WeaponMode God-Hoxne;
+gs c OffenseMode SB;</On_Load>
     <On_Unload />
-    <On_Start />
+    <On_Start>input /item "Hoxne Ampulla" &lt;me&gt;;</On_Start>
     <On_Stop />
     <Command />
   </Scripts>
   <Triggers>
     <Trigger_I>
-      <Enabled>false</Enabled>
-      <Actor_Type />
-      <Actor />
+      <Enabled>true</Enabled>
+      <Actor_Type>Enemy</Actor_Type>
+      <Actor>Ngai</Actor>
       <Actor_All>false</Actor_All>
-      <Category />
-      <Type />
-      <Action />
+      <Category>Abilities</Category>
+      <Type>Enemy TP</Type>
+      <Action>Carcharian Verve</Action>
       <Buff_State />
       <Buff_Time>30</Buff_Time>
       <HP_Enabled>false</HP_Enabled>
@@ -2281,13 +2287,13 @@
       <Chat_Message />
       <Response_Command />
       <Command_Pause>2</Command_Pause>
-      <Response_Category />
-      <Response_Type />
-      <Response_Action />
-      <Response_Target_Type />
+      <Response_Category>Weaponskill</Response_Category>
+      <Response_Type>Hand-to-Hand</Response_Type>
+      <Response_Action>Dragon Kick</Response_Action>
+      <Response_Target_Type>Actor</Response_Target_Type>
       <Response_Target />
       <Delay>0</Delay>
-      <Time_Out>5</Time_Out>
+      <Time_Out>10</Time_Out>
       <Reset_Enable>true</Reset_Enable>
       <Reset>10</Reset>
       <Enable_Lock_On>false</Enable_Lock_On>
@@ -2351,34 +2357,34 @@
       <Warning_Name_End />
     </Trigger_I>
     <Trigger_II>
-      <Enabled>false</Enabled>
-      <Actor_Type />
-      <Actor />
+      <Enabled>true</Enabled>
+      <Actor_Type>Enemy</Actor_Type>
+      <Actor>Ngai</Actor>
       <Actor_All>false</Actor_All>
-      <Category />
+      <Category>State</Category>
       <Type />
       <Action />
       <Buff_State />
       <Buff_Time>30</Buff_Time>
-      <HP_Enabled>false</HP_Enabled>
+      <HP_Enabled>true</HP_Enabled>
       <HP_Low>0</HP_Low>
-      <HP_High>100</HP_High>
+      <HP_High>75</HP_High>
       <MP_Enabled>false</MP_Enabled>
       <MP_Low>0</MP_Low>
       <MP_High>100</MP_High>
       <TP_Enabled>false</TP_Enabled>
       <TP_Low>0</TP_Low>
       <TP_High>100</TP_High>
-      <State />
+      <State>Any</State>
       <Chat_Type />
       <Chat_Mode />
       <Chat_Message />
       <Response_Command />
       <Command_Pause>2</Command_Pause>
-      <Response_Category />
-      <Response_Type />
-      <Response_Action />
-      <Response_Target_Type />
+      <Response_Category>Abilities</Response_Category>
+      <Response_Type>Job Ability</Response_Type>
+      <Response_Action>Inner Strength</Response_Action>
+      <Response_Target_Type>Self</Response_Target_Type>
       <Response_Target />
       <Delay>0</Delay>
       <Time_Out>5</Time_Out>
@@ -2435,9 +2441,9 @@
         </Position>
       </Combat>
       <Start_Type>Default</Start_Type>
-      <Warning_Enable_Start>false</Warning_Enable_Start>
-      <Warning_Message_Start />
-      <Warning_Type_Start />
+      <Warning_Enable_Start>true</Warning_Enable_Start>
+      <Warning_Message_Start>Inner Strength</Warning_Message_Start>
+      <Warning_Type_Start>Party</Warning_Type_Start>
       <Warning_Name_Start />
       <Warning_Enable_End>false</Warning_Enable_End>
       <Warning_Message_End />

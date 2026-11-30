@@ -436,11 +436,11 @@ function get_sets()
     -- Generic Casting Set that all others take off of. Here you should add all your fast cast 
     -- Grimoire: 10(cap:25) / rdm: 15
     sets.precast.casting = {
-        head="Jhakri Coronal +2",
-        body="Jhakri Robe +2",
-        hands="Jhakri Cuffs +2",
-        legs="Jhakri Slops +2",
-        feet="Mallquis Clogs",
+        head="Merlinic Hood",
+        body="Merlinic Jubbah",
+        hands="Agwu's Gages",
+        legs="Gyve Trousers",
+        feet="Chironic Slippers",
         left_ear="Magnetic Earring",
         right_ear="Loquac. Earring",
         left_ring="Kishar Ring",
@@ -480,6 +480,7 @@ function get_sets()
     -- Stoneskin casting time -, works off of enhancing -
     sets.precast.stoneskin = set_combine(sets.precast.enhancing,{
         head="Umuthi Hat",
+        neck="Nodens Gorget",
     })
       
     -- Curing Precast, Cure Spell Casting time -
@@ -676,7 +677,7 @@ function get_sets()
 
     sets.midcast.IntEnfeebling = {
         main={ name="Akademos", augments={'INT+15','"Mag.Atk.Bns."+15','Mag. Acc.+15',}},
-        sub="Enki Grip",
+        sub="Enki Strap",
         ammo="Ghastly Tathlum +1",
         head=EMPY.Head,
         body="Jhakri Robe +2",

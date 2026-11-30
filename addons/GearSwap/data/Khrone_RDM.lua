@@ -122,7 +122,7 @@ function user_setup()
     state.CastingMode:options('Normal', 'Seidr', 'Resistant')
     state.IdleMode:options('Normal', 'DT')
 
-    --Telchine_ENH_head = { name="Telchine Cap", augments={'Enh. Mag. eff. dur. +9',}}
+    Telchine_ENH_head = { name="Telchine Cap", augments={'Spell interruption rate down -8%','Enh. Mag. eff. dur. +10',}}
     --Telchine_ENH_body = { name="Telchine Chas.", augments={'Enh. Mag. eff. dur. +10',}}
     Telchine_ENH_hands = { name="Telchine Gloves", augments={'"Cure" potency +7%','Enh. Mag. eff. dur. +8',}}
     Telchine_ENH_legs = { name="Telchine Braconi", augments={'Enh. Mag. eff. dur. +8',}}

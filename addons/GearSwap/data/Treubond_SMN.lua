@@ -120,7 +120,7 @@ function get_sets()
 
 	sets.precast = {
 		main={ name="Espiritus", augments={'Enmity-6','Pet: "Mag.Atk.Bns."+30','Pet: Damage taken -4%',}},
-		sub="Elan Grip",
+		sub="Elan Strap",
 		head="Beckoner's Horn +2",
 		body="Con. Doublet +2",
 		hands="Baayami Cuffs",
@@ -138,7 +138,7 @@ function get_sets()
 	-- Fast Cast
 	sets.precast.FC = {
 		main={ name="Espiritus", augments={'Enmity-6','Pet: "Mag.Atk.Bns."+30','Pet: Damage taken -4%',}},
-		sub="Elan Grip",
+		sub="Elan Strap",
 		head="Beckoner's Horn +2",
 		body="Con. Doublet +2",
 		hands="Baayami Cuffs",
@@ -181,7 +181,7 @@ function get_sets()
 	-- Avatar's Favor skill tiers are 512 / 575 / 670.
     sets.midcast.BP = {
 		main={ name="Espiritus", augments={'Enmity-6','Pet: "Mag.Atk.Bns."+30','Pet: Damage taken -4%',}},
-		sub="Elan Grip",
+		sub="Elan Strap",
 		head="Beckoner's Horn +2",
 		body="Beck. Doublet +2",
 		hands="Baayami Cuffs",

@@ -85,6 +85,7 @@
     send_command('bind !u input /ma "Stoneskin" <me>')
     send_command('bind !i input /ma "Aquaveil" <me>')
     send_command('bind !o input /ma "Cure IV" <stpc>')
+    send_command('bind !d input //send @all //treasury done')
 
     -- Default Status Cure HotKeys (Alt)
     send_command('bind !numpad7 input /ma "Paralyna" <t>')

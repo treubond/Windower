@@ -194,11 +194,11 @@ function get_sets()
 	-- Set to use when casting spells (sent with Mid-Cast packet - only concern is HP/MP and Fastcast)
 	sets.Precast = {}
 
-	sets.Precast.FastCast = { -- 71
+	sets.Precast.FastCast = { -- 74
 		main="Musa", -- 10
 		sub="Enki Strap",
 		ammo="Hydrocera",
-		head="Welkin Crown", -- 7
+		head="Nahtirah Hat", -- 10
 		body="Agwu's Robe", -- 8
 		hands="Agwu's Gages", -- 6
 		legs="Agwu's Slops", -- 7
@@ -279,7 +279,7 @@ function get_sets()
 		hands=Telchine.Hands, --10
 		legs="Gyve Trousers", -- 10
 		feet="Agwu's Pigaches",
-		neck="Sanctity Necklace",
+		neck="Nodens Gorget", -- 5
 		waist="Refoccilation Stone",
 		left_ear="Mendi. Earring", --5
 		right_ear="Arbatel Earring +2",
@@ -371,6 +371,8 @@ function get_sets()
 		head=EMPY.Head,
 		hands=EMPY.Hands,
 		legs=EMPY.Legs,
+		left_ear="Regal Earring",
+		right_ear="Alabaster Earring",
 		back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
 		--[[ ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
 		head="Acad. Mortar. +3",
@@ -488,6 +490,7 @@ function get_sets()
 	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, {
 		head=EMPY.Head,
 		legs=EMPY.Legs,
+		neck="Nodens Gorget",
 		left_ring="Murky Ring",
 		--[[ ammo="Hasty Pinion +1",
 		head="Arbatel Bonnet +3",

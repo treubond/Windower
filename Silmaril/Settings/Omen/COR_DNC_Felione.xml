@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
@@ -1238,23 +1238,23 @@
         <Coward>false</Coward>
         <Phantom_Roll_TP_Enable>false</Phantom_Roll_TP_Enable>
         <Roll_1>
-          <Name>Fighter's Roll</Name>
-          <ID>98</ID>
-          <Buff>310</Buff>
-          <Description>Double Attack Rate</Description>
-          <Lucky>5</Lucky>
-          <Unlucky>9</Unlucky>
-          <Job>Warrior</Job>
+          <Name>Chaos Roll</Name>
+          <ID>105</ID>
+          <Buff>317</Buff>
+          <Description>Attack</Description>
+          <Lucky>4</Lucky>
+          <Unlucky>8</Unlucky>
+          <Job>Dark Knight</Job>
           <Crooked_Card>false</Crooked_Card>
         </Roll_1>
         <Roll_2>
-          <Name>Tactician's Roll</Name>
-          <ID>122</ID>
-          <Buff>334</Buff>
-          <Description>Regain</Description>
-          <Lucky>5</Lucky>
-          <Unlucky>8</Unlucky>
-          <Job />
+          <Name>Samurai Roll</Name>
+          <ID>109</ID>
+          <Buff>321</Buff>
+          <Description>Store TP</Description>
+          <Lucky>2</Lucky>
+          <Unlucky>6</Unlucky>
+          <Job>Samurai</Job>
           <Crooked_Card>false</Crooked_Card>
         </Roll_2>
         <Player_1>Treubond</Player_1>

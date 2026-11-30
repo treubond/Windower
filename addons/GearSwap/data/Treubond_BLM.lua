@@ -56,9 +56,9 @@ function get_sets()
 	sets.Idle = {
 		ammo="Staunch Tathlum +1",
 		head="Null Masque",
-		body="Jhakri Robe +2",
+		body="Wicce Coat +3",
 		hands="Wicce Gloves +2",
-		legs="Wicce Chausses +2",
+		legs="Wicce Chausses +3",
 		feet="Wicce Sabots +2",
 		neck={ name="Loricate Torque +1", augments={'Path: A',}},
 		waist="Acuity Belt +1",
@@ -116,9 +116,9 @@ function get_sets()
 
 	sets.OffenseMode = {
 		head="Wicce Petasos +2",
-		body="Wicce Coat +2",
+		body="Wicce Coat +3",
 		hands="Wicce Gloves +2",
-		legs="Wicce Chausses +2",
+		legs="Wicce Chausses +3",
 		feet="Wicce Sabots +2",
 		left_ring="Chirich Ring +1",
 		right_ring="Lehko's Ring",
@@ -173,7 +173,7 @@ function get_sets()
 	    ammo="Sapience Orb",
 		neck="Baetyl Pendant",
 		--neck="Voltsurge Torque",
-		body="Twilight Cloak",
+		body="Crepuscular Cloak",
 	})
 
 	-- Job Abilities
@@ -238,9 +238,9 @@ function get_sets()
 		sub="Ammurapi Shield",
 		ammo="Ghastly Tathlum +1",
 		head="Wicce Petasos +2",
-		body="Wicce Coat +2",
+		body="Wicce Coat +3",
 		hands="Wicce Gloves +2",
-		legs="Wicce Chausses +2",
+		legs="Wicce Chausses +3",
 		feet="Wicce Sabots +2",
 		neck="Sanctity Necklace",
 		waist="Acuity Belt +1",
@@ -286,11 +286,11 @@ function get_sets()
 	sets.Midcast.Nuke = {
 		ammo="Ghastly Tathlum +1",
 		head="Wicce Petasos +2",
-		body="Wicce Coat +2",
+		body="Wicce Coat +3",
 		hands="Wicce Gloves +2",
-		legs="Wicce Chausses +2",
+		legs="Wicce Chausses +3",
 		feet={ name="Agwu's Pigaches", augments={'Path: A',}},
-		neck="Saevus Pendant +1",
+		neck={ name="Src. Stole +2", augments={'Path: A',}},
 		waist="Acuity Belt +1",
 		left_ear="Malignance Earring",
 		right_ear="Wicce Earring +1",
@@ -312,12 +312,13 @@ function get_sets()
 		back={ name="Taranus's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Phys. dmg. taken-10%',}}, ]]
 	}
 
-	sets.Midcast.Burst = set_combine(sets.Midcast.Nuke, {
+	sets.Midcast.Burst = set_combine(sets.Midcast.Nuke, { -- 41/20
 		head="Ea Hat +1", --7/7
-		body="Ea Houppelande", --8/8
+		body="Wicce Coat +3", --0/5
 		hands={ name="Agwu's Gages", augments={'Path: A',}}, --8/3
+		legs="Wicce Chausses +3", -- 15
 		feet={ name="Agwu's Pigaches", augments={'Path: A',}}, --6
-		neck="Saevus Pendant +1",
+		neck={ name="Src. Stole +2", augments={'Path: A',}}, -- currently 5
 		left_ring="Mujin Band", --0/5
 	})
 
@@ -327,7 +328,7 @@ function get_sets()
 
 	sets.Midcast['Impact'] = set_combine(sets.Midcast.Nuke, {
 		hands="Wicce Gloves +2",
-		legs="Wicce Chausses +2",
+		legs="Wicce Chausses +3",
 		feet="Wicce Sabots +2",
 		left_ring={name="Stikini Ring +1", bag="wardrobe4"},
 		right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
@@ -353,6 +354,7 @@ function get_sets()
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, {
 		waist="Siegel Sash",
+		neck="Nodens Gorget",
 		right_ring="Stikini Ring +1",
 		--[[ right_ring="Stikini Ring +1",
 		waist="Siegel Sash",
@@ -378,9 +380,9 @@ function get_sets()
 	sets.WS["Myrkr"] = {
 		ammo="Ghastly Tathlum +1",
 		head="Pixie Hairpin +1",
-		body="Wicce Coat +2",
+		body="Wicce Coat +3",
 		hands="Nyame Gauntlets",
-		legs="Wicce Chausses +2",
+		legs="Wicce Chausses +3",
 		feet={ name="Nyame Sollerets", augments={'Path: B',}},
 		neck="Sanctity Necklace",
 		waist="Acuity Belt +1",

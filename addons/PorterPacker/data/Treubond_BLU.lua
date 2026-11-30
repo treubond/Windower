@@ -9,4 +9,5 @@ return {
     "Jhakri Robe +2",
     "Assim. Jubbah +1",
     "Aya. Cosciales +2",
+    "Luhlaza Charuqs",
 }

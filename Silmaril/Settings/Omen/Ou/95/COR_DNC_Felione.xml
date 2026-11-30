@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Trigger #1</string>
@@ -2327,9 +2327,9 @@
       <Actor_Type>Enemy</Actor_Type>
       <Actor>Ou</Actor>
       <Actor_All>false</Actor_All>
-      <Category>State</Category>
-      <Type />
-      <Action />
+      <Category>Abilities</Category>
+      <Type>Enemy TP</Type>
+      <Action>Ebullient Nullification</Action>
       <Buff_State />
       <Buff_Time>30</Buff_Time>
       <HP_Enabled>true</HP_Enabled>
@@ -2346,7 +2346,7 @@
       <Chat_Mode />
       <Chat_Message />
       <Response_Command>sm load Omen Ou 70;</Response_Command>
-      <Command_Pause>2</Command_Pause>
+      <Command_Pause>4</Command_Pause>
       <Response_Category>Script</Response_Category>
       <Response_Type />
       <Response_Action />

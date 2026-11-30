@@ -57,7 +57,7 @@ function get_sets()
 	--EMPY.Body = ""
 	--EMPY.Hands = ""
 	EMPY.Legs = "Ebers Pant. +2"
-	--EMPY.Feet = ""
+	EMPY.Feet = "Ebers Duckbills +2"
 
 	Telchine.Head = { name="Telchine Cap", augments={'Spell interruption rate down -3%','Enh. Mag. eff. dur. +9',}}
     Telchine.Body = { name="Telchine Chas.", augments={'"Cure" potency +8%','Enh. Mag. eff. dur. +9',}}
@@ -105,7 +105,7 @@ function get_sets()
 		body=AF.Body,
 		hands="Bunzi's Gloves", -- 8/8
 		legs=EMPY.Legs, -- 12/12
-		feet={ name="Nyame Sollerets", augments={'Path: B',}}, -- 7/7
+		feet=EMPY.Feet, -- 10/10
 		neck="Sanctity Necklace",
 		waist="Null Belt",
 		left_ear="Malignance Earring",
@@ -345,6 +345,7 @@ function get_sets()
 	sets.Midcast.Enhancing.Elemental = set_combine(sets.Midcast.Enhancing, {
 		head=EMPY.Head,
 		legs=EMPY.Legs,
+		feet=EMPY.Feet,
 		right_ring={name="Stikini Ring +1", bag="wardrobe2"},
 	    --[[ main="Beneficus",
 		head="Ebers Cap +3",
@@ -360,6 +361,7 @@ function get_sets()
 	sets.Midcast.Enhancing.Status = set_combine(sets.Midcast.Enhancing, {
 		head=EMPY.Head,
 		legs=EMPY.Legs,
+		feet=EMPY.Feet,
 		right_ring={name="Stikini Ring +1", bag="wardrobe2"},
 	    --[[ main="Beneficus",
 		head="Ebers Cap +3",
@@ -419,6 +421,7 @@ function get_sets()
 		legs=AF.Legs,
 		feet="Vanya Clogs",
 		right_ear="Ebers Earring +1",
+		left_ring="Menelaus's Ring",
 		--[[ main="Yagrush",
 		sub="Ammurapi Shield",
 		ammo="Hasty Pinion +1",
@@ -477,6 +480,7 @@ function get_sets()
 	})
 
 	sets.Midcast["Auspice"] = set_combine(sets.Midcast, {
+		feet=EMPY.Feet,
 		--feet="Ebers Duckbills +3",
 	})
 
@@ -503,6 +507,7 @@ function get_sets()
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, {
 		neck="Nodens Gorget",
+		waist="Siegel Sash",
 		--[[ left_ear="Earthcry Earring",
 		waist="Siegel Sash", ]]
 	})

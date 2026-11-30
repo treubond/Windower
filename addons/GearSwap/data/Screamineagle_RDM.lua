@@ -374,15 +374,15 @@ function get_sets()
 	sets.Midcast.SIRD = {}
 
 	-- Cure Set
-	sets.Midcast.Cure = { -- 64
-		ammo="Staunch Tathlum +1", -- 3/3
+	sets.Midcast.Cure = { -- I: 84  II: 4
+		ammo="Staunch Tathlum +1",
 		sub="Sors Shield", -- 3
 		--ammo="Fortune Egg",
-		head=RELIC.Head,
+		head={ name="Kaykaus Mitra +1", augments={'MP+80','"Cure" spellcasting time -7%','Enmity-6',}}, -- 11
 		body={ name="Chironic Doublet", augments={'"Cure" potency +10%','Enmity-3','Accuracy+17 Attack+17','Mag. Acc.+5 "Mag.Atk.Bns."+5',}}, -- 13 + 10 = 23
-		hands=Telchine.Hands, -- 7
+		hands=Telchine.Hands, -- 17
 		legs=AF.Legs, -- 12
-		feet="Vanya Clogs", -- 5
+		feet={ name="Kaykaus Boots +1", augments={'MP+80','"Cure" spellcasting time -7%','Enmity-6',}}, -- 11
 		neck={ name="Loricate Torque +1", augments={'Path: A',}},
 		waist="Rumination Sash",
 		left_ear="Alabaster Earring",
@@ -541,6 +541,7 @@ function get_sets()
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, {
 		neck="Nodens Gorget",
+		waist="Siegel Sash",
 		--[[ waist="Siegel Sash",
 		left_ear="Earthcry Earring", ]]
 	})

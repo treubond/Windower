@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
+      <string>Trigger #2</string>
       <string>Combat</string>
       <string>Skillchain (Leader)</string>
       <string>Enhancing (Normal Priority)</string>
       <string>Enhancing (Low Priority)</string>
       <string>Job Abilities</string>
       <string>Trigger #1</string>
+      <string>Follow</string>
     </Priority_Rank>
   </Priority>
   <Fighting>
@@ -262,13 +264,13 @@
     </Weaponskills>
     <Movement>
       <Follow>
-        <Enabled>false</Enabled>
+        <Enabled>true</Enabled>
         <Face_Toward>false</Face_Toward>
         <Face_Away>false</Face_Away>
         <Face_Same_Direction>false</Face_Same_Direction>
         <Face_Opposite_Direction>false</Face_Opposite_Direction>
-        <Name />
-        <Max_Distance>3</Max_Distance>
+        <Name>Valarmorghulis</Name>
+        <Max_Distance>4</Max_Distance>
         <Min_Distance>0</Min_Distance>
       </Follow>
       <Fast_Follow>
@@ -2302,7 +2304,8 @@
     <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
-    <On_Load />
+    <On_Load>gs c WeaponMode Epeolatry;
+gs c OffenseMode DT;</On_Load>
     <On_Unload />
     <On_Start />
     <On_Stop />
@@ -2404,13 +2407,13 @@
       <Warning_Name_End />
     </Trigger_I>
     <Trigger_II>
-      <Enabled>false</Enabled>
-      <Actor_Type />
-      <Actor />
+      <Enabled>true</Enabled>
+      <Actor_Type>Enemy</Actor_Type>
+      <Actor>Ongo</Actor>
       <Actor_All>false</Actor_All>
-      <Category />
-      <Type />
-      <Action />
+      <Category>Abilities</Category>
+      <Type>Enemy TP</Type>
+      <Action>Elemental Sforzo</Action>
       <Buff_State />
       <Buff_Time>30</Buff_Time>
       <HP_Enabled>false</HP_Enabled>
@@ -2428,15 +2431,15 @@
       <Chat_Message />
       <Response_Command />
       <Command_Pause>2</Command_Pause>
-      <Response_Category />
+      <Response_Category>Silmaril</Response_Category>
       <Response_Type />
       <Response_Action />
       <Response_Target_Type />
       <Response_Target />
       <Delay>0</Delay>
-      <Time_Out>5</Time_Out>
+      <Time_Out>10</Time_Out>
       <Reset_Enable>true</Reset_Enable>
-      <Reset>10</Reset>
+      <Reset>30</Reset>
       <Enable_Lock_On>false</Enable_Lock_On>
       <Enable_Engaged>false</Enable_Engaged>
       <Enable_HP>false</Enable_HP>
@@ -2455,15 +2458,15 @@
         <Name />
         <Enabled>true</Enabled>
         <Auto_Distance>false</Auto_Distance>
-        <Engage>false</Engage>
+        <Engage>true</Engage>
         <Disengage>false</Disengage>
-        <Run>false</Run>
+        <Run>true</Run>
         <Allow_Interruptions>false</Allow_Interruptions>
         <Face_Toward>false</Face_Toward>
-        <Face_Away>false</Face_Away>
+        <Face_Away>true</Face_Away>
         <Lockon>false</Lockon>
         <Lockoff>false</Lockoff>
-        <Max_Distance>5</Max_Distance>
+        <Max_Distance>4.75</Max_Distance>
         <Min_Distance>0</Min_Distance>
         <Position>
           <Enabled>false</Enabled>
@@ -2488,13 +2491,13 @@
         </Position>
       </Combat>
       <Start_Type>Default</Start_Type>
-      <Warning_Enable_Start>false</Warning_Enable_Start>
-      <Warning_Message_Start />
-      <Warning_Type_Start />
+      <Warning_Enable_Start>true</Warning_Enable_Start>
+      <Warning_Message_Start>Elemental Sforzo</Warning_Message_Start>
+      <Warning_Type_Start>Party</Warning_Type_Start>
       <Warning_Name_Start />
-      <Warning_Enable_End>false</Warning_Enable_End>
-      <Warning_Message_End />
-      <Warning_Type_End />
+      <Warning_Enable_End>true</Warning_Enable_End>
+      <Warning_Message_End>Elemental Sforzo OFF</Warning_Message_End>
+      <Warning_Type_End>Party</Warning_Type_End>
       <Warning_Name_End />
     </Trigger_II>
     <Trigger_III>

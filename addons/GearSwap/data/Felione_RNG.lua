@@ -340,6 +340,7 @@ function get_sets()
 		body=EMP.Body,
 		hands={ name="Carmine Fin. Ga. +1", augments={'Rng.Atk.+20','"Mag.Atk.Bns."+12','"Store TP"+6',}}, -- 8 / 11
 		feet=REL.Feet,
+		neck={ name="Scout's Gorget +2", augments={'Path: A',}}, -- 4
 		right_ring="Crepuscular Ring", -- 3
 	    --[[ head={ name="Taeon Chapeau", augments={'"Snapshot"+5','"Snapshot"+5',}}, -- 10
 		body="Amini Caban +3", -- 11% Velocity Shot
@@ -527,7 +528,7 @@ function get_sets()
 		hands="Nyame Gauntlets",
 		legs="Nyame Flanchard",
 		feet="Nyame Sollerets",
-		neck="Rep. Plat. Medal",
+		neck={ name="Scout's Gorget +2", augments={'Path: A',}},
 		waist="Fotia Belt",
 		left_ear="Ishvara Earring",
 		left_ring="Sroda Ring",
@@ -563,6 +564,7 @@ function get_sets()
 	-- Weapon Skill Damage (Melee)
 	sets.WS.WSD = set_combine(sets.WS, {
 		ammo=Ammo.PHY_WS,
+		neck={ name="Scout's Gorget +2", augments={'Path: A',}},
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		left_ear="Ishvara Earring",
 		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
@@ -744,6 +746,7 @@ function get_sets()
 	-- Crossbow Weaponskills
 	sets.WS["Trueflight"] = set_combine(sets.WS.MAB, {
 		waist="Eschan Stone",
+		neck={ name="Scout's Gorget +2", augments={'Path: A',}},
 		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		left_ring="Dingir Ring",
 		--[[ neck={ name="Scout's Gorget +2", augments={'Path: A',}},

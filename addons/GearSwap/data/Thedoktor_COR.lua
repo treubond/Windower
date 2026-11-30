@@ -22,7 +22,7 @@ Random_Lockstyle = false
 Lockstyle_List = {1,2,6,12}
 
 -- Add CRIT the base modes to allow AM3 Critical Builds
-state.OffenseMode:options('TP','ACC','DT','PDL','CRIT','MEVA')
+state.OffenseMode:options('TP','ACC','DT','SB','PDL','CRIT','MEVA')
 state.OffenseMode:set('TP')
 
 --Modes for specific to Corsair
@@ -151,7 +151,7 @@ function get_sets()
 		legs=EMP.Legs, -- 11
 		feet={ name="Nyame Sollerets", augments={'Path: B',}}, -- 7
 		neck="Sanctity Necklace",
-		waist="Sailfi Belt +1",
+		waist="Carrier's Sash",
 		left_ear="Eabani Earring",
 		right_ear="Alabaster Earring", -- 5
 		left_ring="Warden's Ring",
@@ -174,6 +174,7 @@ function get_sets()
 	sets.Idle.TP = sets.Idle
 	sets.Idle.ACC = sets.Idle
 	sets.Idle.DT = sets.Idle
+	sets.Idle.SB = sets.Idle.DT
 	sets.Idle.PDL = sets.Idle
 	sets.Idle.CRIT = sets.Idle
 	sets.Idle.MEVA = sets.Idle
@@ -229,6 +230,13 @@ function get_sets()
 	    legs=EMP.Legs,
 		right_ear="Alabaster Earring",
 		--right_ear={ name="Odnowa Earring +1", augments={'Path: A',}, priority=2},
+	})
+	
+	--This set is used when OffenseMode is CRIT and Enaged
+	sets.OffenseMode.SB = set_combine(sets.OffenseMode.DT, {
+		neck="Bathy Choker +1",
+		left_ring={ name="Chirich Ring +1", bag="wardrobe1", priority=2},
+		right_ring={ name="Chirich Ring +1", bag="wardrobe2", priority=2},
 	})
 
 	--This set is used when OffenseMode is PDL and Enaged
@@ -286,7 +294,7 @@ function get_sets()
 		waist="Null Belt",
 		left_ear="Eabani Earring",
 		right_ear="Alabaster Earring",
-		left_ring="Meghanada Ring",
+		left_ring="Dingir Ring",
 		right_ring="Crepuscular Ring", -- 3/0
 		back="Null Shawl",
 		--[[ ammo=Ammo.Bullet.RA,
@@ -350,8 +358,8 @@ function get_sets()
 		neck="Iskur Gorget",
 		waist="Null Belt",
 		left_ear="Alabaster Earring",
-		right_ear="Crep. Earring",
-		left_ring="Meghanada Ring",
+		right_ear="Telos Earring",
+		left_ring="Ilabrat Ring",
 		right_ring="Crepuscular Ring",
 		back="Null Shawl",
 		--[[ ammo=Ammo.Bullet.RA,
@@ -412,7 +420,7 @@ function get_sets()
 		feet="Malignance Boots",
 		neck={ name="Comm. Charm +2", augments={'Path: A',}},
 		waist="Eschan Stone",
-		left_ear="Hermetic Earring",
+		left_ear="Alabaster Earring",
 		right_ear="Crep. Earring",
 		left_ring="Kishar Ring",
 		right_ring="Crepuscular Ring",
@@ -442,8 +450,8 @@ function get_sets()
 		waist="Orpheus's Sash",
 		left_ear="Friomisi Earring",
 		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
-		--left_ring="Dingir Ring",
-		--right_ring="Ilabrat Ring",
+		left_ring="Dingir Ring",
+		right_ring="Ilabrat Ring",
 		--[[ ammo = Ammo.Bullet.QD,
 		head={ name="Nyame Helm", augments={'Path: B',}},
 		body=REL.Body,  --{ name="Lanun Frac +3", augments={'Enhances "Loaded Deck" effect',}},
@@ -469,7 +477,7 @@ function get_sets()
 		neck="Iskur Gorget",
 		--waist="Yemaya Belt",
 		left_ear="Telos Earring",
-		right_ear="Crep. Earring",
+		right_ear="Alabaster Earring",
 		left_ring="Crepuscular Ring",
 		--right_ring="Ilabrat Ring",
 		--back={ name="Camulus's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','Rng.Acc.+10','"Store TP"+10','Phys. dmg. taken-10%',}},
@@ -523,8 +531,7 @@ function get_sets()
 		hands=EMP.Hands,
 		neck="Regal Necklace", -- 20 sec Duration
 		right_ring="Luzaf's Ring", -- 16 yalm range
-		back={ name="Camulus's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','Rng.Acc.+10','"Store TP"+10','Phys. dmg. taken-10%',}},
-		--left_ring = "Barataria Ring",
+		back={ name="Camulus's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','AGI+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
 		--[[ main={ name="Rostam", augments={'Path: C'}, bag="Wardrobe 2", priority=1}, -- +8 Effect and 60 sec Duration
 		sub={ name="Nusku Shield", priority=2},
 		range="Compensator", -- 20 sec Duration
@@ -603,7 +610,8 @@ function get_sets()
 		waist="Fotia Belt",
 		left_ear="Ishvara Earring",
 		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
-		back={ name="Camulus's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},
+		right_ring="Dingir Ring",
+		back={ name="Camulus's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','AGI+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
 		--[[ head={ name="Lanun Tricorne +3", augments={'Enhances "Winning Streak" effect',}},
 		body={ name="Ikenga's Vest", augments={'Path: A',}},
 		hands="Chasseur's Gants +3",
@@ -651,6 +659,7 @@ function get_sets()
 
 	sets.WS.MAB = set_combine(sets.WS, {
 		ammo=Ammo.Bullet.MAB,
+		head={ name="Herculean Helm", augments={'CHR+3','"Mag.Atk.Bns."+12','Weapon skill damage +9%','Mag. Acc.+20 "Mag.Atk.Bns."+20',}},
 		body=REL.Body,
 		feet=REL.Feet,
 		waist="Eschan Stone",
@@ -710,7 +719,7 @@ function get_sets()
 		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		left_ring="Epaminondas's Ring",
 		right_ring="Cornelia's Ring",
-		back={ name="Camulus's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},
+		back={ name="Camulus's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','AGI+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
 	})
 	sets.WS["Split Shot"] = set_combine(sets.WS, sets.WS.RA, {})
 	sets.WS["Sniper Shot"] = set_combine(sets.WS, sets.WS.RA, {})
@@ -724,13 +733,17 @@ function get_sets()
 	})
 
 	sets.WS["Wildfire"] = set_combine(sets.WS.MAB, {
-
+		waist="Skrymir Cord +1",
+		back={ name="Camulus's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','AGI+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
 	})
 
 	sets.WS["Leaden Salute"] = set_combine(sets.WS.MAB, {
 		head="Pixie Hairpin +1",
+		waist="Skrymir Cord +1",
 		left_ring="Archon Ring",
+		right_ring="Dingir Ring",
 		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
+		back={ name="Camulus's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','AGI+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}},
 		--waist="Svelt. Gouriz +1",   -- Changes based off elemental function
 	})
 

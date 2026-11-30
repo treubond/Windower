@@ -7,13 +7,15 @@
       <string>Follow</string>
       <string>Job Abilities</string>
       <string>Songs</string>
+      <string>Combat</string>
+      <string>Weaponskills</string>
     </Priority_Rank>
   </Priority>
   <Fighting>
     <Combat_Action>
       <Combat>
-        <Name>Treubond</Name>
-        <Enabled>false</Enabled>
+        <Name />
+        <Enabled>true</Enabled>
         <Auto_Distance>true</Auto_Distance>
         <Engage>true</Engage>
         <Disengage>false</Disengage>
@@ -235,7 +237,7 @@
       </Shooting>
     </Combat_Action>
     <Weaponskills>
-      <Enabled>false</Enabled>
+      <Enabled>true</Enabled>
       <Enable_Enemy_HP>false</Enable_Enemy_HP>
       <MP_Limit>false</MP_Limit>
       <WeaponType>Sword</WeaponType>
@@ -486,7 +488,7 @@
       <Target_Lockon>false</Target_Lockon>
       <Pause_Weakened>false</Pause_Weakened>
       <Fighting_Mode>Passive</Fighting_Mode>
-      <Targeting_Mode>Priority</Targeting_Mode>
+      <Targeting_Mode>White List</Targeting_Mode>
       <Player />
       <Movement>Self</Movement>
       <Enemy_Count>2</Enemy_Count>
@@ -498,7 +500,9 @@
         <string>Demisang Deleterious</string>
       </Priority_List>
       <Black_List />
-      <White_List />
+      <White_List>
+        <string>Demisang Deleterious</string>
+      </White_List>
     </Offense>
   </Fighting>
   <Healing>

@@ -219,9 +219,9 @@ function get_sets()
 	sets.Precast = {}
 
 	-- Used for Magic Spells
-	sets.Precast.FastCast = { --65
+	sets.Precast.FastCast = { --70
 		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}}, -- 3
-		head="Welkin Crown", -- 7
+		head="Nahtirah Hat", -- 10
 		body={ name="Agwu's Robe", augments={'Path: A',}}, -- 8
 		hands={ name="Agwu's Gages", augments={'Path: A',}}, -- 6
 		legs="Geomancy Pants", -- 10
@@ -333,6 +333,7 @@ function get_sets()
 		hands=EMPY.Hands,
 		left_ring="Stikini Ring +1",
 		right_ring="Kishar Ring",
+		left_ear="Regal Earring",
 		right_ear="Malignance Earring",
 		back={ name="Nantosuelta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Phys. dmg. taken-10%',}},
 		--[[ main={ name="Idris", augments={'Path: A',}},
@@ -364,7 +365,7 @@ function get_sets()
 		feet=EMPY.Feet,
 		neck="Sanctity Necklace",
 		waist="Refoccilation Stone",
-		left_ear="Hermetic Earring",
+		left_ear="Regal Earring",
 		right_ear="Malignance Earring",
 		left_ring="Metamor. Ring +1",
 		right_ring="Freke Ring",
@@ -400,6 +401,7 @@ function get_sets()
 
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, {
+		neck="Nodens Gorget",
 		waist="Siegel Sash",
 		--[[ left_ring={ name="Stikini Ring +1",  bag="wardrobe1"},
 		right_ring={ name="Stikini Ring +1",  bag="wardrobe3"},

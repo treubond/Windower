@@ -129,14 +129,19 @@ function get_sets()
 
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode.TP, {
 		--neck={ name="Dgn. Collar +2", augments={'Path: A',}},
-		head={ name="Nyame Helm", augments={'Path: B',}},
-		body={ name="Nyame Mail", augments={'Path: B',}},
+		--head={ name="Nyame Helm", augments={'Path: B',}},
+		head="Hjarrandi Helm",
+		--body={ name="Nyame Mail", augments={'Path: B',}},
+		body="Hjarrandi Breast.",
 		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Nyame Flanchard", augments={'Path: B',}},
 		feet={ name="Nyame Sollerets", augments={'Path: B',}},
 	})
 	
 	sets.OffenseMode.PDL = set_combine(sets.OffenseMode.TP, {
-	    head={ name="Gleti's Mask", augments={'Path: A',}},
+	    head="Hjarrandi Helm",
+		--head={ name="Gleti's Mask", augments={'Path: A',}},
+		--body="Hjarrandi Breast.",
 		body={ name="Gleti's Cuirass", augments={'Path: A',}},
 		hands={ name="Gleti's Gauntlets", augments={'Path: A',}},
 		legs={ name="Gleti's Breeches", augments={'Path: A',}},

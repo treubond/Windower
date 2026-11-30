@@ -55,10 +55,12 @@ function get_sets()
         sub="Kraken Club",
 	}
 
-	-- This stops GS from chaning weapons (Abyssea Proc etc)
+	-- This stops GS from changing weapons (Abyssea Proc etc)
 	sets.Weapons['Unlocked'] ={}
 
-	sets.Weapons.Shield = {}
+	sets.Weapons.Shield = {
+		sub="Kraken Club",
+	}
 
 	-- Standard Idle set
 	sets.Idle = {

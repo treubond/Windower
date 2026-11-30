@@ -154,7 +154,8 @@ function get_sets()
 
 	sets.Weapons['Staff'] = {
 		main="Xoanon",
-		sub="Alber Strap",
+		sub="Enki Strap",
+		--sub="Alber Strap",
 	}
 
 	sets.Weapons['Eviceration'] = {
@@ -517,7 +518,7 @@ function get_sets()
 	sets.JA["Soul Voice"] = {legs=REL.LEG}
 	sets.JA["Tenuto"] = {}
 	sets.JA["Marcato"] = {}
-	sets.JA["Clarion"] = {}
+	sets.JA["Clarion Call"] = {}
 	sets.JA["Pianissimo"] = {}
 
 	-- Dancer JA Section

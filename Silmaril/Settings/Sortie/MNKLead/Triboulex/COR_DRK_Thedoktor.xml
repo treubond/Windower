@@ -239,8 +239,8 @@
       <Enabled>true</Enabled>
       <Enable_Enemy_HP>false</Enable_Enemy_HP>
       <MP_Limit>false</MP_Limit>
-      <WeaponType>Marksmanship</WeaponType>
-      <WeaponSkill>Hot Shot</WeaponSkill>
+      <WeaponType>Sword</WeaponType>
+      <WeaponSkill>Savage Blade</WeaponSkill>
       <Enable_Target>false</Enable_Target>
       <Engaged_Check>false</Engaged_Check>
       <Disable_Face>false</Disable_Face>
@@ -2321,8 +2321,8 @@
     <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
-    <On_Load>gs c WeaponMode Hot Shot;
-gs c OffenseMode DT;</On_Load>
+    <On_Load>gs c WeaponMode Savage Blade;
+gs c OffenseMode SB;</On_Load>
     <On_Unload />
     <On_Start />
     <On_Stop />

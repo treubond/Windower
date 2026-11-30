@@ -658,6 +658,8 @@ function get_sets()
 	
     -- Stoneskin
     sets.midcast.stoneskin = set_combine(sets.midcast.enhancing,{
+		neck="Nodens Gorget",
+		waist="Siegel Sash",
 		--neck = "Stone Gorget"
 
     })

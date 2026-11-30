@@ -1,0 +1,778 @@
+[
+  {
+    "id": 27138,
+    "name": "Odyssean Gauntlets",
+    "bag": "Inventory",
+    "rank": 0,
+    "path": null,
+    "augments": ["Weapon skill damage +3%", "Mag. Acc.+6", "Mag. Acc.+9 \"Mag.Atk.Bns.\"+9"]
+  },
+  {
+    "id": 25437,
+    "name": "Src. Stole +2",
+    "bag": "Inventory",
+    "rank": 14,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 20805,
+    "name": "Perun +1",
+    "bag": "Inventory",
+    "rank": 11,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 25419,
+    "name": "War. Beads +2",
+    "bag": "Inventory",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 22140,
+    "name": "Annihilator",
+    "bag": "Inventory",
+    "rank": 13,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 21327,
+    "name": "Eradicating Bullet",
+    "bag": "Inventory",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 27140,
+    "name": "Herculean Gloves",
+    "bag": "Inventory",
+    "rank": 0,
+    "path": null,
+    "augments": ["AGI+10", "Attack+19", "Accuracy+20 Attack+20", "Mag. Acc.+20 \"Mag.Atk.Bns.\"+20"]
+  },
+  {
+    "id": 21296,
+    "name": "Chrono Bullet",
+    "bag": "Inventory",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26120,
+    "name": "Hoxne Earring",
+    "bag": "Inventory",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 25716,
+    "name": "Odyss. Chestplate",
+    "bag": "Inventory",
+    "rank": 0,
+    "path": null,
+    "augments": ["CHR+4", "Potency of \"Cure\" effect received+3%", "Phalanx +4", "Accuracy+9 Attack+9", "Mag. Acc.+8 \"Mag.Atk.Bns.\"+8"]
+  },
+  {
+    "id": 21296,
+    "name": "Chrono Bullet",
+    "bag": "Inventory",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 17343,
+    "name": "Bronze Bullet",
+    "bag": "Inventory",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 25844,
+    "name": "Chironic Hose",
+    "bag": "Inventory",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 25640,
+    "name": "Odyssean Helm",
+    "bag": "Inventory",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 23098,
+    "name": "Peltast's Mezail +2",
+    "bag": "Inventory",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 25479,
+    "name": "Scout's Gorget +2",
+    "bag": "Inventory",
+    "rank": 20,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 25643,
+    "name": "Merlinic Hood",
+    "bag": "Inventory",
+    "rank": 0,
+    "path": null,
+    "augments": ["Mag. Acc.+20", "MND+4", "\"Fast Cast\"+4", "Mag. Acc.+15 \"Mag.Atk.Bns.\"+15"]
+  },
+  {
+    "id": 19607,
+    "name": "Sparrowhawk +2",
+    "bag": "Inventory",
+    "rank": 0,
+    "path": null,
+    "augments": ["TP Bonus +1000"]
+  },
+  {
+    "id": 22087,
+    "name": "Malignance Pole",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 20843,
+    "name": "Chango",
+    "bag": "Wardrobe",
+    "rank": 15,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 11674,
+    "name": "Archon Ring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 22040,
+    "name": "Daybreak",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 22281,
+    "name": "Knobkierrie",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 21431,
+    "name": "Coiste Bodhar",
+    "bag": "Wardrobe",
+    "rank": 24,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 20688,
+    "name": "Tizona",
+    "bag": "Wardrobe",
+    "rank": 10,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 14739,
+    "name": "Suppanomimi",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 28632,
+    "name": "Cornflower Cape",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": ["MP+20", "Accuracy+4", "Blue Magic skill +6"]
+  },
+  {
+    "id": 22293,
+    "name": "Hauksbok Arrow",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26112,
+    "name": "Tuisto Earring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 21111,
+    "name": "Bolelabunga",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 11697,
+    "name": "Moonshade Earring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": ["Accuracy+4", "TP Bonus +250"]
+  },
+  {
+    "id": 24270,
+    "name": "Null Masque",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 28540,
+    "name": "Warp Ring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26107,
+    "name": "Thrud Earring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 23787,
+    "name": "Agwu's Pigaches",
+    "bag": "Wardrobe",
+    "rank": 15,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 25539,
+    "name": "Bagua Charm +2",
+    "bag": "Wardrobe",
+    "rank": 25,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 26176,
+    "name": "Dim. Ring (Holla)",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 21150,
+    "name": "Akademos",
+    "bag": "Wardrobe",
+    "rank": 15,
+    "path": "C",
+    "augments": ["INT+15", "\"Mag.Atk.Bns.\"+15", "Mag. Acc.+15"]
+  },
+  {
+    "id": 26190,
+    "name": "Moonlight Ring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26229,
+    "name": "Lehko's Ring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26528,
+    "name": "Ken. Samue +1",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26487,
+    "name": "Sacro Bulwark",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26182,
+    "name": "Chirich Ring +1",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26253,
+    "name": "Ankou's Mantle",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": ["STR+20", "Accuracy+20 Attack+20", "STR+10", "Weapon skill damage +10%", "Phys. dmg. taken-10%"]
+  },
+  {
+    "id": 27496,
+    "name": "Herculean Boots",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": ["Pet: \"Mag.Atk.Bns.\"+29", "\"Dual Wield\"+2", "Magic Damage +8", "Mag. Acc.+10 \"Mag.Atk.Bns.\"+10"]
+  },
+  {
+    "id": 21344,
+    "name": "Ghastly Tathlum +1",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 28452,
+    "name": "Fucho-no-Obi",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 22252,
+    "name": "Sapience Orb",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 28535,
+    "name": "Supershear Ring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 28191,
+    "name": "Founder's Hose",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": ["MND+3", "Mag. Acc.+3", "Attack+7", "Breath dmg. taken -1%"]
+  },
+  {
+    "id": 27118,
+    "name": "Adhemar Wrist. +1",
+    "bag": "Wardrobe",
+    "rank": 15,
+    "path": "A",
+    "augments": ["DEX+12", "AGI+12", "Accuracy+20"]
+  },
+  {
+    "id": 21070,
+    "name": "Idris",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26351,
+    "name": "Sacro Cord",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26261,
+    "name": "Rosmerta's Cape",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": ["STR+20", "Accuracy+20 Attack+20", "STR+10", "Weapon skill damage +10%", "Phys. dmg. taken-10%"]
+  },
+  {
+    "id": 20520,
+    "name": "Midnights",
+    "bag": "Wardrobe",
+    "rank": 15,
+    "path": "D",
+    "augments": ["Pet: Attack+25", "Pet: Accuracy+25", "Pet: Damage taken -3%"]
+  },
+  {
+    "id": 26037,
+    "name": "Moonlight Necklace",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 22279,
+    "name": "Staunch Tathlum +1",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 25719,
+    "name": "Merlinic Jubbah",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": ["\"Fast Cast\"+5", "Mag. Acc.+13"]
+  },
+  {
+    "id": 26221,
+    "name": "Sroda Ring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26274,
+    "name": "Null Shawl",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 25425,
+    "name": "Mnk. Nodowa +2",
+    "bag": "Wardrobe",
+    "rank": 25,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 26359,
+    "name": "Orpheus's Sash",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 23736,
+    "name": "Malignance Boots",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 23732,
+    "name": "Malignance Chapeau",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26214,
+    "name": "Epaminondas's Ring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26042,
+    "name": "Null Loop",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 21160,
+    "name": "Marin Staff +1",
+    "bag": "Wardrobe",
+    "rank": 15,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 26245,
+    "name": "Solemnity Cape",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26108,
+    "name": "Odr Earring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 20515,
+    "name": "Godhands",
+    "bag": "Wardrobe",
+    "rank": 15,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 23734,
+    "name": "Malignance Gloves",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 27590,
+    "name": "Shneddick Ring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 27031,
+    "name": "Carmine Fin. Ga. +1",
+    "bag": "Wardrobe",
+    "rank": 15,
+    "path": "D",
+    "augments": ["Rng.Atk.+20", "\"Mag.Atk.Bns.\"+12", "\"Store TP\"+6"]
+  },
+  {
+    "id": 23799,
+    "name": "Crepuscular Cloak",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 21684,
+    "name": "Caladbolg",
+    "bag": "Wardrobe",
+    "rank": 1,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 28379,
+    "name": "Mizu. Kubikazari",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26321,
+    "name": "Reiki Yotai",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 25614,
+    "name": "Adhemar Bonnet +1",
+    "bag": "Wardrobe",
+    "rank": 15,
+    "path": "A",
+    "augments": ["DEX+12", "AGI+12", "Accuracy+20"]
+  },
+  {
+    "id": 25541,
+    "name": "Azimuth Earring +1",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": ["System: 1 ID: 1676 Val: 0", "Mag. Acc.+14", "Damage taken-5%"]
+  },
+  {
+    "id": 25497,
+    "name": "Dgn. Collar +2",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 27207,
+    "name": "Carmine Cuisses +1",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 27100,
+    "name": "Rawhide Gloves",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 28428,
+    "name": "Sailfi Belt +1",
+    "bag": "Wardrobe",
+    "rank": 15,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 26267,
+    "name": "Ogma's Cape",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": ["DEX+20", "Accuracy+20 Attack+20", "DEX+10", "Weapon skill damage +10%"]
+  },
+  {
+    "id": 26188,
+    "name": "Kishar Ring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 25995,
+    "name": "Turms Mittens +1",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 25849,
+    "name": "Dashing Subligar",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 22213,
+    "name": "Enki Strap",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 25445,
+    "name": "Leth. Earring +1",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": ["System: 1 ID: 1676 Val: 0", "Accuracy+11", "Mag. Acc.+11", "\"Dbl.Atk.\"+3"]
+  },
+  {
+    "id": 26234,
+    "name": "Murky Ring",
+    "bag": "Wardrobe",
+    "rank": 28,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 26363,
+    "name": "Obstin. Sash",
+    "bag": "Wardrobe",
+    "rank": 17,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 26117,
+    "name": "Crep. Earring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26267,
+    "name": "Ogma's Cape",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": ["Enmity+10", "Spell interruption rate down-10%"]
+  },
+  {
+    "id": 26267,
+    "name": "Ogma's Cape",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": ["DEX+20", "Accuracy+20 Attack+20", "Accuracy+10", "\"Dbl.Atk.\"+10", "Phys. dmg. taken-10%"]
+  },
+  {
+    "id": 25461,
+    "name": "Abyssal Beads +2",
+    "bag": "Wardrobe",
+    "rank": 17,
+    "path": "A",
+    "augments": ["Path: A"]
+  },
+  {
+    "id": 26088,
+    "name": "Malignance Earring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  },
+  {
+    "id": 26191,
+    "name": "Regal Ring",
+    "bag": "Wardrobe",
+    "rank": 0,
+    "path": null,
+    "augments": []
+  }
+]

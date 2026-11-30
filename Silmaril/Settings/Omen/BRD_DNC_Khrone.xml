@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
@@ -2582,7 +2582,7 @@
       <ID>0</ID>
     </Pianissimo_10>
     <Rebuff_Time>65</Rebuff_Time>
-    <Marcato />
+    <Marcato>Honor March</Marcato>
     <NiTro_Recast>8.5</NiTro_Recast>
     <NiTro_Warning_Type>Party</NiTro_Warning_Type>
     <NiTro_Warning_Name />

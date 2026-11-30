@@ -436,6 +436,7 @@ function get_sets()
 
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, {
+		waist="Siegel Sash",
 		--[[ ammo="Hasty Pinion +1",
 		head="Arbatel Bonnet +3",
 		body="Arbatel Gown +3",

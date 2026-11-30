@@ -49,7 +49,7 @@ function get_sets()
 	
 	AF.Head = "Geomancy Galero"
 	AF.Body = "Geomancy Tunic"
-	AF.Hands = "Geo. Mitaines"
+	AF.Hands = "Geomancy Mitaines"
 	AF.Legs = "Geomancy Pants"
 	AF.Feet = "Geomancy Sandals"
 	
@@ -118,7 +118,7 @@ function get_sets()
 		left_ear="Lugalbanda Earring",
 		right_ear="Alabaster Earring", -- 5
 		--left_ring="Gurebu's Ring",
-		left_ring="Metamor. Ring +1",
+		left_ring="Stikini Ring +1",
 		right_ring="Murky Ring", -- 10
 		back="Null Shawl",
 		--back={ name="Nantosuelta's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Pet: "Regen"+10','Damage taken-5%',}}, -- 5
@@ -276,6 +276,7 @@ function get_sets()
 		--hands=Telchine.Hands, -- 10
 		feet=EMPY.Feet,
 		neck={ name="Loricate Torque +1", augments={'Path: A',}},
+		left_ring="Stikini Ring +1",
 		right_ring="Murky Ring",
 		back="Solemnity Cape", -- 7
 		--[[ main="Daybreak", -- 30
@@ -406,6 +407,7 @@ function get_sets()
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, {
 		waist="Siegel Sash",
+		left_ring="Stikini Ring +1",
 		--[[ left_ring={ name="Stikini Ring +1",  bag="wardrobe1"},
 		right_ring={ name="Stikini Ring +1",  bag="wardrobe3"},
 		waist="Siegel Sash", ]]

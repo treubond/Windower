@@ -5,6 +5,7 @@
     <Priority_Rank>
       <string>Combat</string>
       <string>Fighting</string>
+      <string>Combat Script #1</string>
       <string>Weaponskills</string>
       <string>Job Abilities</string>
     </Priority_Rank>
@@ -48,31 +49,31 @@
         </Position>
       </Combat>
       <Combat_Script_1>
-        <Enabled>false</Enabled>
+        <Enabled>true</Enabled>
         <Reset>false</Reset>
-        <Enable_Script_Target>false</Enable_Script_Target>
-        <Script_Target_Engaged>false</Script_Target_Engaged>
-        <Enable_Action_Target>false</Enable_Action_Target>
-        <Script_Target />
-        <Action_Target />
+        <Enable_Script_Target>true</Enable_Script_Target>
+        <Script_Target_Engaged>true</Script_Target_Engaged>
+        <Enable_Action_Target>true</Enable_Action_Target>
+        <Script_Target>Dhartok</Script_Target>
+        <Action_Target>Dhartok</Action_Target>
         <Name />
         <Command />
         <Command_Pause>2</Command_Pause>
-        <Category />
-        <Type />
-        <Action />
+        <Category>Weaponskill</Category>
+        <Type>Great Katana</Type>
+        <Action>Tachi: Ageha</Action>
         <Delay>0</Delay>
         <Repeat>0</Repeat>
         <Enable_HP>false</Enable_HP>
         <Enable_MP>false</Enable_MP>
         <Enable_TP>false</Enable_TP>
-        <Enable_Enemy_HP>false</Enable_Enemy_HP>
+        <Enable_Enemy_HP>true</Enable_Enemy_HP>
         <HP_Limit_High>100</HP_Limit_High>
         <HP_Limit_Low>0</HP_Limit_Low>
         <MP_Limit_High>100</MP_Limit_High>
         <MP_Limit_Low>0</MP_Limit_Low>
         <Enemy_HP_Limit_High>100</Enemy_HP_Limit_High>
-        <Enemy_HP_Limit_Low>0</Enemy_HP_Limit_Low>
+        <Enemy_HP_Limit_Low>85</Enemy_HP_Limit_Low>
         <TP_Limit_High>3000</TP_Limit_High>
         <TP_Limit_Low>0</TP_Limit_Low>
         <Enable_Lock_On>false</Enable_Lock_On>
@@ -2251,7 +2252,7 @@
     <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
-    <On_Load>gs c WeaponMode Masamune;
+    <On_Load>gs c WeaponMode Dojikiri;
 gs c OffenseMode DT;</On_Load>
     <On_Unload />
     <On_Start />

@@ -1379,7 +1379,7 @@
         </Ready_3>
       </Beastmaster>
       <Bard>
-        <Soul_Voice>true</Soul_Voice>
+        <Soul_Voice>false</Soul_Voice>
         <Pianissimo>false</Pianissimo>
         <Nightingale>true</Nightingale>
         <Troubadour>true</Troubadour>

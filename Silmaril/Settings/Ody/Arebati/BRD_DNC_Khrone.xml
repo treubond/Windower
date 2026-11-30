@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>3.9.7 Beta</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
       <string>Job Abilities</string>
-      <string>Weaponskills</string>
       <string>Songs</string>
+      <string>Enfeebling (Low Priority)</string>
     </Priority_Rank>
   </Priority>
   <Fighting>
     <Combat_Action>
       <Combat>
-        <Name>Treubond</Name>
+        <Name>Thedoktor</Name>
         <Enabled>true</Enabled>
-        <Auto_Distance>true</Auto_Distance>
+        <Auto_Distance>false</Auto_Distance>
         <Engage>true</Engage>
         <Disengage>false</Disengage>
         <Run>true</Run>
@@ -23,10 +23,10 @@
         <Face_Away>false</Face_Away>
         <Lockon>false</Lockon>
         <Lockoff>false</Lockoff>
-        <Max_Distance>18</Max_Distance>
-        <Min_Distance>14.5</Min_Distance>
+        <Max_Distance>19</Max_Distance>
+        <Min_Distance>15.5</Min_Distance>
         <Position>
-          <Enabled>true</Enabled>
+          <Enabled>false</Enabled>
           <All_Enemies>true</All_Enemies>
           <Player_Type>false</Player_Type>
           <Enemy_Type>true</Enemy_Type>
@@ -235,7 +235,7 @@
       </Shooting>
     </Combat_Action>
     <Weaponskills>
-      <Enabled>true</Enabled>
+      <Enabled>false</Enabled>
       <Enable_Enemy_HP>false</Enable_Enemy_HP>
       <MP_Limit>false</MP_Limit>
       <WeaponType>Dagger</WeaponType>
@@ -642,10 +642,10 @@
   </Debuff>
   <Enfeebling>
     <Dispelling_Enable>false</Dispelling_Enable>
-    <Mode />
+    <Mode>Party Assist</Mode>
     <Assist />
-    <Targeting_Mode />
-    <Priority_Mode />
+    <Targeting_Mode>White List</Targeting_Mode>
+    <Priority_Mode>Free</Priority_Mode>
     <Enemy_Count>1</Enemy_Count>
     <Claim_Delay>1</Claim_Delay>
     <Distance>21</Distance>
@@ -662,7 +662,7 @@
     <Poison_AoE>false</Poison_AoE>
     <High_Enable>false</High_Enable>
     <Normal_Enable>false</Normal_Enable>
-    <Low_Enable>false</Low_Enable>
+    <Low_Enable>true</Low_Enable>
     <Default_List>
       <Enemy_Enfeebling>
         <Name>All Enemies</Name>
@@ -729,10 +729,76 @@
     </Default_List>
     <Priority_List />
     <Black_List />
-    <White_List />
+    <White_List>
+      <Enemy_Enfeebling>
+        <Name>Arebati</Name>
+        <Addle>false</Addle>
+        <Bind>false</Bind>
+        <Blind>false</Blind>
+        <Break>false</Break>
+        <Dia>false</Dia>
+        <Distract>false</Distract>
+        <Frazzle>false</Frazzle>
+        <Gravity>false</Gravity>
+        <Paralyze>false</Paralyze>
+        <Poison>false</Poison>
+        <Sleep>false</Sleep>
+        <Silence>false</Silence>
+        <Slow>false</Slow>
+        <Bio>false</Bio>
+        <Flash>false</Flash>
+        <Inundation>false</Inundation>
+        <Shock>false</Shock>
+        <Rasp>false</Rasp>
+        <Choke>false</Choke>
+        <Frost>false</Frost>
+        <Burn>false</Burn>
+        <Drown>false</Drown>
+        <Elegy>true</Elegy>
+        <Nocturne>true</Nocturne>
+        <Requiem>false</Requiem>
+        <Threnody>false</Threnody>
+        <Attack_Down>false</Attack_Down>
+        <Inhibit_TP>false</Inhibit_TP>
+        <Fire_Threnody>false</Fire_Threnody>
+        <Ice_Threnody>false</Ice_Threnody>
+        <Wind_Threnody>false</Wind_Threnody>
+        <Earth_Threnody>false</Earth_Threnody>
+        <Ltng_Threnody>false</Ltng_Threnody>
+        <Water_Threnody>false</Water_Threnody>
+        <Light_Threnody>false</Light_Threnody>
+        <Dark_Threnody>false</Dark_Threnody>
+        <Protect>false</Protect>
+        <Shell>false</Shell>
+        <Haste>false</Haste>
+        <Spikes>false</Spikes>
+        <Warcry>false</Warcry>
+        <Enspell>false</Enspell>
+        <Phalanx>false</Phalanx>
+        <Stoneskin>false</Stoneskin>
+        <Aquaveil>false</Aquaveil>
+        <Regen>false</Regen>
+        <Accuracy_Boost>false</Accuracy_Boost>
+        <Attack_Boost>false</Attack_Boost>
+        <Evasion_Boost>false</Evasion_Boost>
+        <Defense_Boost>false</Defense_Boost>
+        <Magic_Atk_Boost>false</Magic_Atk_Boost>
+        <Magic_Def_Boost>false</Magic_Def_Boost>
+        <Magic_Acc_Boost>false</Magic_Acc_Boost>
+        <Magic_Evasion_Boost>false</Magic_Evasion_Boost>
+        <Paeon>false</Paeon>
+        <Minne>false</Minne>
+        <Minuet>false</Minuet>
+        <Madrigal>false</Madrigal>
+        <March>false</March>
+      </Enemy_Enfeebling>
+    </White_List>
     <High_Priority />
     <Normal_Priority />
-    <Low_Priority />
+    <Low_Priority>
+      <string>Elegy</string>
+      <string>Nocturne</string>
+    </Low_Priority>
   </Enfeebling>
   <Enhancing>
     <High_Enable>false</High_Enable>
@@ -1011,13 +1077,13 @@
         </Ready_3>
       </Beastmaster>
       <Bard>
-        <Soul_Voice>false</Soul_Voice>
+        <Soul_Voice>true</Soul_Voice>
         <Pianissimo>false</Pianissimo>
         <Nightingale>true</Nightingale>
         <Troubadour>true</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>true</Marcato>
-        <Clarion_Call>false</Clarion_Call>
+        <Tenuto>false</Tenuto>
+        <Clarion_Call>true</Clarion_Call>
       </Bard>
       <Ranger>
         <Eagle_Eye_Shot>false</Eagle_Eye_Shot>
@@ -1379,6 +1445,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -1607,8 +1674,8 @@
         <Pianissimo>false</Pianissimo>
         <Nightingale>false</Nightingale>
         <Troubadour>false</Troubadour>
-        <Tenuto>false</Tenuto>
         <Marcato>false</Marcato>
+        <Tenuto>false</Tenuto>
         <Clarion_Call>false</Clarion_Call>
       </Bard>
       <Ranger>
@@ -1971,6 +2038,7 @@
         <Vivacious_MP>0</Vivacious_MP>
         <Flash_Speed>0</Flash_Speed>
         <Foil_Speed>0</Foil_Speed>
+        <Rune_Recast>0</Rune_Recast>
         <Mode />
         <Runes_1 />
         <Runes_2 />
@@ -2092,7 +2160,7 @@
     <Enabled>true</Enabled>
     <Dummy_Count>2</Dummy_Count>
     <Base_Count>4</Base_Count>
-    <Total_Song_Count>4</Total_Song_Count>
+    <Total_Song_Count>5</Total_Song_Count>
     <Pianissmo_Dummy>false</Pianissmo_Dummy>
     <Dummy_First>true</Dummy_First>
     <Song_1>
@@ -2103,32 +2171,32 @@
       <ID>469</ID>
     </Song_1>
     <Song_2>
-      <Name>Valor Minuet IV</Name>
-      <Target />
-      <Buff>Minuet</Buff>
-      <Buff2 />
-      <ID>397</ID>
-    </Song_2>
-    <Song_3>
       <Name>Valor Minuet V</Name>
       <Target />
       <Buff>Minuet</Buff>
       <Buff2 />
       <ID>398</ID>
+    </Song_2>
+    <Song_3>
+      <Name>Ice Carol II</Name>
+      <Target />
+      <Buff>Carol</Buff>
+      <Buff2 />
+      <ID>447</ID>
     </Song_3>
     <Song_4>
+      <Name>Victory March</Name>
+      <Target />
+      <Buff>March</Buff>
+      <Buff2 />
+      <ID>420</ID>
+    </Song_4>
+    <Song_5>
       <Name>Honor March</Name>
       <Target />
       <Buff>March</Buff>
       <Buff2 />
       <ID>417</ID>
-    </Song_4>
-    <Song_5>
-      <Name />
-      <Target />
-      <Buff />
-      <Buff2 />
-      <ID>0</ID>
     </Song_5>
     <Dummy_1>
       <Name>Army's Paeon IV</Name>
@@ -2166,18 +2234,18 @@
       <ID>0</ID>
     </Dummy_5>
     <Pianissimo_1>
-      <Name>Foe Sirvente</Name>
-      <Target>Treubond</Target>
-      <Buff>Sirvente</Buff>
+      <Name>Ice Carol</Name>
+      <Target>Thedoktor</Target>
+      <Buff>Carol</Buff>
       <Buff2>Dirge</Buff2>
-      <ID>468</ID>
+      <ID>439</ID>
     </Pianissimo_1>
     <Pianissimo_2>
-      <Name>Knight's Minne V</Name>
-      <Target>Treubond</Target>
-      <Buff>Minne</Buff>
+      <Name>Foe Sirvente</Name>
+      <Target>Thedoktor</Target>
+      <Buff>Sirvente</Buff>
       <Buff2>Minuet</Buff2>
-      <ID>393</ID>
+      <ID>468</ID>
     </Pianissimo_2>
     <Pianissimo_3>
       <Name>Mage's Ballad III</Name>
@@ -2187,11 +2255,11 @@
       <ID>388</ID>
     </Pianissimo_3>
     <Pianissimo_4>
-      <Name />
-      <Target />
-      <Buff />
-      <Buff2 />
-      <ID>0</ID>
+      <Name>Mage's Ballad III</Name>
+      <Target>Valarmorghulis</Target>
+      <Buff>Ballad</Buff>
+      <Buff2>Dirge</Buff2>
+      <ID>388</ID>
     </Pianissimo_4>
     <Pianissimo_5>
       <Name />
@@ -2244,6 +2312,7 @@
     <NiTro_Warning_Time>0</NiTro_Warning_Time>
     <NiTro_Range>21</NiTro_Range>
     <NiTro_Players>3</NiTro_Players>
+    <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
     <On_Load>gs c WeaponMode Mordant Rime;

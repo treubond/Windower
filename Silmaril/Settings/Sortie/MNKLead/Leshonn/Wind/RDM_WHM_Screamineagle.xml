@@ -33,7 +33,7 @@
         <Lockon>false</Lockon>
         <Lockoff>false</Lockoff>
         <Max_Distance>18</Max_Distance>
-        <Min_Distance>11.5</Min_Distance>
+        <Min_Distance>15</Min_Distance>
         <Position>
           <Enabled>false</Enabled>
           <All_Enemies>true</All_Enemies>
@@ -1160,7 +1160,7 @@
       <Aquaveil>true</Aquaveil>
       <Temper>false</Temper>
       <Stoneskin>true</Stoneskin>
-      <Auspice>false</Auspice>
+      <Auspice>true</Auspice>
       <Reprisal>false</Reprisal>
       <STR>false</STR>
       <DEX>false</DEX>

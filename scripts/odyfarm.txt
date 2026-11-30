@@ -1,0 +1,14 @@
+//send to other players
+send Treubond jc war/drg
+wait 1;
+send Khrone jc brd/dnc
+wait 1;
+send Screamineagle jc drg/dnc
+wait 1;
+send Valarmorghulis jc sch/rdm
+wait 1;
+send Thedoktor jc pld/blu
+wait 1;
+send Felione jc cor/dnc
+wait 5;
+sm all load ody c thedoktorpldanddrg

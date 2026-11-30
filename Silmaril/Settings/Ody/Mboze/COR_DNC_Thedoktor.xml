@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Follow</string>
       <string>Job Abilities</string>
-      <string>Magic Burst #1</string>
+      <string>Trigger #1</string>
     </Priority_Rank>
   </Priority>
   <Fighting>
@@ -357,7 +357,7 @@
     </Skillchains>
     <Burst>
       <Burst_I>
-        <Enabled>true</Enabled>
+        <Enabled>false</Enabled>
         <MP>20</MP>
         <Time_Out>8</Time_Out>
         <Promote>false</Promote>
@@ -2248,7 +2248,8 @@
     <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
-    <On_Load />
+    <On_Load>gs c WeaponMode Savage Blade;
+gs c OffenseMode DT;</On_Load>
     <On_Unload />
     <On_Start />
     <On_Stop />
@@ -2256,13 +2257,13 @@
   </Scripts>
   <Triggers>
     <Trigger_I>
-      <Enabled>false</Enabled>
-      <Actor_Type />
-      <Actor />
+      <Enabled>true</Enabled>
+      <Actor_Type>Player</Actor_Type>
+      <Actor>Felione</Actor>
       <Actor_All>false</Actor_All>
-      <Category />
-      <Type />
-      <Action />
+      <Category>Magic</Category>
+      <Type>Blue Magic</Type>
+      <Action>Silent Storm</Action>
       <Buff_State />
       <Buff_Time>30</Buff_Time>
       <HP_Enabled>false</HP_Enabled>
@@ -2280,11 +2281,11 @@
       <Chat_Message />
       <Response_Command />
       <Command_Pause>2</Command_Pause>
-      <Response_Category />
-      <Response_Type />
-      <Response_Action />
-      <Response_Target_Type />
-      <Response_Target />
+      <Response_Category>Abilities</Response_Category>
+      <Response_Type>Corsair Shot</Response_Type>
+      <Response_Action>Wind Shot</Response_Action>
+      <Response_Target_Type>Enemy</Response_Target_Type>
+      <Response_Target>Mboze</Response_Target>
       <Delay>0</Delay>
       <Time_Out>5</Time_Out>
       <Reset_Enable>true</Reset_Enable>

@@ -1219,7 +1219,7 @@
       <Aquaveil>true</Aquaveil>
       <Temper>false</Temper>
       <Stoneskin>true</Stoneskin>
-      <Auspice>false</Auspice>
+      <Auspice>true</Auspice>
       <Reprisal>false</Reprisal>
       <STR>false</STR>
       <DEX>false</DEX>

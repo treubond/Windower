@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GlobalConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Key>CB-2F-BD-C4-83-C0-A0-B1-2D-3F-FE-8A-41-6E-77-4F-83-34-FC-93-91-D1-2A-7D-19-B5-86-53-ED-38-0F-3D-A6-A4-30-A3-36-84-E6-69-D4-80-3D-8D-3F-FC-35-C8-57-A4-C5-EA-C1-C6-A7-21-31-4C-C1-5E-BF-B0-B5-19-0C-23-99-82-54-92-51-8F-E5-58-F5-06-5F-52-A4-01-53-5C-91-D7-78-FB-48-81-7E-12-14-77-09-33-A1-B6-F2-A3-E0-50-29-4A-38-15-F8-E0-8F-0E-F4-76-D0-1D-1A-5A-E7-36-E6-E4-F0-59-F4-06-F4-72-31-F0-85-4C-41-3A-11-EF-DD-4D-A8-27-77-1B-96-47-8C-F8-81-C5-23-A2-04-F7-F6-DE-E7-A3-46-AC-C9-DC-5E-6F-CA-3D-3E-2A-48-FE-7E-53-BB-A1-1D-FE-AB-91-DB-BD-77-E4-3B-DC-D8-14-0F-EF-20-C4-48-26-F3-B0-A1-0F-CF-9D-7B-8D-81-DD-93-25-36-AC-C5-DA-08-8C-46-C9-51-83-C4-FB-BD-2B-3C-75-A1-44-7F-FF-2C-80-BC-92-65-79</Key>
+  <Key>66-D6-CF-D0-F6-42-1E-26-A5-04-BD-63-CB-39-4B-9A-CF-6B-3D-75-AC-88-E5-62-FD-8D-FD-65-F1-5B-9F-31-96-41-BF-2B-CF-BF-9F-41-36-7A-B7-F1-62-6C-8B-E1-E6-CB-FA-BB-49-BA-3F-B4-40-46-A8-60-48-2C-F4-91-08-02-A2-98-BC-CF-52-BD-F9-B9-30-2A-D6-07-2B-D1-A6-B1-30-1D-3E-67-AC-8F-4B-05-A8-A0-50-2C-58-6B-69-3A-E4-7A-56-3C-4E-A0-4C-4D-BD-94-ED-62-A1-B3-D6-AD-A3-2E-C0-D7-6B-52-0E-A6-8B-D9-56-CC-34-CD-0B-AB-AC-9F-B2-4C-C1-5F-26-99-1B-D7-A6-9B-A1-BC-D6-00-4F-54-35-D8-9A-FB-8C-AE-BD-15-E3-6B-7C-E6-89-51-1B-91-69-ED-93-3A-47-40-69-1B-F5-A9-28-A9-A3-91-78-47-38-D7-35-B5-47-A5-34-CA-3B-55-B8-53-6C-DF-D7-7C-4D-4E-76-31-DF-61-C4-94-32-45-24-9D-E0-85-40-50-CA-2E-3F-19-B4-82-19-CB-8D-2D-A1-A9</Key>
   <Port>2025</Port>
   <Positions>
     <Position>
@@ -6089,8 +6089,8 @@
       <Name>Screamineagle</Name>
       <Enabled>true</Enabled>
       <Info>true</Info>
-      <Display_X>940</Display_X>
-      <Display_Y>480</Display_Y>
+      <Display_X>750</Display_X>
+      <Display_Y>360</Display_Y>
       <Mirror_X>0</Mirror_X>
       <Mirror_Y>0</Mirror_Y>
     </Silmaril>
@@ -6131,7 +6131,7 @@
     </Sortie>
     <Sortie>
       <Name>Khrone</Name>
-      <Enabled>true</Enabled>
+      <Enabled>false</Enabled>
       <X>0</X>
       <Y>0</Y>
     </Sortie>
@@ -6143,23 +6143,106 @@
     </Sortie>
     <Sortie>
       <Name>Valarmorghulis</Name>
-      <Enabled>true</Enabled>
+      <Enabled>false</Enabled>
       <X>0</X>
       <Y>0</Y>
     </Sortie>
     <Sortie>
       <Name>Thedoktor</Name>
-      <Enabled>true</Enabled>
+      <Enabled>false</Enabled>
       <X>0</X>
       <Y>0</Y>
     </Sortie>
     <Sortie>
       <Name>Felione</Name>
-      <Enabled>true</Enabled>
+      <Enabled>false</Enabled>
       <X>0</X>
       <Y>0</Y>
     </Sortie>
   </Sortie>
-  <Insight />
-  <Augmentation />
+  <Insight>
+    <Insight>
+      <Name>Khrone</Name>
+      <Enabled>true</Enabled>
+    </Insight>
+    <Insight>
+      <Name>Screamineagle</Name>
+      <Enabled>true</Enabled>
+    </Insight>
+    <Insight>
+      <Name>Valarmorghulis</Name>
+      <Enabled>true</Enabled>
+    </Insight>
+    <Insight>
+      <Name>Thedoktor</Name>
+      <Enabled>true</Enabled>
+    </Insight>
+    <Insight>
+      <Name>Felione</Name>
+      <Enabled>true</Enabled>
+    </Insight>
+    <Insight>
+      <Name>Treubond</Name>
+      <Enabled>true</Enabled>
+    </Insight>
+  </Insight>
+  <Augmentation>
+    <Augmentation>
+      <Name>Treubond</Name>
+      <Augmentation_Type />
+      <Trade_Item />
+      <Trade_Material />
+      <Trade_Type />
+      <Mode>true</Mode>
+      <Augment_1 />
+      <Augment_2 />
+      <Augment_3 />
+      <Augment_1_Value>0</Augment_1_Value>
+      <Augment_2_Value>0</Augment_2_Value>
+      <Augment_3_Value>0</Augment_3_Value>
+      <Delay>2</Delay>
+      <Weapon>false</Weapon>
+      <Armor>false</Armor>
+      <Cape>false</Cape>
+      <Geas_Fete>false</Geas_Fete>
+    </Augmentation>
+    <Augmentation>
+      <Name>Khrone</Name>
+      <Augmentation_Type />
+      <Trade_Item />
+      <Trade_Material />
+      <Trade_Type />
+      <Mode>true</Mode>
+      <Augment_1 />
+      <Augment_2 />
+      <Augment_3 />
+      <Augment_1_Value>0</Augment_1_Value>
+      <Augment_2_Value>0</Augment_2_Value>
+      <Augment_3_Value>0</Augment_3_Value>
+      <Delay>2</Delay>
+      <Weapon>false</Weapon>
+      <Armor>false</Armor>
+      <Cape>false</Cape>
+      <Geas_Fete>false</Geas_Fete>
+    </Augmentation>
+    <Augmentation>
+      <Name>Valarmorghulis</Name>
+      <Augmentation_Type />
+      <Trade_Item />
+      <Trade_Material />
+      <Trade_Type />
+      <Mode>true</Mode>
+      <Augment_1 />
+      <Augment_2 />
+      <Augment_3 />
+      <Augment_1_Value>0</Augment_1_Value>
+      <Augment_2_Value>0</Augment_2_Value>
+      <Augment_3_Value>0</Augment_3_Value>
+      <Delay>2</Delay>
+      <Weapon>false</Weapon>
+      <Armor>false</Armor>
+      <Cape>false</Cape>
+      <Geas_Fete>false</Geas_Fete>
+    </Augmentation>
+  </Augmentation>
 </GlobalConfig>

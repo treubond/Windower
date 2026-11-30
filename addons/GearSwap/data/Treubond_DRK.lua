@@ -197,6 +197,7 @@ function get_sets()
 		--head="Nyame Helm",
 		--hands="Nyame Gauntlets",
 		--legs="Nyame Flanchard",
+		left_ear="Alabaster Earring",
 	})
 	
 	--Same TP set but WSD can be altered also
@@ -204,8 +205,10 @@ function get_sets()
 
 	})
 
-	sets.OffenseMode.SB =  set_combine(sets.OffenseMode.TP, {
-
+	sets.OffenseMode.SB =  set_combine(sets.OffenseMode.DT, { -- 21 + 27 auspice (Eber's Duckbills +2)
+		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}}, -- 8
+		feet="Sakpata's Leggings", -- 8
+		left_ring="Niqmaddu Ring", -- 5
 	})
 	
 	sets.OffenseMode.ACC = set_combine(sets.OffenseMode.TP, {

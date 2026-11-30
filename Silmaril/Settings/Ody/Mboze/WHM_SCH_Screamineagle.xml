@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0.2 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
+      <string>Combat</string>
       <string>Follow</string>
       <string>Curaga</string>
       <string>Cure</string>
@@ -19,19 +20,19 @@
   <Fighting>
     <Combat_Action>
       <Combat>
-        <Name />
-        <Enabled>false</Enabled>
+        <Name>Treubond</Name>
+        <Enabled>true</Enabled>
         <Auto_Distance>false</Auto_Distance>
         <Engage>false</Engage>
         <Disengage>false</Disengage>
-        <Run>false</Run>
+        <Run>true</Run>
         <Allow_Interruptions>false</Allow_Interruptions>
         <Face_Toward>false</Face_Toward>
         <Face_Away>false</Face_Away>
         <Lockon>false</Lockon>
         <Lockoff>false</Lockoff>
-        <Max_Distance>3</Max_Distance>
-        <Min_Distance>0</Min_Distance>
+        <Max_Distance>10</Max_Distance>
+        <Min_Distance>6.5</Min_Distance>
         <Position>
           <Enabled>false</Enabled>
           <All_Enemies>true</All_Enemies>
@@ -273,7 +274,7 @@
         <Face_Same_Direction>false</Face_Same_Direction>
         <Face_Opposite_Direction>false</Face_Opposite_Direction>
         <Name>Treubond</Name>
-        <Max_Distance>8</Max_Distance>
+        <Max_Distance>10</Max_Distance>
         <Min_Distance>5</Min_Distance>
       </Follow>
       <Fast_Follow>
@@ -535,7 +536,7 @@
         <Cure_V_Enabled>true</Cure_V_Enabled>
         <Cure_VI>1400</Cure_VI>
         <Cure_VI_Enabled>false</Cure_VI_Enabled>
-        <Threshold>75</Threshold>
+        <Threshold>80</Threshold>
         <Priority_Threshold>85</Priority_Threshold>
         <Priority_Promote_Rate>2</Priority_Promote_Rate>
         <Over_Cure>30</Over_Cure>
@@ -706,7 +707,7 @@
         <Name>Screamineagle</Name>
         <Sleep>false</Sleep>
         <Poison>false</Poison>
-        <Paralysis>false</Paralysis>
+        <Paralysis>true</Paralysis>
         <Blindness>false</Blindness>
         <Silence>false</Silence>
         <Petrification>false</Petrification>
@@ -714,7 +715,7 @@
         <Curse>false</Curse>
         <Bind>false</Bind>
         <Weight>false</Weight>
-        <Slow>false</Slow>
+        <Slow>true</Slow>
         <Doom>false</Doom>
         <Addle>false</Addle>
         <Plague>false</Plague>
@@ -730,7 +731,7 @@
         <MND_Down>false</MND_Down>
         <CHR_Down>false</CHR_Down>
         <Max_HP_Down>false</Max_HP_Down>
-        <Max_MP_Down>false</Max_MP_Down>
+        <Max_MP_Down>true</Max_MP_Down>
         <Accuracy_Down>false</Accuracy_Down>
         <Attack_Down>false</Attack_Down>
         <Evasion_Down>false</Evasion_Down>
@@ -758,7 +759,7 @@
         <Name>Felione</Name>
         <Sleep>false</Sleep>
         <Poison>false</Poison>
-        <Paralysis>false</Paralysis>
+        <Paralysis>true</Paralysis>
         <Blindness>false</Blindness>
         <Silence>false</Silence>
         <Petrification>false</Petrification>
@@ -810,7 +811,7 @@
         <Name>Khrone</Name>
         <Sleep>false</Sleep>
         <Poison>false</Poison>
-        <Paralysis>false</Paralysis>
+        <Paralysis>true</Paralysis>
         <Blindness>false</Blindness>
         <Silence>false</Silence>
         <Petrification>false</Petrification>
@@ -862,7 +863,7 @@
         <Name>Valarmorghulis</Name>
         <Sleep>false</Sleep>
         <Poison>false</Poison>
-        <Paralysis>false</Paralysis>
+        <Paralysis>true</Paralysis>
         <Blindness>false</Blindness>
         <Silence>false</Silence>
         <Petrification>false</Petrification>
@@ -914,7 +915,7 @@
         <Name>Thedoktor</Name>
         <Sleep>false</Sleep>
         <Poison>false</Poison>
-        <Paralysis>false</Paralysis>
+        <Paralysis>true</Paralysis>
         <Blindness>false</Blindness>
         <Silence>false</Silence>
         <Petrification>false</Petrification>
@@ -1202,9 +1203,9 @@
       <Stoneskin>false</Stoneskin>
       <Auspice>true</Auspice>
       <Reprisal>false</Reprisal>
-      <STR>true</STR>
+      <STR>false</STR>
       <DEX>false</DEX>
-      <VIT>false</VIT>
+      <VIT>true</VIT>
       <AGI>false</AGI>
       <INT>false</INT>
       <MND>false</MND>
@@ -1248,7 +1249,7 @@
         <Animus_Augeo>false</Animus_Augeo>
         <Animus_Minuo>false</Animus_Minuo>
         <Refresh>false</Refresh>
-        <Regen>false</Regen>
+        <Regen>true</Regen>
         <Phalanx>false</Phalanx>
         <Adloquium>false</Adloquium>
         <Storm_Sand>false</Storm_Sand>
@@ -1449,8 +1450,8 @@
         <Martyr_HP>0</Martyr_HP>
         <Marty_Target />
         <Devotion>true</Devotion>
-        <Devotion_MP>30</Devotion_MP>
-        <Devotion_Target>Treubond</Devotion_Target>
+        <Devotion_MP>25</Devotion_MP>
+        <Devotion_Target>Felione</Devotion_Target>
         <Divine_Caress>false</Divine_Caress>
         <Sacrosanctity>false</Sacrosanctity>
         <Asylum>false</Asylum>

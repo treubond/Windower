@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
@@ -270,8 +270,8 @@
         <Face_Away>false</Face_Away>
         <Face_Same_Direction>false</Face_Same_Direction>
         <Face_Opposite_Direction>false</Face_Opposite_Direction>
-        <Name>Thedoktor</Name>
-        <Max_Distance>20</Max_Distance>
+        <Name>Khrone</Name>
+        <Max_Distance>4</Max_Distance>
         <Min_Distance>0</Min_Distance>
       </Follow>
       <Fast_Follow>
@@ -368,7 +368,7 @@
         <Time_Out>8</Time_Out>
         <Promote>false</Promote>
         <Demote>false</Demote>
-        <Ebullience>false</Ebullience>
+        <Ebullience>true</Ebullience>
         <Elemental_Seal>false</Elemental_Seal>
         <Delay>0</Delay>
         <Low_HP_Threshold>0</Low_HP_Threshold>
@@ -533,7 +533,7 @@
         <Cure_V_Enabled>false</Cure_V_Enabled>
         <Cure_VI>1400</Cure_VI>
         <Cure_VI_Enabled>false</Cure_VI_Enabled>
-        <Threshold>70</Threshold>
+        <Threshold>65</Threshold>
         <Priority_Threshold>85</Priority_Threshold>
         <Priority_Promote_Rate>2</Priority_Promote_Rate>
         <Over_Cure>30</Over_Cure>
@@ -812,7 +812,7 @@
         <Regen>true</Regen>
         <Phalanx>false</Phalanx>
         <Adloquium>false</Adloquium>
-        <Storm_Sand>false</Storm_Sand>
+        <Storm_Sand>true</Storm_Sand>
         <Storm_Rain>false</Storm_Rain>
         <Storm_Wind>false</Storm_Wind>
         <Storm_Fire>false</Storm_Fire>
@@ -1494,7 +1494,7 @@
         <Animus_Force>false</Animus_Force>
         <Debuff_Accession>false</Debuff_Accession>
         <Klimaform_Manifestation>true</Klimaform_Manifestation>
-        <Klimaform_Force>false</Klimaform_Force>
+        <Klimaform_Force>true</Klimaform_Force>
         <Refresh_Force>false</Refresh_Force>
         <Refresh_Perpetuance>false</Refresh_Perpetuance>
       </Scholar>
@@ -2419,7 +2419,7 @@
   <Scripts>
     <On_Load />
     <On_Unload />
-    <On_Start />
+    <On_Start>input /p Use Light Arts for Sandstorm and Regen;</On_Start>
     <On_Stop />
     <Command />
   </Scripts>

@@ -3,6 +3,8 @@
   <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
+      <string>Trigger #1</string>
+      <string>Trigger #2</string>
       <string>Combat</string>
       <string>Job Abilities</string>
       <string>Geomancy (Luopan)</string>
@@ -2453,13 +2455,13 @@ gs c OffenseMode DT;</On_Load>
   </Scripts>
   <Triggers>
     <Trigger_I>
-      <Enabled>false</Enabled>
-      <Actor_Type />
-      <Actor />
+      <Enabled>true</Enabled>
+      <Actor_Type>Enemy</Actor_Type>
+      <Actor>Esurient Botulus</Actor>
       <Actor_All>false</Actor_All>
-      <Category />
-      <Type />
-      <Action />
+      <Category>Abilities</Category>
+      <Type>Enemy TP</Type>
+      <Action>Slimy Proposal</Action>
       <Buff_State />
       <Buff_Time>30</Buff_Time>
       <HP_Enabled>false</HP_Enabled>
@@ -2477,15 +2479,15 @@ gs c OffenseMode DT;</On_Load>
       <Chat_Message />
       <Response_Command />
       <Command_Pause>2</Command_Pause>
-      <Response_Category />
-      <Response_Type />
-      <Response_Action />
-      <Response_Target_Type />
+      <Response_Category>Magic</Response_Category>
+      <Response_Type>Black Magic</Response_Type>
+      <Response_Action>Stun</Response_Action>
+      <Response_Target_Type>Actor</Response_Target_Type>
       <Response_Target />
       <Delay>0</Delay>
       <Time_Out>5</Time_Out>
       <Reset_Enable>true</Reset_Enable>
-      <Reset>10</Reset>
+      <Reset>5</Reset>
       <Enable_Lock_On>false</Enable_Lock_On>
       <Enable_Engaged>false</Enable_Engaged>
       <Enable_HP>false</Enable_HP>
@@ -2537,9 +2539,9 @@ gs c OffenseMode DT;</On_Load>
         </Position>
       </Combat>
       <Start_Type>Default</Start_Type>
-      <Warning_Enable_Start>false</Warning_Enable_Start>
-      <Warning_Message_Start />
-      <Warning_Type_Start />
+      <Warning_Enable_Start>true</Warning_Enable_Start>
+      <Warning_Message_Start>Flat Blade</Warning_Message_Start>
+      <Warning_Type_Start>Party</Warning_Type_Start>
       <Warning_Name_Start />
       <Warning_Enable_End>false</Warning_Enable_End>
       <Warning_Message_End />
@@ -2547,13 +2549,13 @@ gs c OffenseMode DT;</On_Load>
       <Warning_Name_End />
     </Trigger_I>
     <Trigger_II>
-      <Enabled>false</Enabled>
-      <Actor_Type />
-      <Actor />
+      <Enabled>true</Enabled>
+      <Actor_Type>Enemy</Actor_Type>
+      <Actor>Esurient Botulus</Actor>
       <Actor_All>false</Actor_All>
-      <Category />
-      <Type />
-      <Action />
+      <Category>Abilities</Category>
+      <Type>Enemy TP</Type>
+      <Action>Slimy Proposal</Action>
       <Buff_State />
       <Buff_Time>30</Buff_Time>
       <HP_Enabled>false</HP_Enabled>
@@ -2571,15 +2573,15 @@ gs c OffenseMode DT;</On_Load>
       <Chat_Message />
       <Response_Command />
       <Command_Pause>2</Command_Pause>
-      <Response_Category />
-      <Response_Type />
-      <Response_Action />
-      <Response_Target_Type />
+      <Response_Category>Magic</Response_Category>
+      <Response_Type>Black Magic</Response_Type>
+      <Response_Action>Stun</Response_Action>
+      <Response_Target_Type>Actor</Response_Target_Type>
       <Response_Target />
       <Delay>0</Delay>
       <Time_Out>5</Time_Out>
       <Reset_Enable>true</Reset_Enable>
-      <Reset>10</Reset>
+      <Reset>5</Reset>
       <Enable_Lock_On>false</Enable_Lock_On>
       <Enable_Engaged>false</Enable_Engaged>
       <Enable_HP>false</Enable_HP>
@@ -2631,9 +2633,9 @@ gs c OffenseMode DT;</On_Load>
         </Position>
       </Combat>
       <Start_Type>Default</Start_Type>
-      <Warning_Enable_Start>false</Warning_Enable_Start>
-      <Warning_Message_Start />
-      <Warning_Type_Start />
+      <Warning_Enable_Start>true</Warning_Enable_Start>
+      <Warning_Message_Start>Flat Blade</Warning_Message_Start>
+      <Warning_Type_Start>Party</Warning_Type_Start>
       <Warning_Name_Start />
       <Warning_Enable_End>false</Warning_Enable_End>
       <Warning_Message_End />

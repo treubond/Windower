@@ -1,11 +1,12 @@
 
---Relyk
+-- Maedhros
 
 -- Load and initialize the include file.
 include('Mirdain-Include')
+include('Global-Binds.lua')
 
 --Set to ingame lockstyle and Macro Book/Set
-LockStylePallet = "19"
+LockStylePallet = "1"
 MacroBook = "19"
 MacroSet = "1"
 
@@ -67,9 +68,9 @@ function get_sets()
 		sub="Ikenga's Axe",
 	}
 
-	sets.Weapons.Shield = {
-		--sub="Sacro Bulwark"
-	}
+	sets.Weapons['Shield'] = {}
+	sets.Weapons['Sleep'] = {}
+	sets.Weapons['Unlocked'] = {}
 
 	-- Standard Idle set with -DT, Refresh, Regen and movement gear
 	sets.Idle = {
@@ -96,6 +97,14 @@ function get_sets()
 		back={ name="Artio's Mantle", augments={'Pet: M.Acc.+20 Pet: M.Dmg.+20','Eva.+20 /Mag. Eva.+20','Pet: Mag. Acc.+10','Pet: "Regen"+10','Pet: Damage taken -5%',}},
 	})
 
+	sets.Idle.TP = set_combine(sets.Idle, {})
+	sets.Idle.ACC = set_combine(sets.Idle, {})
+	sets.Idle.DT = set_combine(sets.Idle, {})
+	sets.Idle.PDL = set_combine(sets.Idle, {})
+	sets.Idle.SB = set_combine(sets.Idle, {})
+	sets.Idle.MEVA = set_combine(sets.Idle, {})
+	sets.Idle.Resting = set_combine(sets.Idle, {})
+
 	--Used to swap into movement gear when the player is detected movement when not engaged
 	sets.Movement = {
 		--feet="Hermes' Sandals",
@@ -104,8 +113,8 @@ function get_sets()
     -- Set to be used if you get cursna casted on you
 	sets.Cursna_Received = {
 	    neck="Nicander's Necklace",
-	    left_ring={ name="Saida Ring", bag="wardrobe1", priority=2},
-		right_ring={ name="Saida Ring", bag="wardrobe2", priority=1},
+	    left_ring={ name="Eshmun's Ring", bag="wardrobe1", priority=2},
+		right_ring={ name="Eshmun's Ring", bag="wardrobe2", priority=1},
 		waist="Gishdubar Sash",
 	}
 
@@ -126,9 +135,7 @@ function get_sets()
 	}
 
 	--Base TP set to build off
-	sets.OffenseMode.TP = set_combine (sets.OffenseMode, {
-
-	})
+	sets.OffenseMode.TP = set_combine (sets.OffenseMode, {})
 
 	--This set is used when OffenseMode is DT and Enaged (Augments the TP base set)
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode, {
@@ -140,13 +147,9 @@ function get_sets()
 	})
 
 	--This set is used when OffenseMode is ACC and Enaged (Augments the TP base set)
-	sets.OffenseMode.ACC = set_combine(sets.OffenseMode, {
+	sets.OffenseMode.ACC = set_combine(sets.OffenseMode, {})
 
-	})
-
-	sets.OffenseMode.PDL = set_combine(sets.OffenseMode,{
-
-	})
+	sets.OffenseMode.PDL = set_combine(sets.OffenseMode,{})
 
 	sets.OffenseMode.MEVA = set_combine(sets.OffenseMode, {
 		neck="Warder's Charm +1",
@@ -189,14 +192,10 @@ function get_sets()
 	}
 
 	-- TP based Ready moves
-	sets.Pet_Midcast.TP = set_combine(sets.Pet_Midcast, {
-
-	})
+	sets.Pet_Midcast.TP = set_combine(sets.Pet_Midcast, {})
 
 	-- Magic Attack Bonus Ready moves
-	sets.Pet_Midcast.MAB = set_combine(sets.Pet_Midcast, {
-
-	})
+	sets.Pet_Midcast.MAB = set_combine(sets.Pet_Midcast, {})
 
 	-- Debuff moves that need MACC
 	sets.Pet_Midcast.MACC = set_combine(sets.Pet_Midcast, {

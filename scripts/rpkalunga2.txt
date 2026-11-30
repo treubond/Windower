@@ -1,0 +1,14 @@
+//send to other players
+send Treubond jc war/sam
+wait 1;
+send Khrone jc brd/dnc
+wait 1;
+send Screamineagle jc whm/sch
+wait 1;
+send Valarmorghulis jc geo/rdm
+wait 1;
+send Thedoktor jc run/blu
+wait 1;
+send Felione jc rng/dnc
+wait 5;
+sm all load ody rp kalunga 2ubnai

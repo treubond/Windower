@@ -298,7 +298,7 @@ function init_gear_sets()
         body={ name="Merlinic Jubbah", augments={'"Fast Cast"+5','Mag. Acc.+13',}},
         hands="Nyame Gauntlets",
         legs="Aya. Cosciales +2",
-        feet={ name="Nyame Sollerets", augments={'Path: B',}},
+        feet="Chironic Slippers",
         neck="Baetyl Pendant",
         waist="Embla Sash",
         left_ear="Malignance Earring",
@@ -688,7 +688,7 @@ function init_gear_sets()
         }
 
     sets.midcast.Stoneskin = set_combine(sets.midcast.EnhancingDuration, {
-        --neck="Nodens Gorget",
+        neck="Nodens Gorget",
         waist="Siegel Sash",
         })
 

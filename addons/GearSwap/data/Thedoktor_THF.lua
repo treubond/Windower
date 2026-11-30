@@ -70,8 +70,8 @@ function get_sets()
 		hands="Malignance Gloves",
 		legs="Malignance Tights",
 		feet="Malignance Boots",
-		neck="Sanctity Necklace",
-		waist="Plat. Mog. Belt",
+		neck="Bathy Choker +1",
+		waist="Null Belt",
 		left_ear="Eabani Earring",
 		right_ear="Alabaster Earring",
 		left_ring="Murky Ring",
@@ -246,6 +246,7 @@ function get_sets()
 	-- Waltz Potency gear caps at 50%, while Waltz received potency caps at 30%. -- 
 	-------------------------------------------------------------------------------
 	sets.Waltz = set_combine(sets.OffenseMode.DT, {
+		ammo="Yamarang", -- 5%
 		legs="Dashing Subligar", -- 10%
 		feet="Rawhide Boots", -- 8
 		neck={ name="Loricate Torque +1", augments={'Path: A',}},
@@ -299,6 +300,7 @@ function get_sets()
 	sets.WS.ACC = {}
 
 	sets.WS.MAB = set_combine( sets.WS, {
+		head={ name="Herculean Helm", augments={'CHR+3','"Mag.Atk.Bns."+12','Weapon skill damage +9%','Mag. Acc.+20 "Mag.Atk.Bns."+20',}},
 		neck="Sanctity Necklace",
 		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		--[[ ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},

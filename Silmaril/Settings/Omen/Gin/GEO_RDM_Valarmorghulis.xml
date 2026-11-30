@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Geomancy (Indi)</string>
       <string>Cure</string>
       <string>Geomancy (Luopan)</string>
       <string>Combat</string>
+      <string>Job Abilities</string>
     </Priority_Rank>
   </Priority>
   <Fighting>
@@ -838,9 +839,9 @@
     </Low_Priority>
   </Enhancing>
   <Abilities>
-    <Enabled>false</Enabled>
+    <Enabled>true</Enabled>
     <Main_Job>
-      <Name>None</Name>
+      <Name>Geomancer</Name>
       <Warrior>
         <Mighty_Strikes>false</Mighty_Strikes>
         <Provoke>false</Provoke>
@@ -1433,7 +1434,7 @@
       <None />
     </Main_Job>
     <Sub_Job>
-      <Name>None</Name>
+      <Name>Red Mage</Name>
       <Warrior>
         <Mighty_Strikes>false</Mighty_Strikes>
         <Provoke>false</Provoke>
@@ -1506,7 +1507,7 @@
       </Black_Mage>
       <Red_Mage>
         <Chainspell>false</Chainspell>
-        <Convert>false</Convert>
+        <Convert>true</Convert>
         <Convert_Weakness>false</Convert_Weakness>
         <Convert_HP>50</Convert_HP>
         <Convert_MP>10</Convert_MP>
@@ -2031,7 +2032,7 @@
     <Enable_Indi>true</Enable_Indi>
     <Enable_Entrust>false</Enable_Entrust>
     <Geo>Geo-Frailty</Geo>
-    <Indi>Indi-Refresh</Indi>
+    <Indi>Indi-Fury</Indi>
     <Entrust />
     <Geo_Target>Treubond</Geo_Target>
     <Geo_Assist>Treubond</Geo_Assist>

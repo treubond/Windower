@@ -76,7 +76,7 @@ function get_sets()
     --[ARTIFACT ARMOR]-[AF]
     --------------------    
     AF = {}		--Leave This Empty
-    AF.Head	= "Rune. Bandeau +1"
+    AF.Head	= "Runeist Bandeau +4"
     AF.Body	= "Runeist Coat +4"
     AF.Hands = "Runeist Mitons"
     AF.Legs	= "Runeist Trousers"
@@ -142,7 +142,7 @@ function get_sets()
 		hands="Erilaz Gauntlets +2", -- 10
 		legs="Eri. Leg Guards +2", -- 12
 		feet="Erilaz Greaves +2", -- 10
-		neck={ name="Loricate Torque +1", augments={'Path: A',}}, -- 6
+		neck={ name="Futhark Torque +2", augments={'Path: A',}}, -- 7/7
 		waist="Plat. Mog. Belt", -- 3
 		left_ear="Eabani Earring",
 		right_ear="Alabaster Earring", -- 5
@@ -165,6 +165,7 @@ function get_sets()
     } -- 75 PDT / 58 MDT		3571 HP/ 1149 MP
 
 	sets.Idle.PDT = set_combine( sets.Idle, {
+		neck={ name="Loricate Torque +1", augments={'Path: A',}},
 		--[[ neck={ name="Loricate Torque +1", augments={'Path: A',}},
 		waist="Flume Belt +1", -- 4/0
 		left_ear="Tuisto Earring",
@@ -183,6 +184,7 @@ function get_sets()
 	})
 
 	sets.Idle.DT = set_combine( sets.Idle, {
+		ammo="Yamarang",
 		--[[ ammo="Yamarang",
 		head="Erilaz Galea +3",
 		waist={ name="Plat. Mog. Belt", priority=2},
@@ -237,7 +239,7 @@ function get_sets()
 		hands=EMPY.Hands,
 		legs="Eri. Leg Guards +2",
 		feet="Erilaz Greaves +2",
-		neck="Sanctity Necklace",
+		neck={ name="Futhark Torque +2", augments={'Path: A',}, priority=1},
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		left_ear="Sherida Earring",
 		right_ear={ name="Erilaz Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Damage taken-4%',}},
@@ -303,7 +305,7 @@ function get_sets()
 	sets.Enmity = { -- 23 Epo
 		ammo="Staunch Tathlum +1",
 		head="Erilaz Galea +2",
-		body="Erilaz Surcoat +2",
+		body="Emet Harness +1",
 		hands="Erilaz Gauntlets +2",
 		legs="Eri. Leg Guards +2",
 		feet="Erilaz Greaves +2",
@@ -350,8 +352,9 @@ function get_sets()
 	sets.Precast = {}
 	-- Used for Magic Spells
 
-	sets.Precast.FastCast = { -- 57
-		head=AF.Head, -- 10
+	sets.Precast.FastCast = { -- 63
+		ammo="Sapience Orb", -- 2
+		head=AF.Head, -- 14
 		body=EMPY.Body, -- 10
 		hands={ name="Leyline Gloves", augments={'Accuracy+12','Mag. Acc.+14','"Mag.Atk.Bns."+15','"Fast Cast"+2',}}, -- 7
 		legs=RELIC.Legs, -- 12 for enhancing only

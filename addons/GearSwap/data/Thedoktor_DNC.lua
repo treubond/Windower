@@ -97,7 +97,7 @@ function get_sets()
 	sets.OffenseMode = {}
 
 	sets.OffenseMode.DT = {
-	    ammo={ name="Coiste Bodhar", augments={'Path: A',}},
+	    ammo="Yamarang",
 		head="Malignance Chapeau",
 		body="Malignance Tabard",
 		hands="Malignance Gloves",
@@ -157,6 +157,7 @@ function get_sets()
 	-- DNC Subtle Blow = 20/50 w/ Traits. Need +30 in Gear for SBI Cap.
 	-- Subtle Blow I: 50/50 | Subtle Blow II:05/25 | DT:50/50 | ACC: High
 	sets.OffenseMode.SB = {
+		ammo="Yamarang",
 		head="Malignance Chapeau",
 		body="Malignance Tabard",
 		hands="Malignance Gloves",
@@ -262,7 +263,8 @@ function get_sets()
 	-------------------------------------------------------------------------------
 	-- Waltz Potency gear caps at 50%, while Waltz received potency caps at 30%. -- 
 	-------------------------------------------------------------------------------
-	sets.Waltz = {    
+	sets.Waltz = {   
+		ammo="Yamarang", -- 5 
 		legs="Dashing Subligar",
 		feet="Rawhide Boots", -- 8
 		--[[ ammo="Yamarang",
@@ -313,6 +315,7 @@ function get_sets()
 	----------------------------- merits, and Presto. -----------------------------
 	-------------------------------------------------------------------------------
 	sets.Step = {
+		ammo="Yamarang",
 		head="Malignance Chapeau",
     	body="Malignance Tabard",
     	hands="Malignance Gloves",
@@ -382,7 +385,9 @@ function get_sets()
 	sets.WS["Dancing Edge"] = {}
 	sets.WS["Shark Bite"] = {}
 	sets.WS["Evisceration"] = {}
-	sets.WS["Aeolian Edge"] = {}
+	sets.WS["Aeolian Edge"] = {
+		head={ name="Herculean Helm", augments={'CHR+3','"Mag.Atk.Bns."+12','Weapon skill damage +9%','Mag. Acc.+20 "Mag.Atk.Bns."+20',}},
+	}
 	sets.WS["Rudra's Storm"] = {}
 
 	-- Hand to Hand WS

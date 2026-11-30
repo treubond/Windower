@@ -31,7 +31,7 @@ state.OffenseMode:options('TP','PDL','ACC','DT','PDT','MEVA','CRIT')
 state.OffenseMode:set('DT')
 
 --Weapons options
-state.WeaponMode:options('Savage Blade','Lycurgos','Club','Unlocked')--'Chango','Shining One','Savage Blade','Decimation', 'Aeolian Edge', 'Ukonvasara','Unlocked')
+state.WeaponMode:options('Savage Blade','Lycurgos','Club','Unlocked','Shining One')--'Chango','Shining One','Savage Blade','Decimation', 'Aeolian Edge', 'Ukonvasara','Unlocked')
 state.WeaponMode:set('Savage Blade')
 
 -- Initialize Player

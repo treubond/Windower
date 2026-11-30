@@ -2255,6 +2255,7 @@
     <On_Load>gs c WeaponMode Masamune;
 gs c OffenseMode DT;
 gs disable all;
+wait 1;
 gs equip OffenseMode.DT;</On_Load>
     <On_Unload>gs enable all;</On_Unload>
     <On_Start />

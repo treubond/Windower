@@ -46,21 +46,21 @@ jobsetup (LockStylePallet,MacroBook,MacroSet)
 function get_sets()
 
 	AF = {}
-    AF.Head="Orion Beret +2"
-    AF.Body="Orion Jerkin +2"
+    AF.Head="Orion Beret +4"
+    AF.Body=""
     AF.Hands=""
-    AF.Legs=""
+    AF.Legs="Orion Braccae +4"
     AF.Feet=""
 
     REL = {}
     REL.Head=""
     REL.Body=""
     REL.Hands=""
-    REL.Legs=""
-    REL.Feet=""
+    REL.Legs="Arc. Braccae +4"
+    REL.Feet="Arc. Socks +4"
 
     EMP = {}
-    EMP.Head="Amini Gapette +2"
+    EMP.Head=""
     EMP.Body="Amini Caban +2"
     EMP.Hands="Amini Glove. +2"
     EMP.Legs="Amini Bragues +2"
@@ -72,20 +72,26 @@ function get_sets()
 	sets.Weapons['Naegling'] = {
 		main="Naegling",
 		sub={ name="Gleti's Knife", augments={'Path: A',}},
-		range="Sparrowhawk +1",
+		range="Sparrowhawk +2",
 		--range={ name="Anarchy +2", augments={'Delay:+60','TP Bonus +1000',}},
+		--state.RAMode:set('Arrow')
 	}
 
 	sets.Weapons['Fomalhaut'] = {
 		main={ name="Perun +1", augments={'Path: A',}},
 		sub={ name="Kustawi +1", augments={'Path: A',}},
+		range="Fomalhaut",
 		--range={ name="Fomalhaut", augments={'Path: A',}},
+		state.RAMode:set('Bullet')
 	}
 
 	sets.Weapons['Annihilator'] = {
-		main={ name="Gleti's Knife", augments={'Path: A',}},
+		main={ name="Perun +1", augments={'Path: A',}},
+		--main={ name="Gleti's Knife", augments={'Path: A',}},
 		sub={ name="Kustawi +1", augments={'Path: A',}},
+		range="Annihilator",
 		--range={ name="Annihilator", augments={'Path: A',}},
+		state.RAMode:set('Bullet')
 	}
 
 	sets.Weapons['Gastraphetes'] = {
@@ -110,6 +116,7 @@ function get_sets()
 		main={ name="Perun +1", augments={'Path: A',}},
 		sub={ name="Kustawi +1", augments={'Path: A',}},
 		--range="Yoichinoyumi",
+		
 	}
 
 	sets.Weapons['Dolichenus'] = {
@@ -140,7 +147,7 @@ function get_sets()
 	--Set the ammo type for each WeaponMode (above): Bullet, Arrow, Bolt
 	--This allows for generic gear sets such as ammo=Ammo.RA for Midcast.RA as an example.
 	Ranged_Weapons = {
-		{WeaponMode = "Naegling", Type = "Bullet"},
+		{WeaponMode = "Naegling", Type = "Arrow"},
 		{WeaponMode = "Dolichenus", Type = "Bullet"},
 		{WeaponMode = "Fomalhaut", Type = "Bullet"},
 		{WeaponMode = "Annihilator", Type = "Bullet"},
@@ -170,7 +177,7 @@ function get_sets()
 	Ammo.Arrow.MAB = "Chrono Arrow"			-- Magic Attack Bonus
 	Ammo.Arrow.MACC = "Chrono Arrow"		-- Magic Accuracy
 	Ammo.Arrow.MAG_WS = "Chrono Arrow"		-- Magic Weaponskills
-	Ammo.Arrow.PHY_WS = "Chrono Arrow"		-- Physical Weaponskills
+	Ammo.Arrow.PHY_WS = "Hauksbok Arrow"	-- "Chrono Arrow"		-- Physical Weaponskills
 
 	Ammo.Bolt.TP = "Quelling Bolt"			-- TP Ammo
 	Ammo.Bolt.ACC = "Quelling Bolt"			-- Accuracy Ammo
@@ -195,16 +202,18 @@ function get_sets()
 
 	-- Standard Idle set with -DT,Refresh,Regen with NO movement gear
 	sets.Idle = {
-		head="Nyame Helm",
+		head="Null Masque",
 		body="Nyame Mail",
 		hands="Nyame Gauntlets",
 		legs="Nyame Flanchard",
 		feet="Nyame Sollerets",
 		neck={ name="Loricate Torque +1", augments={'Path: A',}},
+		waist="Carrier's Sash",
 		left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
 		right_ear="Alabaster Earring",
 		left_ring="Chirich Ring +1",
 		right_ring="Murky Ring",
+		back={ name="Belenus's Cape", augments={'HP+60','HP+20','"Snapshot"+10','Damage taken-5%',}, priority=1},
 		--[[ head="Nyame Helm",
 		body="Nyame Mail",
 		hands="Nyame Gauntlets",
@@ -331,7 +340,21 @@ function get_sets()
 
 	--No flurry - 60 Snapshot needed (Assuming 10% from Merits)
 	-- Snapshot / Rapidshot
-	sets.Precast.RA = set_combine(sets.Precast, { -- 5 Snapshot on Perun +1 Augment if used
+	sets.Precast.RA = set_combine(sets.Precast, { -- 5 Snapshot on Perun +1 Augment if used  (snapshot/rapid)
+		head=AF.Head, -- 0 / 18
+		body=EMP.Body, -- 9% Velocity Shot (+2)
+		hands={ name="Carmine Fin. Ga. +1", augments={'Rng.Atk.+20','"Mag.Atk.Bns."+12','"Store TP"+6',}}, -- 8 / 11
+		legs="Orion Braccae +4", -- 15 
+		feet=REL.Feet,
+		--feet={ name="Adhe. Gamashes +1", augments={'HP+65','"Store TP"+7','"Snapshot"+10',}, priority=4}, -- 10 / 13
+		neck={ name="Scout's Gorget +2", augments={'Path: A',}}, -- 4
+		waist="Yemaya Belt", -- 0 / 5
+		left_ear={ name="Odnowa Earring +1", augments={'Path: A',}, priority=3},
+		right_ear="Alabaster Earring",
+		--right_ear={ name ="Tuisto Earring", priority=1},
+		left_ring="Murky Ring",
+		right_ring="Crepuscular Ring", -- 3
+		back={ name="Belenus's Cape", augments={'HP+60','HP+20','"Snapshot"+10','Damage taken-5%',}, priority=1}, -- 10 with 2% Velocity Shot
 	    --[[ head={ name="Taeon Chapeau", augments={'"Snapshot"+5','"Snapshot"+5',}}, -- 10
 		body="Amini Caban +3", -- 11% Velocity Shot
 		hands={ name="Carmine Fin. Ga. +1", augments={'Rng.Atk.+20','"Mag.Atk.Bns."+12','"Store TP"+6',}}, -- 8 / 11
@@ -378,6 +401,20 @@ function get_sets()
 
 	-- Ranged Attack Gear (Normal Midshot)
     sets.Midcast.RA = set_combine(sets.Midcast, {
+		ammo=Ammo.RA,
+		head={ name="Ikenga's Hat", augments={'Path: A',}},
+		--head={ name="Arcadian Beret +3", augments={'Enhances "Recycle" effect',}},
+		body=EMP.Body,
+		hands=EMP.Hands,
+		legs=EMP.Legs,
+		feet={ name="Ikenga's Clogs", augments={'Path: A',}},
+		neck="Iskur Gorget",
+		waist={ name="Tellen Belt", augments={'Path: A',}},
+		left_ear="Telos Earring",
+		right_ear="Alabaster Earring",
+		left_ring="Chirich Ring +1",
+		right_ring="Crepuscular Ring",
+		back={ name="Belenus's Cape", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','AGI+10','"Store TP"+10','Damage taken-5%',}},
 		--[[ ammo=Ammo.RA,
 		head={ name="Arcadian Beret +3", augments={'Enhances "Recycle" effect',}},
 		body="Amini Caban +3",
@@ -410,6 +447,8 @@ function get_sets()
 
 	-- Ranged Attack Gear (Critical Build)
     sets.Midcast.RA.CRIT = set_combine(sets.Midcast.RA, {
+		left_ear="Odr Earring",
+		left_ring="Lehko's Ring",
 		--[[ head={ name="Ikenga's Hat", augments={'Path: A',}},
 		hands={ name="Ikenga's Gloves", augments={'Path: A',}},
 		legs="Amini Bragues +3",
@@ -468,7 +507,7 @@ function get_sets()
 
 	-- Job Abilities
 	sets.JA = {}
-	sets.JA["Eagle Eye Shot"] = {--[[ legs={ name="Arc. Braccae +3", augments={'Enhances "Eagle Eye Shot" effect',}}, ]]}
+	sets.JA["Eagle Eye Shot"] = {legs={ name="Arc. Braccae +4", augments={'Enhances "Eagle Eye Shot" effect',}},}
 	sets.JA["Scavenge"] = {}
 	sets.JA["Shadowbind"] = { --[[ hands="Orion Bracers +3", ]]}
 	sets.JA["Camouflage"] = {--[[ body={ name="Arc. Jerkin +3", augments={'Enhances "Snapshot" effect',}}, ]]}
@@ -567,6 +606,19 @@ function get_sets()
 
 	-- Ranged Weapon Skills
 	sets.WS.RA = set_combine(sets.WS, {
+		ammo=Ammo.WSD,
+		head=AF.Head,
+		body=EMP.Body,
+		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
+		legs={ name="Arc. Braccae +4", augments={'Enhances "Eagle Eye Shot" effect',}},
+		feet=EMP.Feet,
+		neck={ name="Scout's Gorget +2", augments={'Path: A',}},
+		waist="Fotia Belt",
+		left_ear="Ishvara Earring",
+		right_ear="Telos Earring",
+		left_ring="Dingir Ring",
+		right_ring="Epaminondas's Ring",
+		back={ name="Belenus's Cape", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','AGI+10','Weapon skill damage +10%','Damage taken-5%',}},
 		--[[ ammo=Ammo.WSD,
 		head="Orion Beret +3",
 		body="Amini Caban +3",

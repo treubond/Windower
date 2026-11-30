@@ -19,7 +19,7 @@ Buff_Delay = 2 -- Used this to slow down auto buffing
 Tank_Delay = 1 -- delays between tanking actions (only used when auto-buffing enabled and target locked on)
 
 --Modes for specific to Paladin.  These are defined below in "Weapons".
-state.WeaponMode:options('Burtgang','Savage Blade','Club','Shining One')
+state.WeaponMode:options('Burtgang','Savage Blade','Club','Shining One'--[[ ,'Trials' ]])
 state.WeaponMode:set('Burtgang')
 
 -- Function used to change pallets based off sub job and modes
@@ -105,6 +105,10 @@ function get_sets()
 		main="Naegling",
 	}
 
+	--[[ sets.Weapons['Trials'] = {
+		main="Machaera +1",
+	} ]]
+
 	sets.Weapons['Club'] = {
 		main="Beryllium Mace +1",
 	}
@@ -184,6 +188,8 @@ function get_sets()
 		right_ear="Sanare Earring",
 		waist="Plat. Mog. Belt", ]]
 	})
+
+	sets.Idle.SB = set_combine( sets.Idle.PDT, {})
 
 	sets.Idle.AoE = set_combine( sets.Idle, {
 		--waist="Flume Belt +1",
@@ -422,6 +428,7 @@ function get_sets()
 		hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, -- 5
 		legs="Sakpata's Cuisses", -- 5
 		feet={ name="Souveran Schuhs +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}, priority=4}, -- 5
+		back="Weard Mantle",
 		--[[ hands="Regal Gauntlets",
 		legs="Sakpata's Cuisses",
 		feet={ name="Souveran Schuhs +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}, priority=4}, -- 5 ]]
@@ -457,7 +464,7 @@ function get_sets()
 	sets.JA["Invincible"] = set_combine( sets.Enmity, { --[[ legs={ name="Cab. Breeches +3", augments={'Enhances "Invincible" effect',}} ]] })
 	sets.JA["Shield Bash"] = set_combine( sets.Enmity, { hands={ name="Cab. Gauntlets +4", augments={'Enhances "Chivalry" effect',}} })
 	sets.JA["Holy Circle"] = set_combine( sets.Enmity, { })
-	sets.JA["Sentinel"] = set_combine( sets.Enmity, { --[[ feet={ name="Cab. Leggings +3", augments={'Enhances "Guardian" effect',}} ]] })
+	sets.JA["Sentinel"] = set_combine( sets.Enmity, { feet={ name="Cab. Leggings +4", augments={'Enhances "Guardian" effect',}} })
 	sets.JA["Cover"] = set_combine( sets.Enmity, { }) -- Need AF head
 	sets.JA["Provoke"] = set_combine( sets.Enmity, { })
 	sets.JA["Rampart"] = set_combine( sets.Enmity, { --[[ head={ name="Cab. Coronet +3", augments={'Enhances "Iron Will" effect',}} ]] })
@@ -503,7 +510,9 @@ function get_sets()
 	}
 	--This set is used when OffenseMode is ACC and a WS is used (Augments the WS base set)
 	sets.WS.ACC = {}
-	sets.WS.WSD = {}
+	sets.WS.WSD = {
+		neck="Rep. Plat. Medal",
+	}
 	sets.WS.CRIT = {}
 
 	--Sword WS

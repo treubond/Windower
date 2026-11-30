@@ -2252,7 +2252,7 @@
     <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
-    <On_Load>gs c WeaponMode Masamune;
+    <On_Load>gs c WeaponMode Dojikiri;
 gs c OffenseMode DT;</On_Load>
     <On_Unload />
     <On_Start />

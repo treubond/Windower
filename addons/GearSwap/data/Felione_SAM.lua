@@ -73,16 +73,16 @@ function get_sets()
 	-- Standard Idle set with -DT, Refresh and Regen gear
 	sets.Idle = {
         ammo={ name="Coiste Bodhar", augments={'Path: A',}},
-        head="Null Masque",
-        body={ name="Nyame Mail", augments={'Path: B',}},
-        hands={ name="Nyame Gauntlets", augments={'Path: B',}},
-        legs={ name="Nyame Flanchard", augments={'Path: B',}},
-        feet={ name="Nyame Sollerets", augments={'Path: B',}},
-        neck="Sanctity Necklace",
-        waist="Plat. Mog. Belt",
+        head="Null Masque", -- 10
+        body={ name="Nyame Mail", augments={'Path: B',}}, -- 9
+        hands={ name="Nyame Gauntlets", augments={'Path: B',}}, -- 7
+        legs={ name="Nyame Flanchard", augments={'Path: B',}}, -- 8
+        feet={ name="Nyame Sollerets", augments={'Path: B',}}, -- 7
+        neck={ name="Warder's Charm +1", augments={'Path: A',}},
+        waist="Null Belt",
         left_ear="Eabani Earring",
         right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+8','Mag. Acc.+8',}},
-        left_ring="Murky Ring",
+        left_ring="Murky Ring", -- 10
         right_ring="Chirich Ring +1",
         back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Store TP"+10','Phys. dmg. taken-10%',}},
 		--[[ ammo="Staunch Tathlum +1",
@@ -114,7 +114,7 @@ function get_sets()
 	})
 
 	sets.Movement = {
-        left_ring="Shneddick Ring",
+        right_ring="Shneddick Ring",
 		--[[ left_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
 		feet="Danzo Sune-Ate" ]]
     }
@@ -128,9 +128,15 @@ function get_sets()
 	}
 
 	-- 10 + 19 for Auspice
-	sets.Subtle_Blow = {
-		left_ring="Niqmaddu Ring", -- SB II 5
-		left_ring="Chirich Ring +1", -- 10
+	sets.Subtle_Blow = { -- 43 + 27 from auspice = 70  and PDT/DT = 19/
+		head="Ken. Jinpachi +1",  -- 8
+		body="Kendatsuba Samue +1", -- SB 12
+		legs={ name="Mpaca's Hose", augments={'Path: A',}}, -- SB II 5
+		feet="Ryuo Sune-Ate +1", -- 8
+		left_ear="Alabaster Earring",
+		left_ring="Murky Ring",
+		right_ring="Chirich Ring +1", -- 10
+		back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Store TP"+10','Phys. dmg. taken-10%',}},
 		--[[ body="Dagon Breast.", -- SB II 10
 		legs={ name="Mpaca's Hose", augments={'Path: A',}}, -- SB II 5
 		left_ring="Niqmaddu Ring", -- SB II 5
@@ -151,12 +157,13 @@ function get_sets()
         legs="Kasuga Haidate +2",
         feet="Ryuo Sune-Ate +1",
         neck="Moonlight Nodowa",
-        waist="Ioskeha Belt +1",
+        waist="Sweordfaetels +1",
         left_ear="Dedition Earring",
         right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+8','Mag. Acc.+8',}},
         left_ring="Niqmaddu Ring",
         right_ring="Chirich Ring +1",
-        back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Store TP"+10','Phys. dmg. taken-10%',}},
+		back="Takaha Mantle",
+        --back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Store TP"+10','Phys. dmg. taken-10%',}},
 		--[[ ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head="Kasuga Kabuto +2",
 		body="Kasuga Domaru +3",
@@ -180,19 +187,19 @@ function get_sets()
 	--This set is used when OffenseMode is DT and Enaged (Augments the TP base set)
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode, {
 		left_ear="Alabaster Earring",
-		right_ring="Murky Ring",
+		left_ring="Murky Ring",
 		--[[ head="Kasuga Kabuto +2",
 		hands="Mpaca's Gloves", ]]
 	})
 
 	--This set is used when OffenseMode is ACC and Enaged (Augments the TP base set)
 	sets.OffenseMode.ACC = set_combine(sets.OffenseMode, {
-
+		left_ring="Murky Ring",
 	})
 
 	--This set is used when OffenseMode is ACC and Enaged (Augments the TP base set)
 	-- 75 total cap - Max 50 in each category
-	sets.OffenseMode.SB = set_combine(sets.OffenseMode, sets.Subtle_Blow, {
+	sets.OffenseMode.SB = set_combine(sets.OffenseMode.DT, sets.Subtle_Blow, {
 
 	})
 
@@ -312,6 +319,7 @@ function get_sets()
 	sets.JA["Blade Bash"] = {hands={ name="Sakonji Kote +4", augments={'Enhances "Blade Bash" effect',}},}
 	sets.JA["Meditate"] = {
 		hands={ name="Sakonji Kote +4", augments={'Enhances "Blade Bash" effect',}},
+		back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Store TP"+10','Phys. dmg. taken-10%',}},
 	    --[[ head="Wakido Kabuto +3",
 		hands={ name="Sakonji Kote +3", augments={'Enhances "Blade Bash" effect',}},
 		back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Store TP"+10','Damage taken-5%',}}, ]]

@@ -26,7 +26,7 @@ Lockstyle_List = {1,2,6,12}
 state.OffenseMode:options('TP','ACC','DT','PDL','SB','MEVA') -- ACC effects WS and TP modes
 
 --Set Mode to Damage Taken as Default
-state.OffenseMode:set('TP')
+state.OffenseMode:set('SB')
 
 --Modes for specific to Ninja
 state.WeaponMode:options('Verethragna','Vere-Hoxne','Karambit','Pole','Club','Godhands','God-Hoxne')
@@ -197,7 +197,8 @@ function get_sets()
 		right_ear="Schere Earring",
 		left_ring="Gere Ring",
 		right_ring="Niqmaddu Ring",
-		back={ name="Segomo's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
+		back={ name="Segomo's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Store TP"+10','Phys. dmg. taken-10%',}},
+		--back={ name="Segomo's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
 		--[[ ammo="Coiste Bodhar",
 		head={ name="Adhemar Bonnet +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
 		body="Ken. Samue +1",
@@ -214,11 +215,14 @@ function get_sets()
 	}
 	--This set is used when OffenseMode is DT and Enaged (Augments the TP base set)
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode.TP,{
-		head="Malignance Chapeau",
-		body="Malignance Tabard",
-		hands="Malignance Gloves",
-		feet="Malignance Boots",
-		right_ear="Alabaster Earring",
+		head="Malignance Chapeau", -- 6
+		body="Malignance Tabard", -- 9
+		hands="Malignance Gloves", -- 5
+		-- empy legs 14
+		feet="Malignance Boots", -- 4
+		waist="Moonbow Belt +1", -- 6
+		right_ear="Alabaster Earring", -- 5
+		-- back PDT 10
 	})
 	--This set is used when OffenseMode is ACC and Enaged (Augments the TP base set)
 	sets.OffenseMode.ACC = set_combine(sets.OffenseMode.TP,{
@@ -241,13 +245,19 @@ function get_sets()
 	--This set is used when OffenseMode is SB and Enaged (Augments the TP base set)
 	-- MNK gets 35 Native Subtle Blow
 	-- Cap is 75% - 40% in either I or II
-	sets.OffenseMode.SB = set_combine(sets.OffenseMode.DT, { -- SB 15, SB II 25 = 40
+	-- Auspice from RDM 10%
+	sets.OffenseMode.SB = set_combine(sets.OffenseMode.DT, { 
+		waist="Moonbow Belt +1", -- SB II 15
+		left_ear="Sherida Earring", -- SB II 5
+		left_ring="Chirich Ring +1", -- SB 10
+		right_ring="Niqmaddu Ring", -- SB II 5
+		--[[ -- Treu old: SB 15, SB II 25 = 40
 		body="Ken. Samue +1", -- SB 12
 		waist="Moonbow Belt +1", -- SB II 15
 		left_ear="Sherida Earring", -- SB II 5
 		right_ear="Schere Earring", -- SB 3
 		left_ring="Gere Ring",
-		right_ring="Niqmaddu Ring", -- SB II 5
+		right_ring="Niqmaddu Ring", -- SB II 5 ]]
 		--[[ head="Malignance Chapeau",
 		hands="Malignance Gloves",
 		feet="Malignance Boots",
@@ -351,7 +361,8 @@ function get_sets()
 		body="Ken. Samue +1",
 		hands="Bhikku Gloves +3",
 		legs="Mpaca's Hose",
-		feet="Mpaca's Boots",
+		feet={ name="Nyame Sollerets", augments={'Path: B',}},
+		--feet="Mpaca's Boots",
 		neck="Fotia Gorget",
 		waist="Moonbow Belt +1",
 		left_ear="Alabaster Earring",
@@ -400,6 +411,7 @@ function get_sets()
 	sets.WS.PDL = set_combine(sets.WS,{})
 
 	sets.WS.Kicks = set_combine(sets.WS,{
+		body="Ken. Samue +1",
 		hands="Bhikku Gloves +3",
 		feet=AF.Feet,
 		neck={ name="Mnk. Nodowa +2", augments={'Path: A',}},
@@ -462,7 +474,7 @@ function get_sets()
 	-- Impetus for the DT stance (need more PDT)
 	sets.Impetus.DT = {
 		body=EMPY.Body,
-		right_ring="Murky Ring",
+		left_ring="Murky Ring",
 	}
 
 	-- Impetus for the WS sets

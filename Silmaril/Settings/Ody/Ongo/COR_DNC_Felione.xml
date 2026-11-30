@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PlayerConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Version>4.0 Main</Version>
+  <Version>4.0.4 Main</Version>
   <Priority>
     <Priority_Rank>
       <string>Combat</string>
@@ -1200,7 +1200,7 @@
         <Quick_Draw>false</Quick_Draw>
         <Quick_Draw_Element />
         <Random_Deal>false</Random_Deal>
-        <Triple_Shot>false</Triple_Shot>
+        <Triple_Shot>true</Triple_Shot>
         <Cutting_Cards>false</Cutting_Cards>
         <Bolters>false</Bolters>
         <Fire>false</Fire>
@@ -2251,7 +2251,9 @@
     <Pause_Clarion_Call>false</Pause_Clarion_Call>
   </Songs>
   <Scripts>
-    <On_Load />
+    <On_Load>gs c WeaponMode Death Penalty;
+gs c OffenseMode DT;
+gs c JobMode Ranged;</On_Load>
     <On_Unload />
     <On_Start />
     <On_Stop />
