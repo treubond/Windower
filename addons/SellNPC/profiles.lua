@@ -69,6 +69,10 @@ profiles['junk'] = S{
     'medicor sword',
     'eschalixir',
     'eschalixir +1',
+    'angelstone',
+    'star sapphire',
+    'scintillant ingot',
+    'yoichi\'s sash',
     }
 
 return profiles

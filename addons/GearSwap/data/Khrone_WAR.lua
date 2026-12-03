@@ -5,7 +5,7 @@ include('Mirdain-Include')
 include('Global-Binds.lua')
 
 --Set to ingame lockstyle and Macro Book/Set
-LockStylePallet = "8"
+LockStylePallet = "20"
 MacroBook = "4"
 MacroSet = "1"
 
@@ -36,18 +36,21 @@ jobsetup (LockStylePallet,MacroBook,MacroSet)
 
 function get_sets()
 
+	AF = {}
     AF.Head = ""
 	AF.Body = "Pumm. Lorica +4"
 	AF.Hands = ""
 	AF.Legs = "Pumm. Cuisses +4"
 	AF.Feet = "Pumm. Calligae +4"
 	
+	RELIC = {}
 	RELIC.Head = ""
 	RELIC.Body = ""
 	RELIC.Hands = ""
 	RELIC.Legs = ""
 	RELIC.Feet = ""
 	
+	EMPY = {}
 	EMPY.Head = "Boii Mask +2"
 	EMPY.Body = "Boii Lorica +2"
 	EMPY.Hands = "Boii Mufflers +2"

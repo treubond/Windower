@@ -60,8 +60,13 @@
     </khrone>
     <treubond>
         <pos>
-            <x>1396</x>
-            <y>713</y>
+            <x>1370</x>
+            <y>712</y>
         </pos>
+        <text>
+            <fonts>
+
+            </fonts>
+        </text>
     </treubond>
 </settings>

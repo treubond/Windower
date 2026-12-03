@@ -5,6 +5,7 @@
 		<plugin>PacketFlow</plugin>
 		
 		<addon>react</addon>
+		<addon>sealtrade</addon>
 	</global>
 	<YourName> <!-- This is just an example. You need to replace "YourName" to the left and below with the character name that you want the set of plugins to work for. -->
 		<plugin>Binder</plugin>
@@ -38,6 +39,7 @@
 		<addon>sellnpc</addon>
 		<addon>roe</addon>
 		<addon>porterpacker</addon>
+		<addon>sealtrade</addon>
 	</Treubond>
 	<Khrone>
 		<plugin>JaZero</plugin>
@@ -48,6 +50,7 @@
 		<addon>sellnpc</addon>
 		<addon>roe</addon>
 		<addon>porterpacker</addon>
+		<addon>sealtrade</addon>
 	</Khrone>
 	<Hybridkiller>
 		<plugin>JaZero</plugin>
@@ -58,6 +61,7 @@
 		<addon>sellnpc</addon>
 		<addon>roe</addon>
 		<addon>porterpacker</addon>
+		<addon>sealtrade</addon>
 	</Hybridkiller>
 	<Screamineagle>
 		<plugin>JaZero</plugin>
@@ -68,6 +72,7 @@
 		<addon>sellnpc</addon>
 		<addon>roe</addon>
 		<addon>porterpacker</addon>
+		<addon>sealtrade</addon>
 	</Screamineagle>
 	<Soliene>
 		<plugin>JaZero</plugin>
@@ -78,6 +83,7 @@
 		<addon>sellnpc</addon>
 		<addon>roe</addon>
 		<addon>porterpacker</addon>
+		<addon>sealtrade</addon>
 	</Soliene>
 	<Swifman>
 		<plugin>JaZero</plugin>
@@ -88,6 +94,7 @@
 		<addon>sellnpc</addon>
 		<addon>roe</addon>
 		<addon>porterpacker</addon>
+		<addon>sealtrade</addon>
 	</Swifman>
 	<Valarmorghulis>
 		<plugin>JaZero</plugin>
@@ -98,6 +105,7 @@
 		<addon>sellnpc</addon>
 		<addon>roe</addon>
 		<addon>porterpacker</addon>
+		<addon>sealtrade</addon>
 	</Valarmorghulis>
 	<Thedoktor>
 		<plugin>JaZero</plugin>
@@ -108,6 +116,7 @@
 		<addon>sellnpc</addon>
 		<addon>roe</addon>
 		<addon>porterpacker</addon>
+		<addon>sealtrade</addon>
 	</Thedoktor>
 	<Felione>
 		<plugin>JaZero</plugin>
@@ -118,5 +127,6 @@
 		<addon>sellnpc</addon>
 		<addon>roe</addon>
 		<addon>porterpacker</addon>
+		<addon>sealtrade</addon>
 	</Felione>
 </settings>
